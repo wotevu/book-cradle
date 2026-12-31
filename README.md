@@ -1,0 +1,84 @@
+<p align="center">
+  <img src="docs/logo.png" alt="Book Cradle logo: three books on a shelf, one of them leaning" width="112">
+</p>
+
+<h1 align="center">Book Cradle</h1>
+
+<p align="center">
+  A novel reader for your <a href="https://github.com/grimmory-tools/grimmory">Grimmory</a> library and the EPUBs on your phone.
+</p>
+
+<p align="center">
+  <a href="#installation">Install</a> ·
+  <a href="docs/features.md">All features</a> ·
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="docs/building.md">Build it yourself</a>
+</p>
+
+<p align="center">
+  <img src="docs/screens/library.webp" alt="The library, with covers, series and reading progress" width="24%">
+  <img src="docs/screens/dictionary.webp" alt="A held word, with its meanings in a small box beside it" width="24%">
+  <img src="docs/screens/read-aloud.webp" alt="A page being read aloud, with the spoken words marked" width="24%">
+  <img src="docs/screens/colors.webp" alt="Choosing the colors of the page while reading" width="24%">
+</p>
+
+> [!NOTE]
+> Book Cradle is young. It runs on Android; the first release is being prepared.
+
+## Highlights
+
+- **Stays in sync with Grimmory.** Your place, highlights, notes and reading times are kept on your server.
+- **Works without a server too.** Open the EPUBs on your phone, or download books and read them offline.
+- **Your page, your way.** Fonts, spacing, layouts, 15 color themes, endless scrolling or pages with a curl you can hold.
+- **Read aloud** with any voice on your phone, also with the screen off.
+- **Replace names and words** in the text, or only how they are spoken. Made for translated novels.
+- **Hold a word to look it up** in dictionaries that work offline.
+- **Taps, swipes and keys** do what you choose, from 33 actions.
+
+[See the full list of features](docs/features.md)
+
+## Requirements
+
+| | You need | Good to know |
+|---|---|---|
+| **Android** | Android 10 or newer | One download for every phone and tablet, whatever its processor |
+| **Grimmory** (optional) | 3.6 or newer | Tested with 3.6.0. Sign in with name and password; single sign-on does not work yet |
+| **Books** | EPUB | [Other formats](docs/roadmap.md) are planned |
+| **Read aloud** (optional) | A text-to-speech engine | Most phones have one |
+| **Dictionaries** (optional) | 8 to 37 MB each | Downloaded once, in the app |
+
+Your server can be at home without a certificate: plain `http://` addresses work, and the app warns you about them.
+
+## Installation
+
+### Android
+
+1. Download the newest `book-cradle-….apk` from [Releases](../../releases). *The first one is not out yet; until then you can [build it yourself](docs/building.md).*
+2. Open the file. If Android asks, allow your browser or file manager to install apps.
+3. Open Book Cradle and sign in to your Grimmory server, or go on without one.
+
+To update, install the newer file over the old one. Your settings and books stay.
+
+### iPhone and iPad
+
+*Work in progress.* The shared part of the app already builds for iPhone, but there is no app to install yet. It will need a Mac with Xcode, or a tool that installs apps without the App Store. The steps will be here once it runs.
+
+### Windows, macOS and Linux
+
+*Work in progress.* There is a window that signs in, shows the library and opens books, but it still looks like a phone. [How to start it](docs/building.md#windows-macos-and-linux)
+
+### Web
+
+*Planned.*
+
+## Help and ideas
+
+Something does not work, or something is missing? [Open an issue](../../issues). To work on the code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+AI tools helped to write this project's code, tests and documentation. What it does and how it looks is decided by a person, who also reads with it.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE). You may use, change and share Book Cradle; if you hand out a changed version or let others use it over a network, share its source code under the same license.
+
+Book Cradle is a separate project and not part of Grimmory. The fonts, libraries, dictionaries and pictures it uses are listed in the [credits](docs/credits.md).
