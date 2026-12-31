@@ -47,7 +47,7 @@ object Crashes {
     fun forget() = told.delete()
 
     internal fun report(system: String, e: Throwable): String =
-        "Book Cradle $appVersion\n$system\n${utc(millis()).substringBefore('.')} UTC\n\n" +
+        "Book Cradle $appVersion\n$system\n${utc(millis()).take(16).replace('T', ' ')} UTC\n\n" +
             hide(e.stackTraceToString()).take(MOST)
 
     /** Takes out what could tell whose phone this is and what is read on it. */
