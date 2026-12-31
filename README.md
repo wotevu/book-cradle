@@ -51,7 +51,7 @@
 
 | | You need | Good to know |
 |---|---|---|
-| **Android** | Android 10 or newer | Tested on a phone with Android 17, and in an emulator with 16 and 10. One download for every processor. Made for phones: it runs on tablets, but the [layout is not made for them yet](docs/roadmap.md#then-bigger-screens-and-other-systems) |
+| **Android** | Android 10 or newer | Tested on a phone with Android 17, and in an emulator with 16 and 10. One download for every processor. Made for phones: it runs on tablets, but the [layout is not made for them yet](docs/roadmap.md#later-bigger-screens-and-other-systems) |
 | **Grimmory** (optional) | 3.6 or newer | Tested with 3.6.0. The filters do not work with older ones. Sign in with name and password; single sign-on does not work yet |
 | **Books** | EPUB | [Other formats](docs/roadmap.md) are planned |
 | **Read aloud** (optional) | A text-to-speech engine | Most phones have one |
@@ -75,7 +75,7 @@ To update, install the newer file over the old one. Your settings and books stay
 
 ### Windows, macOS and Linux
 
-*Work in progress.* There is a window that signs in, shows the library and opens books, but its layout is still the one of a phone; [layouts for tablets and computers](docs/roadmap.md#then-bigger-screens-and-other-systems) are planned. [How to start it](docs/building.md#windows-macos-and-linux)
+*Work in progress.* There is a window that signs in, shows the library and opens books, but its layout is still the one of a phone; [layouts for tablets and computers](docs/roadmap.md#later-bigger-screens-and-other-systems) are planned. [How to start it](docs/building.md#windows-macos-and-linux)
 
 ### Web
 
