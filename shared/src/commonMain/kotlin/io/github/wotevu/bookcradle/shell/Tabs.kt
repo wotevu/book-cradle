@@ -1,5 +1,6 @@
 package io.github.wotevu.bookcradle.shell
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -148,12 +149,6 @@ class Tabs(
     /** Whether [tab] is currently on screen. */
     fun at(tab: Tab) = here && chosen == tab
 
-    /** Brings Home back into place after [SwipeHint] has moved it a little; [go] comes first. */
-    internal fun settle() {
-        move?.cancel()
-        move = scope.launch { if (pager.targetPage == 0) pager.animateScrollToPage(0) }
-    }
-
     /** Switches to a tab, from another tab or a secondary screen. */
     fun go(tab: Tab) {
         move?.cancel()
@@ -281,17 +276,19 @@ internal fun TabPages(
         if (hint && pager.settledPage != 0) S.swipeHint.set(false)
     }
     val now by rememberUpdatedState(hint)
-    val ended =
-        Modifier.endsOnTap({ now }) {
-            S.swipeHint.set(false)
-            tabs.settle()
-        }
+    val ended = Modifier.endsOnTap({ now }) { S.swipeHint.set(false) }
+    // How far the hint draws the pages to the side, in pixels. It must not scroll them: the first
+    // touch on something that scrolls only stops it, and a button would seem not to work.
+    val nudge = remember { Animatable(0f) }
+    LaunchedEffect(hint) { if (!hint) nudge.animateTo(0f, tween(200)) }
     Box(Modifier.fillMaxSize().then(ended)) {
         HorizontalPager(
             pager,
             Modifier.fillMaxSize().graphicsLayer { alpha = tabs.seen },
             flingBehavior = fling,
             userScrollEnabled = free,
+            // The Library that peeks in has to be there.
+            beyondViewportPageCount = if (hint) 1 else 0,
             key = { spots.getOrNull(it - 1)?.key ?: "home" },
         ) { n ->
             val spot = spots.getOrNull(n - 1)
@@ -307,15 +304,17 @@ internal fun TabPages(
             val name = stringResource(tab.title)
             CompositionLocalProvider(LocalArrived provides arrived) {
                 Box(
-                    Modifier.fillMaxSize().clipToBounds().nestedScroll(keepSideways).semantics {
-                        paneTitle = name
-                    }
+                    Modifier.fillMaxSize()
+                        .graphicsLayer { translationX = -nudge.value }
+                        .clipToBounds()
+                        .nestedScroll(keepSideways)
+                        .semantics { paneTitle = name }
                 ) {
                     if (spot != null) library(spot, n) else home()
                 }
             }
         }
-        if (hint) SwipeHint(pager) { S.swipeHint.set(false) }
+        if (hint) SwipeHint(pager, nudge) { S.swipeHint.set(false) }
     }
 }
 

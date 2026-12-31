@@ -244,7 +244,12 @@ class FrameTest {
         // Once, Home shows that there is something beside it. A tap ends that, and the button that
         // was meant is pressed.
         assertTrue(shown("Swipe left for your Library"))
+        // While the page gives way: a touch must not be taken for stopping it.
+        screen.mainClock.autoAdvance = false
+        screen.mainClock.advanceTimeBy(1700)
         tap("Open my files")
+        screen.mainClock.autoAdvance = true
+        screen.waitForIdle()
         assertFalse(shown("Swipe left for your Library"))
         assertTrue("the button was pressed", shown("Files on this phone"))
         screen.onRoot().performTouchInput {

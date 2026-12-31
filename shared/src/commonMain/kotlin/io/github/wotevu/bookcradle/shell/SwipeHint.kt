@@ -1,8 +1,8 @@
 package io.github.wotevu.bookcradle.shell
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -52,15 +52,6 @@ private val PEEK = 92.dp
 /** How often the hand swipes. */
 private const val ROUNDS = 5
 
-/** Moves the pages by [by] pixels. A finger on them takes over at once. */
-private suspend fun PagerState.pull(by: Float, ms: Int) = scroll {
-    var was = 0f
-    animate(0f, by, animationSpec = tween(ms, easing = FastOutSlowInEasing)) { v, _ ->
-        scrollBy(v - was)
-        was = v
-    }
-}
-
 /**
  * While [on], a tap anywhere ends the hint, and also does what it was meant for; a swipe goes
  * through to the pages. This has to stay in place when the hint ends: taking it away in the middle
@@ -76,10 +67,15 @@ internal fun Modifier.endsOnTap(on: () -> Boolean, onEnd: () -> Unit) =
 
 /**
  * Shown on Home after the introduction, because nothing else tells that the Library lies beside it:
- * a hand swipes to the left, and Home gives way a little. Ends with the first swipe.
+ * a hand swipes to the left, and Home gives way a little ([nudge], in pixels). Ends with the first
+ * swipe or tap.
  */
 @Composable
-internal fun BoxScope.SwipeHint(pager: PagerState, onEnd: () -> Unit) {
+internal fun BoxScope.SwipeHint(
+    pager: PagerState,
+    nudge: Animatable<Float, AnimationVector1D>,
+    onEnd: () -> Unit,
+) {
     val ground = Look.colors.bg
     val still = Look.still
     val peek = with(LocalDensity.current) { PEEK.toPx() }
@@ -97,10 +93,10 @@ internal fun BoxScope.SwipeHint(pager: PagerState, onEnd: () -> Unit) {
                 seen.animateTo(1f, tween(260))
                 coroutineScope {
                     launch { way.animateTo(1f, tween(900, easing = FastOutSlowInEasing)) }
-                    pager.pull(peek, 900)
+                    nudge.animateTo(peek, tween(900, easing = FastOutSlowInEasing))
                 }
                 seen.animateTo(0f, tween(260))
-                pager.pull(-peek, 420)
+                nudge.animateTo(0f, tween(420, easing = FastOutSlowInEasing))
                 delay(1100)
             }
             // The hand stays in the middle until something is touched.
