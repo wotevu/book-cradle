@@ -1,0 +1,7 @@
+<resources>
+    <!-- What stands there for the moment before the first screen is drawn: the page of the theme Night. -->
+    <color name="shell_page">#0D0F16</color>
+    <style name="BookCradle.Shell" parent="BookCradle">
+        <item name="android:windowBackground">@color/shell_page</item>
+    </style>
+</resources>

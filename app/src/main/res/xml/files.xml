@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What may be handed to another app, one file at a time: the phone's storage, SD cards, and books other apps handed in. Never the app's own data. -->
+<paths>
+    <external-path name="phone" path="." />
+    <root-path name="cards" path="storage/" />
+    <files-path name="opened" path="opened/" />
+</paths>
