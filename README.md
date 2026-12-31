@@ -12,7 +12,8 @@
   <a href="#installation">Install</a> ·
   <a href="docs/features.md">All features</a> ·
   <a href="docs/roadmap.md">Roadmap</a> ·
-  <a href="docs/building.md">Build it yourself</a>
+  <a href="docs/building.md">Build it yourself</a> ·
+  <a href="https://discord.gg/NXcJfQXV3Q">Discord</a>
 </p>
 
 <p align="center">
@@ -22,8 +23,10 @@
   <img src="docs/screens/colors.webp" alt="Choosing the colors of the page while reading" width="24%">
 </p>
 
-> [!NOTE]
-> Book Cradle is young. It runs on Android; the first release is being prepared.
+> [!CAUTION]
+> **This app is very new and has many bugs.** It is in alpha: the first public version will be 0.1.0 beta. If you find a bug, please report it in the [issues](../../issues) or on [Discord](https://discord.gg/NXcJfQXV3Q). That helps a lot!
+>
+> Some settings and features may be in odd places, because this is a personal project first and made to fit me. If something is not intuitive, tell me: I'm all ears and happy to move things around.
 
 ## Highlights
 
@@ -41,7 +44,7 @@
 
 | | You need | Good to know |
 |---|---|---|
-| **Android** | Android 10 or newer | One download for every phone and tablet, whatever its processor |
+| **Android** | Android 10 or newer | Tested on Android 17. One download for every phone and tablet, whatever its processor |
 | **Grimmory** (optional) | 3.6 or newer | Tested with 3.6.0. Sign in with name and password; single sign-on does not work yet |
 | **Books** | EPUB | [Other formats](docs/roadmap.md) are planned |
 | **Read aloud** (optional) | A text-to-speech engine | Most phones have one |
@@ -73,9 +76,9 @@ To update, install the newer file over the old one. Your settings and books stay
 
 ## Help and ideas
 
-Something does not work, or something is missing? [Open an issue](../../issues). To work on the code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Something does not work, or something is missing? [Open an issue](../../issues) or ask on [Discord](https://discord.gg/NXcJfQXV3Q). To work on the code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-AI tools helped to write this project's code, tests and documentation. What it does and how it looks is decided by a person, who also reads with it.
+AI tools helped to write this project's code, tests and documentation. What it does and how it looks is my decision, and I read with it myself.
 
 ## License
 
