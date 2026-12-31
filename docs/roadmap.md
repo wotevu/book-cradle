@@ -5,8 +5,7 @@ What comes next, in this order. What stands together is worked on together. Miss
 ## First: solid on phones
 - [ ] Turning pages by tilting the phone: built, not tried enough yet
 - [ ] The filters of the advanced search for downloaded books and for files on the phone, without a server
-- [ ] Clear messages for servers that are too old, and for single sign-on
-- [ ] Books that have an EPUB beside another main format
+- [ ] Sign in with single sign-on; for now the app only says that it cannot
 - [ ] A first release to download
 
 ## Then: more books

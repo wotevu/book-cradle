@@ -4,7 +4,9 @@ Everything the app can do.
 
 ## Library
 - Works without a server too: the files of the phone, reading, marks and the settings need no sign-in. Signing in later, or out again, leaves the books of the phone as they are; downloaded books can still be read after signing out
-- Sign in to a Grimmory server; the password is not kept, the sign-in is encrypted with the phone's key store
+- Sign in to a Grimmory server; the password is not kept, the sign-in is encrypted with the phone's key store. The address can be typed as it is known at home, such as `nas.local:6060`; the app finds out whether the connection can be encrypted, and says so if it may not be
+- Says clearly when a server is too old for something, only allows single sign-on, or is no Grimmory server
+- A book with several formats is read from its EPUB, also when that is not the main file
 - Home: the book you are reading, the next books of your series, recent books, your shelves, and what is new on the server
 - Library: covers with 2 to 8 books in a row, large covers, or a list. Its heading is a menu: the books of Grimmory, or the files of the phone; below it, one library of the server or all of them
 - One swipe after the other goes from Home through the whole Library: all books, series, authors, shelves, genres, tags, ratings and what is downloaded
@@ -26,6 +28,7 @@ Everything the app can do.
 - For one file or several: send to the server's inbox, delete; also share, and book information as the file gives it
 - Nine themes for the whole app, six dark and three light, each with a small preview; one for the day and one for the night, by hand or with the phone's dark mode; ten accent colors or one of your own; the page of a book keeps colors of its own
 - Settings hold only what no menu has; everything about the page of a book is in the menu of the book
+- After a crash the app says so at the next start and has a report ready. It stays on the phone until you send it, and leaves out your server, your name and your files
 - Fingerprint or PIN at start, electronic paper (black on white, nothing moves), pure black for AMOLED screens, backup and restore
 
 ## Books on the phone
@@ -52,7 +55,7 @@ Books among the phone files stay where they are; only the app's list of them, th
 - The reader's menu: up to 16 buttons with their names, chosen by holding one of them; a slider for the place with the chapter before and after beside it; the way back to places you jumped from
 - Bottom line: battery, clock, chapter, pages, percent, time left in chapter and book
 - Chapters, bookmarks and pictures in a side panel; books without a real list of contents get names from the first words of each chapter; search in the whole book with regular expressions
-- Hold a word to see its meanings in a small box beside it, together with the buttons for highlights and notes; with a tab for each dictionary that knows the word. "Look up" shows everything, with examples and similar words, says the word aloud and searches it on Google
+- Hold a word to see its meanings in a small box beside it, together with the buttons for highlights and notes; and a menu for choosing between the dictionaries that know the word. "Look up" shows everything, with examples and similar words, says the word aloud and searches it on Google
 - Three English dictionaries to choose from, in the introduction or in the settings: Wiktionary (628,000 words), WordNet (128,000) and Webster's of 1913 (101,000). They are downloaded once and work without internet. Files in the StarDict format can be added; another app or a web page can be used instead
 - Highlights in 5 colors and 4 styles, notes, translation, share; all kept on the server, or on the phone for books that are only there
 - Words are split at the end of a line in eight languages
