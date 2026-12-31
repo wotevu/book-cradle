@@ -1,0 +1,29 @@
+name: Something does not work
+description: Report a problem
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: Steps to see it, if you know them. Please leave out the address of your server.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Book Cradle
+      description: In the app under Settings, About Book Cradle
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Version of Grimmory
+      description: Leave it empty if you read without a server

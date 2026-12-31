@@ -1,0 +1,11 @@
+name: Idea
+description: Something you would like to have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to do?
+      description: What for matters more than how. The roadmap in docs/roadmap.md shows what is planned.
+    validations:
+      required: true
