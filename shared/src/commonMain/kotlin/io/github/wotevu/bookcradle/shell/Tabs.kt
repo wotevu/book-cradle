@@ -148,6 +148,12 @@ class Tabs(
     /** Whether [tab] is currently on screen. */
     fun at(tab: Tab) = here && chosen == tab
 
+    /** Brings Home back into place after [SwipeHint] has moved it a little; [go] comes first. */
+    internal fun settle() {
+        move?.cancel()
+        move = scope.launch { if (pager.targetPage == 0) pager.animateScrollToPage(0) }
+    }
+
     /** Switches to a tab, from another tab or a secondary screen. */
     fun go(tab: Tab) {
         move?.cancel()
@@ -269,7 +275,6 @@ internal fun TabPages(
     val fling =
         if (Look.still) PagerDefaults.flingBehavior(pager, snapAnimationSpec = snap())
         else PagerDefaults.flingBehavior(pager)
-    val scope = rememberCoroutineScope()
     val hint = fromSettings { S.swipeHint() } && free && tabs.lowest
     // Whoever has found the Library needs no hint.
     LaunchedEffect(pager.settledPage, hint) {
@@ -279,8 +284,7 @@ internal fun TabPages(
     val ended =
         Modifier.endsOnTap({ now }) {
             S.swipeHint.set(false)
-            // The hint may just have moved the page.
-            scope.launch { pager.animateScrollToPage(0) }
+            tabs.settle()
         }
     Box(Modifier.fillMaxSize().then(ended)) {
         HorizontalPager(
