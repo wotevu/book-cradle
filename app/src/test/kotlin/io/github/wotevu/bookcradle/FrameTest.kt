@@ -63,6 +63,8 @@ class FrameTest {
                     val p = request.url.encodedPath
                     asked += p
                     return when {
+                        p.endsWith("/healthcheck") ->
+                            MockResponse(body = """{"data":{"version":"v3.6.0"}}""")
                         p.endsWith("/login") ->
                             MockResponse(body = """{"accessToken":"a2","refreshToken":"b2"}""")
                         p.endsWith("/download") ->
