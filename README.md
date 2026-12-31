@@ -44,7 +44,7 @@
 
 | | You need | Good to know |
 |---|---|---|
-| **Android** | Android 10 or newer | Tested on Android 17. One download for every processor. Made for phones: it runs on tablets, but the [layout is not made for them yet](docs/roadmap.md#then-bigger-screens-and-other-systems) |
+| **Android** | Android 10 or newer | Tested on a phone with Android 17, and in an emulator with 16 and 10. One download for every processor. Made for phones: it runs on tablets, but the [layout is not made for them yet](docs/roadmap.md#then-bigger-screens-and-other-systems) |
 | **Grimmory** (optional) | 3.6 or newer | Tested with 3.6.0. Sign in with name and password; single sign-on does not work yet |
 | **Books** | EPUB | [Other formats](docs/roadmap.md) are planned |
 | **Read aloud** (optional) | A text-to-speech engine | Most phones have one |
