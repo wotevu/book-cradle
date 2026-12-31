@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -88,17 +89,20 @@ internal fun BoxScope.SwipeHint(
     if (!still)
         LaunchedEffect(pager) {
             delay(900)
-            repeat(ROUNDS) {
-                way.snapTo(0f)
-                seen.animateTo(1f, tween(260))
-                coroutineScope {
-                    launch { way.animateTo(1f, tween(900, easing = FastOutSlowInEasing)) }
-                    nudge.animateTo(peek, tween(900, easing = FastOutSlowInEasing))
+            // Without animations the page would jump to and fro.
+            val moves = coroutineContext[MotionDurationScale]?.scaleFactor != 0f
+            if (moves)
+                repeat(ROUNDS) {
+                    way.snapTo(0f)
+                    seen.animateTo(1f, tween(260))
+                    coroutineScope {
+                        launch { way.animateTo(1f, tween(900, easing = FastOutSlowInEasing)) }
+                        nudge.animateTo(peek, tween(900, easing = FastOutSlowInEasing))
+                    }
+                    seen.animateTo(0f, tween(260))
+                    nudge.animateTo(0f, tween(420, easing = FastOutSlowInEasing))
+                    delay(1100)
                 }
-                seen.animateTo(0f, tween(260))
-                nudge.animateTo(0f, tween(420, easing = FastOutSlowInEasing))
-                delay(1100)
-            }
             // The hand stays in the middle until something is touched.
             way.snapTo(.5f)
             seen.animateTo(1f, tween(260))
