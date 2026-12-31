@@ -24,7 +24,7 @@
 </p>
 
 > [!CAUTION]
-> **This app is very new and has many bugs.** It is in alpha: the first public version will be 0.1.0 beta. If you find a bug, please report it in the [issues](../../issues) or on [Discord](https://discord.gg/NXcJfQXV3Q). That helps a lot!
+> **This app is very new and has many bugs.** It is in beta. If you find a bug, please report it in the [issues](../../issues) or on [Discord](https://discord.gg/NXcJfQXV3Q). That helps a lot!
 >
 > Some settings and features may be in odd places, because this is a personal project first and made to fit me. If something is not intuitive, tell me: I'm all ears and happy to move things around.
 
@@ -56,7 +56,7 @@ Your server can be at home without a certificate: plain `http://` addresses work
 
 ### Android
 
-1. Download the newest `book-cradle-….apk` from [Releases](../../releases). *The first one is not out yet; until then you can [build it yourself](docs/building.md).*
+1. Download the newest `book-cradle-….apk` from the [latest release](../../releases/latest).
 2. Open the file. If Android asks, allow your browser or file manager to install apps.
 3. Open Book Cradle and sign in to your Grimmory server, or go on without one.
 

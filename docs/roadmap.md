@@ -6,7 +6,6 @@ What comes next, in this order. What stands together is worked on together. Miss
 - [ ] Turning pages by tilting the phone: built, not tried enough yet
 - [ ] The filters of the advanced search for downloaded books and for files on the phone, without a server
 - [ ] Sign in with single sign-on; for now the app only says that it cannot
-- [ ] A first release to download
 
 ## Then: more books
 - [ ] Formats close to what it reads today: TXT, HTML, Markdown, FB2, MOBI, AZW3, PRC, and books inside ZIP and RAR
