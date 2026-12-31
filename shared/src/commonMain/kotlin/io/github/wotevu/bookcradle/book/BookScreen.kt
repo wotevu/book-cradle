@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.wotevu.bookcradle.core.Book
 import io.github.wotevu.bookcradle.core.BookFile
 import io.github.wotevu.bookcradle.core.BookNote
 import io.github.wotevu.bookcradle.core.FileRole
@@ -661,6 +662,38 @@ private fun Place(
 
 // ---- About
 
+/** With more labels than [MANY] only the first [FEW] are shown, until all are asked for. */
+private const val MANY = 15
+private const val FEW = 12
+
+/** Genres, moods and tags. Only the server's books can be listed by genre or tag. */
+@Composable
+private fun Labels(b: Book, signedIn: Boolean, ways: Ways) {
+    val labels =
+        b.genres.map { "genre" to it } + b.moods.map { "mood" to it } + b.tags.map { "tag" to it }
+    if (labels.isEmpty()) return
+    var all by remember(b.id) { mutableStateOf(false) }
+    val many = labels.size > MANY
+    FlowRow(
+        Modifier.padding(top = 12.dp),
+        Arrangement.spacedBy(8.dp),
+        Arrangement.spacedBy(8.dp),
+    ) {
+        for ((kind, name) in if (many && !all) labels.take(FEW) else labels) Chip(
+            name,
+            small = true,
+            outlined = kind != "genre",
+            onClick = if (signedIn && kind != "mood") ({ ways.shelf("$kind:$name") }) else null,
+        )
+    }
+    if (many)
+        Link(
+            if (all) stringResource(Res.string.book_less)
+            else stringResource(Res.string.book_all_marks, labels.size),
+            { all = !all },
+        )
+}
+
 @Composable
 private fun About(s: BookPageState, item: BookItem, vm: BookViewModel, ways: Ways) {
     val b = item.book
@@ -687,26 +720,7 @@ private fun About(s: BookPageState, item: BookItem, vm: BookViewModel, ways: Way
                     { all = !all },
                 )
         }
-        if (b.genres.isNotEmpty() || b.moods.isNotEmpty() || b.tags.isNotEmpty())
-            FlowRow(
-                Modifier.padding(top = 12.dp),
-                Arrangement.spacedBy(8.dp),
-                Arrangement.spacedBy(8.dp),
-            ) {
-                // Only the server's books can be listed by genre or tag.
-                for (g in b.genres) Chip(
-                    g,
-                    small = true,
-                    onClick = if (s.signedIn) ({ ways.shelf("genre:$g") }) else null,
-                )
-                for (m in b.moods) Chip(m, small = true, outlined = true)
-                for (t in b.tags) Chip(
-                    t,
-                    small = true,
-                    outlined = true,
-                    onClick = if (s.signedIn) ({ ways.shelf("tag:$t") }) else null,
-                )
-            }
+        Labels(b, s.signedIn, ways)
     }
     val facts =
         listOf(
