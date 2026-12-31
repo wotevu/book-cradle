@@ -68,6 +68,7 @@ class LibraryTest {
     @Volatile private var refuses = false
     /** The server does not answer questions about filters. */
     @Volatile private var noFilters = false
+    @Volatile private var version = "v3.6.0"
     /** The last question of each kind about filters, decoded. */
     private val questions = java.util.concurrent.ConcurrentHashMap<String, List<String?>>()
     private val storages = LocalFiles.storages
@@ -91,6 +92,8 @@ class LibraryTest {
                             code = 403,
                             body = """{"message":"You may not do that"}""",
                         )
+                    if (p.endsWith("/healthcheck"))
+                        return MockResponse(body = """{"data":{"version":"$version"}}""")
                     if (noFilters && ("/facets" in p || p.endsWith("/ids")))
                         return MockResponse(code = 500, body = """{"message":"Out of order"}""")
                     synchronized(books) { FacetServer.answer(request.url, books.values) }
@@ -1037,8 +1040,14 @@ class LibraryTest {
         various()
         start()
         button("Search your books")
-        noFilters = true
+        version = "v3.5.1"
         button("Filters")
+        assertTrue(shown("The filters need Grimmory 3.6 or newer. This server has 3.5.1."))
+        assertFalse(asked.any { "/facets" in it })
+        // The server was updated meanwhile.
+        version = "v3.6.0"
+        noFilters = true
+        tap("Try again")
         assertTrue(shown("Out of order"))
         noFilters = false
         tap("Try again")

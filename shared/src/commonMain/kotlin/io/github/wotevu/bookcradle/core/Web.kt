@@ -73,7 +73,10 @@ fun why(e: Exception): StringResource? =
  * token renewal. No disk cache on purpose: only the downloaded books decide what is stored.
  */
 object Web {
-    /** For sign-in and token renewal, where a 401 is the result and must not trigger a renewal. */
+    /**
+     * For what is asked without a sign-in, and for signing in and token renewal, where a 401 is the
+     * result and must not trigger a renewal.
+     */
     private val plain = AttributeKey<Boolean>("plain")
 
     private val own =
@@ -81,8 +84,8 @@ object Web {
             on(Send) { request ->
                 val url = request.url.build()
                 if (!ours(url)) return@on proceed(request)
-                // Without a sign-in nothing is sent to the server, except /auth/ requests.
-                if (!Keep.known && "/auth/" !in url.encodedPath) throw SignedOut()
+                // Without a sign-in nothing is sent to the server, except what needs none.
+                if (!Keep.known && !request.attributes.contains(plain)) throw SignedOut()
                 // Send the token only to the own server, whatever else this client fetches.
                 val used = Keep.access
                 if (request.headers[HttpHeaders.Authorization] == null && used.isNotEmpty())

@@ -963,11 +963,13 @@ suspend fun Api.editMany(ids: List<Long>, changes: JSONObject) {
 data class Provider(val name: String, val enabled: Boolean)
 
 /** The metadata providers of the server, and whether each is enabled. */
-suspend fun Api.providers(): List<Provider> =
-    many("/api/v1/metadata/providers") { o ->
+suspend fun Api.providers(): List<Provider> {
+    needs(Needs.PROVIDERS)
+    return many("/api/v1/metadata/providers") { o ->
             o.string("name")?.let { Provider(it, o.flag("enabled") ?: false) }
         }
         .filterNotNull()
+}
 
 // The signed-in user
 

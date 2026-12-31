@@ -319,11 +319,32 @@ class ApiTest {
 
     @Test
     fun addresses() {
-        assertEquals("https://books.example.org", Api.address(" books.example.org/ "))
-        assertEquals("http://192.168.1.2:6060", Api.address("192.168.1.2:6060"))
-        assertEquals("http://localhost:6060/x", Api.address("localhost:6060/x"))
-        assertEquals("http://a.example", Api.address("http://a.example/"))
-        assertEquals("", Api.address("  "))
+        fun both(s: String) = listOf("https://$s", "http://$s")
+        assertEquals(listOf("https://books.example.org"), addresses(" books.example.org/ "))
+        assertEquals(listOf("https://nas.example:6060"), addresses("nas.example:6060"))
+        for (home in
+            listOf(
+                "192.168.1.2:6060",
+                "localhost:6060/x",
+                "nas",
+                "nas:6060",
+                "nas.local",
+                "Books.Home.Arpa",
+                "books.lan/shelf",
+                "[fd00::5]:6060",
+            )) assertEquals(both(home), addresses(home))
+        assertEquals(listOf("http://a.example"), addresses("http://a.example/"))
+        assertEquals(emptyList<String>(), addresses("  "))
+    }
+
+    @Test
+    fun whichServerIsTooOld() {
+        assertTrue(older("3.5.1", "3.6"))
+        assertTrue(older("2.12.0", "3.6"))
+        assertFalse(older("3.6.0", "3.6"))
+        assertFalse(older("3.10", "3.6"))
+        assertFalse(older("4.0.0-beta", "3.6"))
+        assertFalse("one that does not say", older(null, "3.6"))
     }
 
     @Test

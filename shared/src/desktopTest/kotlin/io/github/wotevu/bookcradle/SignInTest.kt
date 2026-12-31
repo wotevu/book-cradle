@@ -46,6 +46,7 @@ class SignInTest {
                         if ("open sesame" in sent)
                             200 to """{"accessToken":"a","refreshToken":"r"}"""
                         else 401 to "{}"
+                    path.endsWith("/healthcheck") -> 200 to """{"data":{"version":"v3.6.0"}}"""
                     path.endsWith("/books") -> 200 to BOOKS
                     else -> 404 to "{}"
                 }

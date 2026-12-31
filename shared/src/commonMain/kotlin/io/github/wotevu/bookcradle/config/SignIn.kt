@@ -32,6 +32,8 @@ import io.github.wotevu.bookcradle.core.Keep
 import io.github.wotevu.bookcradle.core.Library
 import io.github.wotevu.bookcradle.core.S
 import io.github.wotevu.bookcradle.core.Work
+import io.github.wotevu.bookcradle.core.findServer
+import io.github.wotevu.bookcradle.core.maybeOpen
 import io.github.wotevu.bookcradle.core.why
 import io.github.wotevu.bookcradle.library.NeedServer
 import io.github.wotevu.bookcradle.look.AppMark
@@ -93,15 +95,14 @@ class SignInViewModel : ViewModel() {
     fun signIn() {
         val s = now.value
         if (s.busy || s.done) return
-        val address = Api.address(s.server)
         val user = s.user.trim()
-        if (address.isEmpty() || user.isEmpty() || s.password.isEmpty()) {
+        if (s.server.isBlank() || user.isEmpty() || s.password.isEmpty()) {
             now.value = s.but(note = SignInState.Note(Res.string.set_fill_all, null))
             return
         }
         now.value = s.but(busy = true, note = null)
         Work.run(
-            { Api(address).signIn(user, s.password) },
+            { Api(findServer(s.server).server).signIn(user, s.password) },
             { e ->
                 now.update {
                     it.but(
@@ -173,6 +174,12 @@ fun SignIn(state: SignInState, vm: SignInViewModel, onBack: () -> Unit) =
                         name = it,
                         keyboard = KeyboardType.Uri,
                     )
+                    if (maybeOpen(state.server))
+                        Text(
+                            stringResource(Res.string.set_address_open),
+                            color = Look.colors.soft,
+                            style = Look.type.small,
+                        )
                 }
                 Named(Res.string.set_user) {
                     Field(

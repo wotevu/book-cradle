@@ -60,8 +60,7 @@ class Api(val server: String) {
         Keep.access = ""
         val body = JSONObject().put("username", user).put("password", password)
         val r = Web.exchange(request("POST", "/api/v1/auth/login", Web.json(body), bare = true))
-        if (r.first == 401 || r.first == 403 || r.first == 400)
-            throw ServerError(r.first, "Wrong name or password")
+        if (r.first == 401 || r.first == 403 || r.first == 400) throw refused(r.first)
         val o =
             try {
                 JSONObject(Web.answer(r).decodeToString())
@@ -71,6 +70,30 @@ class Api(val server: String) {
         Web.take(o)
         Keep.server = base
         Keep.user = user
+    }
+
+    /** Why a sign-in was refused. The server says it for single sign-on in another place. */
+    private suspend fun refused(code: Int): ServerError {
+        val s =
+            try {
+                JSONObject(
+                    Web.exchange(request("GET", SETTINGS, null, bare = true))
+                        .second
+                        .decodeToString()
+                )
+            } catch (_: Exception) {
+                JSONObject()
+            }
+        return ServerError(
+            code,
+            when {
+                code == 403 && s.optBoolean("oidcForceOnlyMode") ->
+                    "This server only allows single sign-on, which the app can’t do yet. Ask whoever runs it to allow passwords."
+                s.optBoolean("oidcEnabled") || s.optBoolean("remoteAuthEnabled") ->
+                    "Wrong name or password. The app can’t do single sign-on yet: if you use that, your account needs a password too."
+                else -> "Wrong name or password"
+            },
+        )
     }
 
     /** Signs out on the server. The stored tokens are cleared by then, so they are passed in. */
@@ -86,7 +109,7 @@ class Api(val server: String) {
     /** Whether the server is there. Asked without signing in. */
     suspend fun answers(): Boolean =
         try {
-            Web.exchange(request("GET", "/api/v1/public-settings", null, bare = true)).first == 200
+            Web.exchange(request("GET", SETTINGS, null, bare = true)).first == 200
         } catch (_: IOException) {
             false
         }
@@ -453,17 +476,9 @@ class Api(val server: String) {
 
     companion object {
         private const val PIECE = 64 * 1024
+        private const val SETTINGS = "/api/v1/public-settings"
 
         fun encode(s: String): String = s.encodeURLParameter()
-
-        /** Adds a scheme to a typed address: http for localhost and numeric IPs, else https. */
-        fun address(typed: String): String {
-            val t = typed.trim().trimEnd('/')
-            if (t.isEmpty() || t.contains("://")) return t
-            val host = t.substringBefore('/').substringBefore(':')
-            return (if (host == "localhost" || host.matches(Regex("[0-9.]+"))) "http://"
-            else "https://") + t
-        }
     }
 }
 

@@ -72,13 +72,15 @@ private fun JSONObject.rels(): List<String> =
     }
 
 /** The filters for which a matching book has a value, in the server's order. */
-suspend fun Api.facets(filters: Map<String, Picks>): List<Facet> =
-    (JSONObject(get("/api/v1/books/facets?${asked(filters)}")).optJSONArray("facets")
+suspend fun Api.facets(filters: Map<String, Picks>): List<Facet> {
+    needs(Needs.FILTERS)
+    return (JSONObject(get("/api/v1/books/facets?${asked(filters)}")).optJSONArray("facets")
             ?: JSONArray())
         .objects()
         .mapNotNull { it.optJSONObject("metadata") }
         .filter { it.text("rel") == "facet" && it.optBoolean("hasItems", true) }
         .map { Facet(it.text("key"), it.text("title")) }
+}
 
 /** The values of one filter among the books that match the others, most frequent first. */
 suspend fun Api.facet(

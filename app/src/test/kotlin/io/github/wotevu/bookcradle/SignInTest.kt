@@ -41,6 +41,9 @@ class SignInTest {
     private val server = MockWebServer()
     private val asked = CopyOnWriteArrayList<String>()
     @Volatile private var code = 200
+    @Volatile private var version = "v3.6.0"
+    @Volatile private var settings = "{}"
+    @Volatile private var hello: MockResponse? = null
     private val secret = "made-up-77"
 
     @Before
@@ -57,6 +60,9 @@ class SignInTest {
                                 if (code == 200) """{"accessToken":"a2","refreshToken":"b2"}"""
                                 else "{}",
                         )
+                    else if (p.endsWith("/healthcheck"))
+                        hello ?: MockResponse(body = """{"data":{"version":"$version"}}""")
+                    else if (p.endsWith("/public-settings")) MockResponse(body = settings)
                     else MockResponse(body = "[]")
                 }
             }
@@ -91,6 +97,12 @@ class SignInTest {
     private fun shown(s: String) =
         screen.onAllNodesWithText(s, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
+    private fun part(s: String) =
+        screen
+            .onAllNodesWithText(s, substring = true, useUnmergedTree = true)
+            .fetchSemanticsNodes()
+            .isNotEmpty()
+
     private fun type(name: String, s: String) =
         screen.onNode(hasContentDescription(name) and hasSetTextAction()).performTextReplacement(s)
 
@@ -112,10 +124,11 @@ class SignInTest {
         fill()
         press("Sign in")
         assertTrue(a.isFinishing)
+        assertEquals("/api/v1/healthcheck ", asked[0])
         assertEquals(
             "/api/v1/auth/login" to true,
-            asked[0].substringBefore(' ') to
-                ("\"username\":\"reader\"" in asked[0] && secret in asked[0]),
+            asked[1].substringBefore(' ') to
+                ("\"username\":\"reader\"" in asked[1] && secret in asked[1]),
         )
         assertEquals("b2", Keep.refresh)
         assertEquals("reader", Keep.user)
@@ -173,6 +186,74 @@ class SignInTest {
         press("Sign in")
         assertTrue(shown("Can’t reach the server. Is this phone on your home network?"))
         assertFalse(a.isFinishing)
+    }
+
+    @Test
+    fun singleSignOn() {
+        open()
+        fill()
+        code = 401
+        settings = """{"oidcEnabled":true,"oidcForceOnlyMode":false}"""
+        press("Sign in")
+        assertTrue(part("if you use that, your account needs a password too"))
+        code = 403
+        settings = """{"oidcEnabled":true,"oidcForceOnlyMode":true}"""
+        press("Sign in")
+        assertTrue(part("This server only allows single sign-on"))
+    }
+
+    @Test
+    fun somethingElseNeverGetsThePassword() {
+        open()
+        fill()
+        for (answer in
+            listOf(
+                MockResponse(body = "<html>Sign in with Authelia</html>"),
+                MockResponse(code = 404, body = "{}"),
+                MockResponse(body = "[]"),
+            )) {
+            hello = answer
+            type("Password", secret)
+            press("Sign in")
+            assertTrue(part("There is no Grimmory server at this address"))
+        }
+        hello = MockResponse(code = 502)
+        type("Password", secret)
+        press("Sign in")
+        assertTrue(shown("The server answered 502"))
+        assertFalse(asked.any { secret in it })
+        assertFalse(Keep.signedIn)
+    }
+
+    @Test
+    fun anAddressAtHomeNeedsNoHttp() {
+        val note = "This connection may not be encrypted"
+        open()
+        type("Server address", "books.example.org")
+        assertFalse(part(note))
+        type("Server address", "http://books.example.org")
+        assertTrue(part(note))
+        fill()
+        type("Server address", "localhost:${server.port}")
+        assertTrue(part(note))
+        press("Sign in")
+        assertTrue(a.isFinishing)
+        assertEquals("http://localhost:${server.port}", Keep.server)
+    }
+
+    @Test
+    fun theVersionOfTheServer() {
+        version = "v3.4.1"
+        Keep.server = server.url("/").toString().trimEnd('/')
+        Keep.user = "reader"
+        Keep.access = "a"
+        Keep.refresh = "b"
+        scenario =
+            ActivityScenario.launch(
+                ShellActivity.settings(app, io.github.wotevu.bookcradle.config.Page.SERVER)
+            )
+        screen.waitUntil(5_000) { part("Grimmory 3.4.1") }
+        assertTrue(part("The filters need 3.6 or newer."))
     }
 
     @Test

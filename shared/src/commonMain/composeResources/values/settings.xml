@@ -346,12 +346,15 @@
     <string name="set_server_note">Your sign-in is stored encrypted on this phone. Your password is never saved.</string>
     <string name="set_signed_in">Signed in</string>
     <string name="set_signed_in_as">Signed in as %1$s</string>
+    <string name="set_server_version">Grimmory %1$s</string>
+    <string name="set_server_old">The filters need %1$s or newer.</string>
     <string name="set_sign_out">Sign out</string>
     <string name="set_sign_out_about">The books on this phone stay</string>
     <string name="set_sign_out_question">Your books, progress and highlights stay on the server. Books on this phone, downloads, settings and replacements stay here.</string>
     <string name="set_sign_in_text">Use the same username and password as on your Grimmory server.</string>
     <string name="set_address">Server address</string>
     <string name="set_address_hint">books.example.org</string>
+    <string name="set_address_open">This connection may not be encrypted. That’s fine at home, but not on public Wi-Fi.</string>
     <string name="set_user">Username</string>
     <string name="set_password">Password</string>
     <string name="set_password_about">Sent only to your server. It is never saved on this phone.</string>
