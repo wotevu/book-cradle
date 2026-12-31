@@ -335,7 +335,7 @@ object S {
 
     // Read aloud
     val pitch = Pref("pitch", 10)
-    val speed = Pref("speed", 26)
+    val speed = Pref("speed", 10)
     val engine = Pref("engine", "")
     val voice = Pref("voice", "")
     val divide = Pref("divide", 1)

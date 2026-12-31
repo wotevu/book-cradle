@@ -853,7 +853,7 @@ class ReaderPanelsTest {
     }
 
     @Test
-    fun coloursAndBackgroundsOfOnesOwn() {
+    fun colorsAndBackgroundsOfOnesOwn() {
         r.act(Act.THEME)
         p.press("Text")
         a.popAll()
@@ -942,8 +942,9 @@ class ReaderPanelsTest {
         voice()
         val v = Speaker.reciter!!
         assertTrue(p.shows("Speed"))
+        assertEquals("a normal pace at first", 10, S.speed())
         p.press("Speed: more")
-        assertEquals(27, S.speed())
+        assertEquals(11, S.speed())
         slide("Speed", 40f)
         assertEquals(40, S.speed())
         p.press("40")
