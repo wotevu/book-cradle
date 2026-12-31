@@ -5,7 +5,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 
 /** Runs slow work beside the screen and delivers the result on it. */
@@ -27,6 +29,13 @@ object Work {
                 toScreen { fail(e) }
             }
         }
+
+    /**
+     * Ends what is running or waits. For tests: a window that was closed still saves its place a
+     * little later, and the next test would begin there.
+     */
+    internal suspend fun end() =
+        scope.coroutineContext.job.children.toList().forEach { it.cancelAndJoin() }
 
     /** Something to be done on the screen after a while, unless it is cancelled before. */
     class Later internal constructor(private val job: Job) {

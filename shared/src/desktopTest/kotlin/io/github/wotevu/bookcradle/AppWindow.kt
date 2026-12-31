@@ -18,10 +18,12 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import io.github.wotevu.bookcradle.core.Work
 import io.github.wotevu.bookcradle.desktop.DesktopStage
 import java.io.File
 import javax.swing.SwingUtilities
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.swing.Swing
 import org.jetbrains.skia.EncodedImageFormat
 
@@ -151,5 +153,6 @@ class AppWindow(
     fun close() {
         onScreenThread { scene.close() }
         owner.viewModelStore.clear()
+        runBlocking { Work.end() }
     }
 }
