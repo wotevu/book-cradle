@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer change makes the run for the older one pointless.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Android
+            tasks: testDebugUnitTest -Ppictures=no -Pforks=2
+          - name: Windows, macOS and Linux
+            tasks: :shared:desktopTest :desktop:compileKotlin
+          - name: Web and iPhone compile
+            tasks: :shared:compileKotlinWasmJs :shared:compileKotlinIosArm64
+    steps:
+      # The numbers name exact versions, so that nobody can change them under the same name.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: ./gradlew ${{ matrix.tasks }} --no-configuration-cache
+      - name: Keep the reports of failed tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports ${{ strategy.job-index }}
+          path: "*/build/reports/tests"
+          if-no-files-found: ignore
+          retention-days: 7

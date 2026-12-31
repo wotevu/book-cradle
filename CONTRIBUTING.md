@@ -8,7 +8,7 @@ Bug reports and ideas are welcome as [issues](../../issues).
 
 1. Set up the project as described in [docs/building.md](docs/building.md).
 2. Keep one change per pull request, with a test where that is possible.
-3. Format the code with ktfmt and run the tests.
+3. Format the code with ktfmt and run the tests. GitHub runs them again for every pull request.
 
 Shared code has to work on every system, not only on Android: put it in `shared`, and only what a system really does differently in its own folder.
 

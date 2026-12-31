@@ -1,0 +1,31 @@
+name: Libraries
+
+# Tells GitHub which libraries are in the app, so that it can warn when one has a security problem.
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.gradle.kts", "gradle/**", ".github/workflows/libraries.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      # Needed for handing in the list; this job runs nothing from pull requests.
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+          # Only what people install, not what is used for building and testing.
+          dependency-graph-include-configurations: "releaseRuntimeClasspath|desktopRuntimeClasspath"
