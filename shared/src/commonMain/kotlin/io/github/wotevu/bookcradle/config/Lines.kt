@@ -2,6 +2,7 @@ package io.github.wotevu.bookcradle.config
 
 import androidx.compose.runtime.Composable
 import io.github.wotevu.bookcradle.core.Act
+import io.github.wotevu.bookcradle.core.Crashes
 import io.github.wotevu.bookcradle.core.Fetcher
 import io.github.wotevu.bookcradle.core.Keep
 import io.github.wotevu.bookcradle.core.Pref
@@ -637,6 +638,14 @@ object Lines {
                         .with(Res.string.welcome_again_about, Res.string.welcome_again_words),
                     Setting.Link("tips", Res.string.tips, Icons.info, leads = false) { tipsAgain() }
                         .with(Res.string.tips_about, Res.string.tips_words),
+                    Setting.Link("crash", Res.string.crash_title, Icons.info, leads = false) {
+                            ask(Ask.Crash)
+                        }
+                        .with(
+                            Res.string.crash_row,
+                            Res.string.crash_words,
+                            there = { Crashes.last() != null },
+                        ),
                 ),
             ),
         )

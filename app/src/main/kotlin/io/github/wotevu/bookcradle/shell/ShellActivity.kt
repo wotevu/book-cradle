@@ -14,6 +14,7 @@ import androidx.core.view.WindowCompat
 import io.github.wotevu.bookcradle.config.Page
 import io.github.wotevu.bookcradle.config.SETTINGS
 import io.github.wotevu.bookcradle.config.SIGN_IN
+import io.github.wotevu.bookcradle.core.Crashes
 import io.github.wotevu.bookcradle.core.Opening
 import io.github.wotevu.bookcradle.core.S
 import io.github.wotevu.bookcradle.core.Start
@@ -102,7 +103,9 @@ class ShellActivity : Screen() {
             return
         val server = vm.api != null
         if (first) return
-        val last = Start.book()
+        // If the book was what made the app crash, it would do so at every start.
+        if (Crashes.ended) S.readerOpen.set(false)
+        val last = if (Crashes.ended) null else Start.book()
         // After signing out, start on the sign-in screen until the user chooses.
         if (!server && !S.noServer()) doors.signIn()
         // Without a server, only books on the phone can be opened.

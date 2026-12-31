@@ -396,4 +396,11 @@
     <string name="tips_said">The tips come again with the next book and the next time you read aloud</string>
     <string name="tips_about">For tapping a page and for read aloud</string>
     <string name="tips_words">hints help tutorial guide</string>
+    <string name="crash_title">Crash report</string>
+    <string name="crash_row">About the last time the app closed by itself</string>
+    <string name="crash_words">error bug problem closed unexpectedly send github issue</string>
+    <string name="crash_said">Sorry, the app crashed last time</string>
+    <string name="crash_look">Report</string>
+    <string name="crash_about">This helps to fix the problem. It stays on this phone until you send it. Reports on GitHub are public, so look through it first.</string>
+    <string name="crash_github">Report on GitHub</string>
 </resources>

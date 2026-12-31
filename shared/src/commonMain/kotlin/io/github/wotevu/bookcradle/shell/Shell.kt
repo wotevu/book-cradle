@@ -45,10 +45,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import io.github.wotevu.bookcradle.book.bookPages
 import io.github.wotevu.bookcradle.book.rememberWays
+import io.github.wotevu.bookcradle.config.Ask
 import io.github.wotevu.bookcradle.config.Asks
 import io.github.wotevu.bookcradle.config.SettingsViewModel
 import io.github.wotevu.bookcradle.config.rememberSettingsWays
 import io.github.wotevu.bookcradle.config.settingsPages
+import io.github.wotevu.bookcradle.core.Crashes
 import io.github.wotevu.bookcradle.core.S
 import io.github.wotevu.bookcradle.look.Foot
 import io.github.wotevu.bookcradle.look.KeysVeil
@@ -148,6 +150,15 @@ fun Shell(
             )
                 m.go()
         }
+    }
+    LaunchedEffect(Unit) {
+        if (!Crashes.ended || !tabs.lowest) return@LaunchedEffect
+        Crashes.ended = false
+        vm.tell(
+            Message(Res.string.crash_said, action = Res.string.crash_look) {
+                settings.ask(Ask.Crash)
+            }
+        )
     }
     if (home.away)
         LifecycleResumeEffect(vm) {

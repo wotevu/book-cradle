@@ -110,6 +110,7 @@ fun AskContent(a: Ask, ways: SettingsWays) =
                 Text(a.text, color = Look.colors.soft, style = Look.type.small)
                 Close(vm::close)
             }
+            Ask.Crash -> CrashReport(vm::close)
         }
     }
 

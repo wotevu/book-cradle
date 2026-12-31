@@ -17,6 +17,7 @@ suspend fun openApp(
     vault: Vault,
     database: () -> RoomDatabase.Builder<CradleDatabase>,
 ) {
+    Crashes.open()
     S.open(kept("settings"))
     Layouts.welcome(getString(Res.string.layout_mine))
     Keep.open(kept("sign-in"), vault)

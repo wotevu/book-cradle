@@ -5,6 +5,7 @@ import io.github.wotevu.bookcradle.core.Fetcher
 import io.github.wotevu.bookcradle.core.Folders
 import io.github.wotevu.bookcradle.core.Work
 import io.github.wotevu.bookcradle.core.databaseIn
+import io.github.wotevu.bookcradle.core.noteCrashes
 import io.github.wotevu.bookcradle.library.Covers
 import io.github.wotevu.bookcradle.openApp
 import io.github.wotevu.bookcradle.reader.AppSpeech
@@ -15,6 +16,7 @@ import kotlinx.coroutines.runBlocking
 /** Opens what is kept in the folders of [DesktopFolders], before the window is shown. */
 fun openDesktop() {
     val files = Folders.files
+    noteCrashes(System.getProperty("os.name") + " " + System.getProperty("os.version"))
     runBlocking {
         openApp(DesktopFolders::kept, FileVault((files / "key").toFile())) {
             databaseIn("$files")

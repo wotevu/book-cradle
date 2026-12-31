@@ -41,6 +41,8 @@ sealed interface Ask {
 
     /** A long text, such as a license. */
     class Paper(val name: String, val text: String) : Ask
+
+    data object Crash : Ask
 }
 
 /**

@@ -3,6 +3,7 @@ package io.github.wotevu.bookcradle
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import io.github.wotevu.bookcradle.core.*
@@ -21,9 +22,10 @@ open class App : Application(), androidx.work.Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
-        openFolders()
-        runBlocking { openApp(::kept, KeystoreVault) { databaseOf(this@App) } }
         appVersion = BuildConfig.VERSION_NAME
+        openFolders()
+        noteCrashes("Android ${Build.VERSION.RELEASE}, ${Build.MANUFACTURER} ${Build.MODEL}")
+        runBlocking { openApp(::kept, KeystoreVault) { databaseOf(this@App) } }
         elapsed = SystemClock::elapsedRealtime
         PhoneFiles.open(this)
         Covers.open(this)
