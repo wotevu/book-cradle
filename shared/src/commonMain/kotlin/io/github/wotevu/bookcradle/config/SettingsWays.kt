@@ -14,7 +14,7 @@ import io.github.wotevu.bookcradle.core.S
 import io.github.wotevu.bookcradle.core.Stats
 import io.github.wotevu.bookcradle.core.Work
 import io.github.wotevu.bookcradle.res.*
-import io.github.wotevu.bookcradle.shell.COLOURS
+import io.github.wotevu.bookcradle.shell.COLORS
 import io.github.wotevu.bookcradle.shell.Doors
 import io.github.wotevu.bookcradle.shell.Message
 import io.github.wotevu.bookcradle.shell.ShellViewModel
@@ -65,7 +65,7 @@ class SettingsWays(
 
     override fun about() = settings(Page.ABOUT)
 
-    fun colours() = to(COLOURS)
+    fun colors() = to(COLORS)
 
     /** Out of this screen; where it is the only one of its window, out of the window. */
     fun back() {

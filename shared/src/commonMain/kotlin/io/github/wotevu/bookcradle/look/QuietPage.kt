@@ -103,7 +103,7 @@ private fun DrawScope.books(books: Color, last: Color, ground: Boolean, lean: Fl
             drawRect(books, Offset(30f, 31f), Size(11f, 48f))
             drawRect(books, Offset(45f, 37f), Size(11f, 42f))
         }
-        // In one colour, a thin gap separates the last two books.
+        // In one color, a thin gap separates the last two books.
         if (books == last) clipPath(leaning(1.6f), ClipOp.Difference) { others() } else others()
         drawPath(leaning(), last)
     }

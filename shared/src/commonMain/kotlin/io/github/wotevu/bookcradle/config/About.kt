@@ -19,7 +19,7 @@ import io.github.wotevu.bookcradle.res.*
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
-/** Bundled fonts, each with its licence file. */
+/** Bundled fonts, each with its license file. */
 private val fonts =
     listOf(
         "Lora" to "Lora-OFL.txt",

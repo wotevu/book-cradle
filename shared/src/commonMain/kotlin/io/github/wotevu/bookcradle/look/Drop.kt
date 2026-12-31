@@ -115,7 +115,7 @@ fun DropBox(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -
 
 /**
  * A [DropMenu] row. [chosen] is for single-choice or toggle rows; null for a plain row. A chosen
- * row uses the accent colour and has a tick at its end, unless [end] puts something else there.
+ * row uses the accent color and has a tick at its end, unless [end] puts something else there.
  */
 @Composable
 fun DropItem(

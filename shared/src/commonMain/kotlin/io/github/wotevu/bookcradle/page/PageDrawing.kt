@@ -104,7 +104,7 @@ private fun DrawScope.paper(s: PageState) {
     } else drawRect(paper.pattern, alpha = alpha)
 }
 
-/** The chapter at the top and as many neighbours as are in view. */
+/** The chapter at the top and as many neighbors as are in view. */
 private fun DrawScope.flow(s: PageState, p: Laid, y: Int) {
     clipRect(top = s.areaTop.toFloat(), bottom = s.areaBottom.toFloat()) {
         var top = s.areaTop - y

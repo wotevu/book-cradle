@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.luminance
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** Contrast of two opaque colours after the WCAG rules, from 1 to 21. */
+/** Contrast of two opaque colors after the WCAG rules, from 1 to 21. */
 fun contrast(a: Color, b: Color): Double {
     val x = a.luminance() + .05
     val y = b.luminance() + .05

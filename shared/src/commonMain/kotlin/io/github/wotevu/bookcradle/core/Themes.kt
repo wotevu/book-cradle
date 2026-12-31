@@ -8,8 +8,8 @@ import io.github.wotevu.bookcradle.time.now
 import kotlinx.datetime.LocalTime
 
 /**
- * A page theme. [all] holds every visual setting for user themes; built-in ones only set colours
- * and texture.
+ * A page theme. [all] holds every visual setting for user themes; built-in ones only set colors and
+ * texture.
  */
 class Theme(
     val name: String,

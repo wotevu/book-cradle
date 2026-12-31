@@ -126,7 +126,7 @@ class LookPicturesTest {
 
     @Test
     fun cloth() {
-        // A book without a picture: the title on coloured cloth.
+        // A book without a picture: the title on colored cloth.
         Covers.source = { ByteArray(3) }
         picture("covers-cloth") {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -7,7 +7,7 @@ import io.github.wotevu.bookcradle.look.Palette
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-/** The colours of a [Palette] for View-based screens, by the part they paint, all opaque. */
+/** The colors of a [Palette] for View-based screens, by the part they paint, all opaque. */
 class Shades(val from: Palette) {
     private fun Color.solid() = copy(alpha = 1f).toArgb()
 
@@ -18,7 +18,7 @@ class Shades(val from: Palette) {
     /** Header of the reader's side drawer. */
     val head = from.card.solid()
     val dialog = from.card.solid()
-    /** Popups look raised: a lighter surface in dark themes, plain card colour in light ones. */
+    /** Popups look raised: a lighter surface in dark themes, plain card color in light ones. */
     val popup = (if (from.light) from.card else from.card2).solid()
     /** The reader's bars. Opaque, because the page behind may be dark while the app is light. */
     val panel = from.card.solid()
@@ -33,7 +33,7 @@ class Shades(val from: Palette) {
     val moon = from.skyAccent.solid()
     val star = from.star.solid()
 
-    /** Selection fill. A custom accent colour is toned down until text on it is readable. */
+    /** Selection fill. A custom accent color is toned down until text on it is readable. */
     val filled: Int
     val accent: Int
     /**
@@ -63,7 +63,7 @@ class Shades(val from: Palette) {
     }
 }
 
-/** Colour maths for opaque colours, using the WCAG contrast rules. */
+/** Color maths for opaque colors, using the WCAG contrast rules. */
 private object Hue {
     const val BLACK = 0xFF000000.toInt()
     const val WHITE = -1
@@ -115,12 +115,12 @@ private object Hue {
 }
 
 /**
- * Theme of the View-based screens (everything but the page). All colours come from
+ * Theme of the View-based screens (everything but the page). All colors come from
  * [AppThemes.palette].
  */
 object Skin {
     private var now = Shades(AppThemes.night.palette)
-    /** The palette the colours were made from. */
+    /** The palette the colors were made from. */
     val palette
         get() = now.from
 

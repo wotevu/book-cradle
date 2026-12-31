@@ -66,13 +66,13 @@ class ShellActivity : Screen() {
                         val c = Look.colors
                         val under = remember { UnderClock() }
                         val sky = under.sky
-                        // Panels on this activity use the same colours. Over the night sky, status
+                        // Panels on this activity use the same colors. Over the night sky, status
                         // bar icons follow the sky.
                         SideEffect {
                             light = c.light
                             clock = if (sky) c.onSky().light else c.light
                             root.setBackgroundColor(c.bg.toArgb())
-                            recolour()
+                            recolor()
                             bars()
                         }
                         CompositionLocalProvider(
@@ -150,8 +150,8 @@ class ShellActivity : Screen() {
         /** Intent for the sign-in screen, which closes itself when done. */
         fun signIn(c: Context): Intent = at(c, SIGN_IN)
 
-        /** Intent for the colour screen alone, from other activities; Back returns to them. */
-        fun colours(c: Context): Intent = at(c, COLOURS)
+        /** Intent for the color screen alone, from other activities; Back returns to them. */
+        fun colors(c: Context): Intent = at(c, COLORS)
     }
 
     override fun signedIn(): Boolean = aside.also { if (it) finish() }

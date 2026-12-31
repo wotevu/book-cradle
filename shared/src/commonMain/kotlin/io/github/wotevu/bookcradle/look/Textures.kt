@@ -205,7 +205,7 @@ object Textures {
     }
 
     /**
-     * Linen: a grey photo tile of real cloth tinted with [base]; [strength] is how much the threads
+     * Linen: a gray photo tile of real cloth tinted with [base]; [strength] is how much the threads
      * stand out.
      */
     private suspend fun cloth(base: Int, strength: Double): Tile {

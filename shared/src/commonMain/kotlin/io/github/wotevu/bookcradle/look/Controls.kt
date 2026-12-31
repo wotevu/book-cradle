@@ -177,7 +177,7 @@ fun IconAction(
 
 /**
  * Small clickable label with a thin border: shelf, genre or tag. [count] follows the text in a
- * quieter colour. For single choice, see [Words].
+ * quieter color. For single choice, see [Words].
  */
 @Composable
 fun Chip(
@@ -232,8 +232,8 @@ fun Chip(
 
 /**
  * Single-choice row of words; the selected one is brighter and underlined. Used for list types,
- * filters and screen sections. [count] follows a word in a quieter colour. The row can scroll if
- * the words do not fit; pass [scroll] for that.
+ * filters and screen sections. [count] follows a word in a quieter color. The row can scroll if the
+ * words do not fit; pass [scroll] for that.
  */
 @Composable
 fun <T> Words(
@@ -304,8 +304,8 @@ fun Word(
 }
 
 /**
- * Thickness of the selection underline. On e-ink it has the same colour as other lines, so
- * thickness distinguishes it.
+ * Thickness of the selection underline. On e-ink it has the same color as other lines, so thickness
+ * distinguishes it.
  */
 fun Palette.under(): Dp = if (paper) 4.dp else 2.dp
 
@@ -325,7 +325,7 @@ fun Tag(text: String, modifier: Modifier = Modifier) =
 
 /**
  * Equal-width segments over a thin line. The selected one is brighter and underlined in the accent
- * colour.
+ * color.
  */
 @Composable
 fun <T> Segments(
@@ -387,7 +387,7 @@ fun <T> Segments(
 
 /**
  * List row: icon, title, description and trailing content. [warm] marks the primary row with an
- * accent-coloured icon.
+ * accent-colored icon.
  */
 @Composable
 fun ListRow(
@@ -448,8 +448,8 @@ fun Toggle(on: Boolean, onChange: ((Boolean) -> Unit)?, modifier: Modifier = Mod
             .clip(Shapes.pill)
             .background(if (on) c.accent2 else c.card3)
     ) {
-        // The knob is muted when off. When on it uses the light colour: onAccent in light themes,
-        // the text colour in dark ones.
+        // The knob is muted when off. When on it uses the light color: onAccent in light themes,
+        // the text color in dark ones.
         Box(
             Modifier.offset(x, 3.dp)
                 .size(20.dp)

@@ -192,7 +192,7 @@ class Seat(val x: Float, val y: Float, val wide: Float)
 /**
  * Finds where to put the label of spot [i] in a diagram [wide] by [high]. Later spots overlap
  * earlier ones, so the visible part may be irregular: the label must lie entirely within one
- * rectangle of its own spot, as close to that rectangle's centre and as wide as possible.
+ * rectangle of its own spot, as close to that rectangle's center and as wide as possible.
  */
 internal fun seat(spots: List<Spot>, i: Int, wide: Float, high: Float): Seat {
     fun mine(f: Frame, x: Float, y: Float) =
@@ -223,8 +223,8 @@ private const val HIGH = 280f
 
 /**
  * Diagram of a screen with its areas; tapping one selects it. Areas are filled with the background
- * colour, not transparent, because they can overlap. On e-ink every line is black, so the selected
- * one is filled grey.
+ * color, not transparent, because they can overlap. On e-ink every line is black, so the selected
+ * one is filled gray.
  */
 @Composable
 private fun PagePicture(spots: List<Spot>, chosen: Int, onChoose: (Int) -> Unit, marks: Boolean) {

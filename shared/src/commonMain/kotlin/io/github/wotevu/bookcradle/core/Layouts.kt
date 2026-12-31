@@ -5,7 +5,7 @@ import io.github.wotevu.bookcradle.json.JSONObject
 
 /**
  * Page layout: font, size, spacing, indents and margins. The counterpart of a theme, which holds
- * the colours.
+ * the colors.
  */
 class Layout(val name: String, val values: Map<String, Any>) {
     @Suppress("UNCHECKED_CAST") fun <T : Any> of(p: Pref<T>): T = values[p.key] as? T ?: p.default

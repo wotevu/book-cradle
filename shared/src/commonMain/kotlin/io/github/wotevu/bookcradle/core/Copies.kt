@@ -164,7 +164,7 @@ object Copies {
     /**
      * Whether the server's file differs from the stored one. [book] must be fresh from the server
      * or its list. The server gives no checksum or modification time, only the file id and size in
-     * KB. The file name is ignored because reorganising the library changes it.
+     * KB. The file name is ignored because reorganizing the library changes it.
      */
     fun stale(book: Book): Boolean =
         known(book.id)?.let {

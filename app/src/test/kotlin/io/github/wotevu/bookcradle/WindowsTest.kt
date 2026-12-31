@@ -459,7 +459,7 @@ class WindowsTest {
      * Whatever the page looks like and whichever theme the app has, the words on it can be read.
      */
     @Test
-    fun coloursOnEveryPage() {
+    fun colorsOnEveryPage() {
         for (t in AppThemes.all) for (page in Themes.list()) {
             val q =
                 t.palette.onPage(

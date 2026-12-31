@@ -375,8 +375,8 @@ class PageStyle(
 }
 
 /**
- * A colour of the book, adjusted to be readable on this page. Null for black, white and grey, which
- * books use for ordinary text, so that the chosen colour applies.
+ * A color of the book, adjusted to be readable on this page. Null for black, white and gray, which
+ * books use for ordinary text, so that the chosen color applies.
  */
 internal fun readable(color: Color, night: Boolean): Color? {
     val h = color.hsv()

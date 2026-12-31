@@ -35,7 +35,7 @@ sealed interface NoteSheet {
 
 /**
  * Notebook screen state. [total]: count before filtering and search; [counts] per type respect the
- * search and colour filter. [colors]: colours in use. [shown]: the filtered entries, newest first.
+ * search and color filter. [colors]: colors in use. [shown]: the filtered entries, newest first.
  */
 @Immutable
 data class NotesState(
@@ -109,7 +109,7 @@ class NotesViewModel(val book: Long, private val shell: ShellViewModel) : ViewMo
                 .entries
                 .sortedByDescending { it.value }
                 .map { it.key }
-        // Reset the colour filter if no entry has that colour any more.
+        // Reset the color filter if no entry has that color any more.
         if (color !in colors) color = null
         val word = find.trim()
         fun fits(e: Entry) =

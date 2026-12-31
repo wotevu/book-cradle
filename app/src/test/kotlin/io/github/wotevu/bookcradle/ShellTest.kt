@@ -261,7 +261,7 @@ class ShellTest {
     }
 
     @Test
-    fun aNewThemeColoursTheRunningApp() {
+    fun aNewThemeColorsTheRunningApp() {
         val a = start()
         fun ground() = (a.root.background as android.graphics.drawable.ColorDrawable).color
         assertEquals(AppThemes.night.palette.bg.toArgb(), ground())

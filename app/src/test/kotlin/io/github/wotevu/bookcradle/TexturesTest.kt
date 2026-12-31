@@ -40,7 +40,7 @@ class TexturesTest {
         }
 
     /** Brightness of each pixel, row by row. */
-    private fun grey(b: Bitmap): Array<DoubleArray> {
+    private fun gray(b: Bitmap): Array<DoubleArray> {
         val a = IntArray(b.width * b.height)
         b.getPixels(a, 0, b.width, 0, 0, b.width, b.height)
         return Array(b.height) { y ->
@@ -91,7 +91,7 @@ class TexturesTest {
     @Test
     fun seamless() {
         for (k in all) {
-            val g = grey(tile(k.id))
+            val g = gray(tile(k.id))
             val w = g[0].size
             val h = g.size
             val across =
@@ -117,7 +117,7 @@ class TexturesTest {
         // Old paper, parchment and leather are mottled on purpose.
         val mottled = mapOf("night-leather" to 1.6, "day-old" to 2.0, "day-parchment" to 3.0)
         for (k in all) {
-            val g = grey(tiled(tile(k.id), 512, 512))
+            val g = gray(tiled(tile(k.id), 512, 512))
             val spread = blotches(g, 64)
             println(
                 "%-14s tile %d x %d  mean %.2f  sd %.2f  blotches 8: %.2f  16: %.2f  32: %.2f  64: %.2f"

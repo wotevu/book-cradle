@@ -343,7 +343,7 @@ class ReadingPageTest {
         ReadingMode.now = ReadingMode.SCROLL
         Themes.apply(Themes.DAY)
         open()
-        /** How many dots have the colour of the made-up picture. */
+        /** How many dots have the color of the made-up picture. */
         fun seen(): Int {
             val b = ImageIO.read(window.picture("page-picture").inputStream())
             return (0 until b.height).sumOf { y ->

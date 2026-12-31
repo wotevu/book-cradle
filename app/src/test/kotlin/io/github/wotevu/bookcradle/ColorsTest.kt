@@ -41,7 +41,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-420dpi")
-class ColoursTest {
+class ColorsTest {
     @get:Rule val screen = createEmptyComposeRule()
     private val app
         get() = RuntimeEnvironment.getApplication()
@@ -65,7 +65,7 @@ class ColoursTest {
 
     private fun page(): ShellActivity {
         scenario?.close()
-        scenario = ActivityScenario.launch(ShellActivity.colours(app))
+        scenario = ActivityScenario.launch(ShellActivity.colors(app))
         lateinit var a: ShellActivity
         scenario!!.onActivity { a = it }
         screen.waitForIdle()
@@ -156,7 +156,7 @@ class ColoursTest {
         )
         assertTrue(S.amoled())
         assertEquals(Color.Black, AppThemes.palette().bg)
-        // A backup with a setting that is not known and a colour that is not in the list.
+        // A backup with a setting that is not known and a color that is not in the list.
         S.restore(
             """{"unknown":1,"accent":${0xFF90CAF9.toInt()},"fontColor":${0xFF222222.toInt()}}"""
         )
@@ -231,7 +231,7 @@ class ColoursTest {
     }
 
     @Test
-    fun aColourOfOnesOwn() {
+    fun aColorOfOnesOwn() {
         val a = page()
         assertTrue(shown("Theme default"))
         press(hasContentDescription("Custom color"))
@@ -248,7 +248,7 @@ class ColoursTest {
     }
 
     @Test
-    fun thePageOfABookKeepsItsColours() {
+    fun thePageOfABookKeepsItsColors() {
         page()
         val before = Triple(S.fontColor(), S.backColor(), S.texture())
         tile("Paper")

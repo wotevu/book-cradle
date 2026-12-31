@@ -196,7 +196,7 @@ class ReaderActivity : Screen(), Device, SensorEventListener {
     private fun bars() {
         val all = menuOpen || covered
         // The icons of the status bar are read against what is on top: a screen of the app, or the
-        // page with colours of its own.
+        // page with colors of its own.
         val dark = if (all && !pageLookedAt) Skin.night else Themes.dark(S.fontColor())
         if (Build.VERSION.SDK_INT >= 30)
             window.insetsController?.let { c ->

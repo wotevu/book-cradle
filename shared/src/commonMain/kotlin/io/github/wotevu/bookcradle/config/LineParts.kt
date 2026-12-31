@@ -72,7 +72,7 @@ internal fun Sought(on: Boolean, marked: Boolean = true, content: @Composable ()
     }
 }
 
-/** Current value at the end of a clickable row, in the accent colour, without a border. */
+/** Current value at the end of a clickable row, in the accent color, without a border. */
 @Composable
 internal fun Value(text: String, modifier: Modifier = Modifier) =
     Text(

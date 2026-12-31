@@ -800,7 +800,7 @@ class BookPageTest {
         assertEquals(listOf("Saved in 1 of 2 books"), shell.heard())
     }
 
-    /** Every book gets back what it had, not what its neighbour had. */
+    /** Every book gets back what it had, not what its neighbor had. */
     @Test
     fun theLastEditOfSeveralBooksCanBeUndone() {
         val genres =

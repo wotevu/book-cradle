@@ -64,7 +64,7 @@ internal class PullRing(private val dp: (Float) -> Float) {
         if (!visible) return
         val began = since ?: TimeSource.Monotonic.markNow().also { since = it }
         val part = ((abs(pull) - dp(VISIBLE)) / (dp(CLOSED) - dp(VISIBLE))).coerceAtMost(1f)
-        val centre = Offset(width / 2f, if (pull < 0) dp(30f) else height - dp(63f))
+        val center = Offset(width / 2f, if (pull < 0) dp(30f) else height - dp(63f))
         val radius = dp(14.5f)
         val angle = if (S.eink()) START else START + began.elapsedNow().inWholeMilliseconds * PER_MS
         on.drawArc(
@@ -72,7 +72,7 @@ internal class PullRing(private val dp: (Float) -> Float) {
             angle,
             360f * part,
             false,
-            centre - Offset(radius, radius),
+            center - Offset(radius, radius),
             Size(2 * radius, 2 * radius),
             style = Stroke(dp(3f)),
         )
@@ -82,8 +82,8 @@ internal class PullRing(private val dp: (Float) -> Float) {
         val way = Offset(cos(a).toFloat(), sin(a).toFloat())
         on.drawLine(
             color,
-            centre + way * (radius - dp(2.2f)),
-            centre + way * (radius + dp(2.2f)),
+            center + way * (radius - dp(2.2f)),
+            center + way * (radius + dp(2.2f)),
             dp(1.2f),
         )
     }

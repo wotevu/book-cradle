@@ -64,10 +64,10 @@ import io.github.wotevu.bookcradle.library.Covers
 
 /**
  * Book cover, 1.5 times as tall as [width], with its badges. While loading, or without an image, it
- * shows the title on a coloured background. [name] is the content description, needed only where
- * the cover stands alone. [moon]: reading progress, 0 to 1. [number]: number in the series.
- * [dimmed]: already read, among unread ones. [here]: the current book. [coming]: a download is in
- * progress. [rating]: stars, 0 for none.
+ * shows the title on a colored background. [name] is the content description, needed only where the
+ * cover stands alone. [moon]: reading progress, 0 to 1. [number]: number in the series. [dimmed]:
+ * already read, among unread ones. [here]: the current book. [coming]: a download is in progress.
+ * [rating]: stars, 0 for none.
  */
 @Composable
 fun Cover(
@@ -193,7 +193,7 @@ fun NumberTag(text: String, modifier: Modifier = Modifier) =
         maxLines = 1,
     )
 
-/** Dark disc behind a cover badge icon, so it stays visible on any cover colour. */
+/** Dark disc behind a cover badge icon, so it stays visible on any cover color. */
 @Composable
 internal fun Disc(size: Dp, modifier: Modifier, content: @Composable BoxScope.() -> Unit) =
     Box(
@@ -245,15 +245,15 @@ fun MissingCover(width: Dp, text: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * Header background of the book screen: the [cover] colour, darkened or lightened until all theme
- * colours are readable on it.
+ * Header background of the book screen: the [cover] color, darkened or lightened until all theme
+ * colors are readable on it.
  */
 fun Palette.behind(cover: Color): Color {
     val c = cover.hsl()
     return Color.hsl(c.hue, c.saturation.coerceIn(0f, .46f), if (light) .9f else .2f)
 }
 
-/** Average colour of the cover; null until the image has loaded. */
+/** Average color of the cover; null until the image has loaded. */
 @Composable
 fun coverColor(book: Book): Color? {
     val context = LocalPlatformContext.current
@@ -297,7 +297,7 @@ suspend fun coverPicture(context: PlatformContext, book: Book, words: TextMeasur
     return s
 }
 
-/** Placeholder cover: the title on a cloth of its own colour. */
+/** Placeholder cover: the title on a cloth of its own color. */
 @Composable
 private fun rememberCloth(book: Book): Painter {
     val words = rememberTextMeasurer(0)

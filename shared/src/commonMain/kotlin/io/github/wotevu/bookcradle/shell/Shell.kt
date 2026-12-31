@@ -228,7 +228,7 @@ fun Shell(
                         nav.popBackStack()
                     }
                 }
-                page(COLOURS) { ColoursScreen() }
+                page(COLORS) { ColorsScreen() }
                 page(WELCOME, sky = true) {
                     WelcomeScreen(home.signedIn, doors::signIn) {
                         S.welcomed.set(true)

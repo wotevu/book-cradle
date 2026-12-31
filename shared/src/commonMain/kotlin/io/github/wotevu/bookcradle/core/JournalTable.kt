@@ -10,7 +10,7 @@ import androidx.room3.Upsert
 
 /**
  * One sitting with a book, counted on this device. [started] and [ended] are local wall-clock
- * times, so travelling never moves a night. A sitting lies within one calendar day and one night.
+ * times, so traveling never moves a night. A sitting lies within one calendar day and one night.
  */
 @Entity(tableName = "sittings", primaryKeys = ["started", "book"])
 data class SittingRow(

@@ -50,7 +50,7 @@ import kotlinx.coroutines.yield
 
 /**
  * What the page of an open book shows and how it moves. It shows one chapter at a time, scrolled or
- * page by page; in endless scrolling the neighbours follow above and below. [ReadingPage] draws it
+ * page by page; in endless scrolling the neighbors follow above and below. [ReadingPage] draws it
  * and passes on what fingers, mouse and keys do.
  */
 @Stable
@@ -432,7 +432,7 @@ class PageState(
         layAhead(index)
     }
 
-    /** Lays out the neighbours, so that turning a page or scrolling on does not have to wait. */
+    /** Lays out the neighbors, so that turning a page or scrolling on does not have to wait. */
     private fun layAhead(i: Int) {
         val s = session ?: return
         for (n in listOf(i + 1, i - 1, i + 2)) if (n in s.contents.spine.indices && here(n) == null)

@@ -25,7 +25,7 @@ fun Number.grouped(): String {
 /** In hexadecimal, capital letters, at least [digits] long. */
 fun Int.hex(digits: Int): String = toUInt().toString(16).uppercase().padStart(digits, '0')
 
-/** The colour in "#RRGGBB" or "#AARRGGBB"; null if it is something else. */
+/** The color in "#RRGGBB" or "#AARRGGBB"; null if it is something else. */
 fun readColor(s: String): Int? =
     s.takeIf { it.startsWith('#') && (it.length == 7 || it.length == 9) }
         ?.drop(1)

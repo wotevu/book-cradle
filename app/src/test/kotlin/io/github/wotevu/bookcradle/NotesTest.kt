@@ -161,7 +161,7 @@ class NotesTest {
     }
 
     @Test
-    fun changingANoteKeepsItsColourAndStyle() {
+    fun changingANoteKeepsItsColorAndStyle() {
         shell.refresh()
         val vm = notes()
         val e = entry(vm, "Every clock")

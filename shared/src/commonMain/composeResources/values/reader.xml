@@ -14,7 +14,7 @@
     <string name="reader_speed">Speed</string>
     <string name="reader_start">Start</string>
     <string name="reader_undo">Undo changes</string>
-    <string name="reader_use_colour">Use this color</string>
+    <string name="reader_use_color">Use this color</string>
     <string name="minutes">Minutes</string>
     <string name="after_minutes">After %1$d min</string>
     <string name="side_left">Left</string>
@@ -142,7 +142,7 @@
     <string name="ruler_dark">Dim the rest</string>
     <string name="ruler_lines">Height in lines</string>
     <string name="ruler_clear">Transparency</string>
-    <string name="ruler_colour">Ruler color</string>
+    <string name="ruler_color">Ruler color</string>
     <string name="look_first_word">Highlight the first word of each sentence</string>
     <string name="look_first_letters">Highlight the first letters of each word</string>
     <string name="look_eyes">Eye comfort</string>
@@ -184,16 +184,16 @@
     <string name="theme_save">Save these colors</string>
     <string name="theme_mine">My colors</string>
     <string name="theme_saved">Colors saved</string>
-    <string name="theme_colours_only">Only change the colors</string>
-    <string name="theme_colours_only_about">Off: the ones you saved also change the font, size and margins</string>
+    <string name="theme_colors_only">Only change the colors</string>
+    <string name="theme_colors_only_about">Off: the ones you saved also change the font, size and margins</string>
     <string name="theme_file_wrong">This file has no page colors in it</string>
     <string name="theme_own">Custom colors</string>
     <string name="theme_replace">Update with current look</string>
     <string name="theme_replace_about">Uses the page as you see it</string>
-    <string name="colour_text">Text</string>
-    <string name="colour_page">Page</string>
-    <string name="colour_links_night">Links (night)</string>
-    <string name="look_reset_colours">Reset colors</string>
+    <string name="color_text">Text</string>
+    <string name="color_page">Page</string>
+    <string name="color_links_night">Links (night)</string>
+    <string name="look_reset_colors">Reset colors</string>
     <string name="background_clear">Transparency</string>
     <string name="background_blur">Blur</string>
     <string name="look_reset_background">Reset background</string>
@@ -282,7 +282,7 @@
     <string name="bar_chapter_where">Chapter name position</string>
     <string name="bar_chapter_room">Chapter name margin</string>
     <string name="bar_room">Status bar margin</string>
-    <string name="bar_colour">Status bar background</string>
+    <string name="bar_color">Status bar background</string>
     <string name="bar_time_left">Time left</string>
     <string name="bar_time_left_about">For the chapter and the book</string>
     <string name="bar_time_only">Only in the reader menu</string>
@@ -402,7 +402,7 @@
     <string name="mark_green">Green</string>
     <string name="mark_orange">Orange</string>
     <string name="mark_pink">Pink</string>
-    <string name="mark_grey">Gray</string>
+    <string name="mark_gray">Gray</string>
     <string name="mark_blue">Blue</string>
     <string name="mark_delete">Delete this highlight and its note?</string>
     <string name="note_hint">Your note</string>
@@ -466,7 +466,7 @@
     <string name="keep_align">Centered lines</string>
     <string name="keep_fonts">Fonts</string>
     <string name="keep_sizes">Font sizes</string>
-    <string name="keep_colours">Colors</string>
+    <string name="keep_colors">Colors</string>
     <string name="keep_indents">Indents</string>
     <string name="keep_spacing">Paragraph spacing</string>
 </resources>

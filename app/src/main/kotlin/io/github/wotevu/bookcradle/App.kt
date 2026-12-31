@@ -15,7 +15,7 @@ import kotlinx.coroutines.runBlocking
 import okio.Path.Companion.toOkioPath
 
 open class App : Application(), androidx.work.Configuration.Provider {
-    /** WorkManager is initialised on first use, so app start does not wait for it. */
+    /** WorkManager is initialized on first use, so app start does not wait for it. */
     override val workManagerConfiguration
         get() = androidx.work.Configuration.Builder().build()
 

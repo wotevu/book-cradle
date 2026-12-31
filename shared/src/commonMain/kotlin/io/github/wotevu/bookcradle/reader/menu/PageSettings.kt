@@ -116,7 +116,7 @@ fun Stage.rulerSettings() =
             Slide(stringResource(Res.string.ruler_clear), now(S.rulerAlpha), 0..95, 5, { "$it%" }) {
                 S.rulerAlpha.set(it)
             }
-            ColourLine(stringResource(Res.string.ruler_colour), S.rulerColor)
+            ColorLine(stringResource(Res.string.ruler_color), S.rulerColor)
         }
     }
 
@@ -267,7 +267,7 @@ fun Stage.bottomLineSettings() =
                     Number(stringResource(Res.string.bar_chapter_room), S.barChapterMargin, 0..60)
                 }
                 Number(stringResource(Res.string.bar_room), S.barMargin, 0..40)
-                ColourLine(stringResource(Res.string.bar_colour), S.barBack, alpha = true)
+                ColorLine(stringResource(Res.string.bar_color), S.barBack, alpha = true)
             }
             Hairline()
             Switch(

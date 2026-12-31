@@ -10,7 +10,7 @@ import io.github.wotevu.bookcradle.res.*
 import org.jetbrains.compose.resources.StringResource
 
 /**
- * Every colour a screen may use, by purpose. Only this file defines colours; everything drawn uses
+ * Every color a screen may use, by purpose. Only this file defines colors; everything drawn uses
  * [Look.colors].
  */
 @Immutable
@@ -25,8 +25,8 @@ data class Palette(
     val soft: Color,
     val faint: Color,
     /**
-     * Accent colour for text, icons, buttons and the moon. [accent2]: darker, for an enabled
-     * switch; [accentBg]: tint behind icons; [onAccent]: content on the accent.
+     * Accent color for text, icons, buttons and the moon. [accent2]: darker, for an enabled switch;
+     * [accentBg]: tint behind icons; [onAccent]: content on the accent.
      */
     val accent: Color,
     val accent2: Color,
@@ -38,8 +38,8 @@ data class Palette(
     /** Scrim behind bottom sheets. */
     val scrim: Color,
     /**
-     * Night sky card gradient, from the light corner down, and its content colours. Dark in light
-     * themes too, so it has its own accent and on-accent colours.
+     * Night sky card gradient, from the light corner down, and its content colors. Dark in light
+     * themes too, so it has its own accent and on-accent colors.
      */
     val sky1: Color,
     val sky2: Color,
@@ -80,7 +80,7 @@ data class Palette(
     val rim
         get() = if (paper) line else text.copy(alpha = .22f)
 
-    /** Colours for content on the sky card, or on the dark disc behind a cover badge. */
+    /** Colors for content on the sky card, or on the dark disc behind a cover badge. */
     fun onSky() =
         copy(
             bg = sky3,
@@ -98,7 +98,7 @@ data class Palette(
         )
 
     /**
-     * Colours for the book screen, which has its own background: [back] is the background and [ink]
+     * Colors for the book screen, which has its own background: [back] is the background and [ink]
      * the text. The accent stays, lightened or darkened as needed.
      */
     fun onPage(back: Color, ink: Color): Palette {
@@ -137,7 +137,7 @@ data class Palette(
             )
 
     /**
-     * This theme with the user's accent colour, lightened or darkened only as far as readability
+     * This theme with the user's accent color, lightened or darkened only as far as readability
      * requires.
      */
     fun accented(c: Color): Palette {
@@ -482,7 +482,7 @@ object AppThemes {
         )
 
     /**
-     * E-ink palette, overriding the chosen theme: pure black on white, with one grey for selected
+     * E-ink palette, overriding the chosen theme: pure black on white, with one gray for selected
      * or pressable things.
      */
     val ink =
@@ -523,17 +523,17 @@ object AppThemes {
     /** The active theme; [DayNight] decides which. */
     fun chosen() = of(S.appTheme())
 
-    /** Colours of [t] with the settings applied: AMOLED black and the user's accent colour. */
+    /** Colors of [t] with the settings applied: AMOLED black and the user's accent color. */
     fun dressed(t: AppTheme): Palette =
         t.palette
             .let { if (S.amoled()) it.black() else it }
             .let { if (S.accent() == 0) it else it.accented(Color(S.accent()).copy(alpha = 1f)) }
 
-    /** Colours for everything currently shown. */
+    /** Colors for everything currently shown. */
     fun palette(): Palette = if (S.eink()) ink else dressed(chosen())
 }
 
-/** Preset accent colours. Each theme lightens or darkens them as needed for readability. */
+/** Preset accent colors. Each theme lightens or darkens them as needed for readability. */
 class Accent(val name: StringResource, val color: Color)
 
 val accents =

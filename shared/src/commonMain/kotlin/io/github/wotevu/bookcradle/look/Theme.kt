@@ -61,7 +61,7 @@ class Lettering(book: FontFamily) {
             lineHeight = (size * line).sp,
             letterSpacing = space,
             fontStyle = slant,
-            // Line height is centred, so text sits in the middle of its button.
+            // Line height is centered, so text sits in the middle of its button.
             lineHeightStyle =
                 LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         )
@@ -109,7 +109,7 @@ object Shapes {
     val chosen = RoundedCornerShape(4.dp)
     val tag = RoundedCornerShape(3.dp)
     val bar = RoundedCornerShape(1.dp)
-    /** Only for round things: moons, knobs, colour dots, icon ripples. */
+    /** Only for round things: moons, knobs, color dots, icon ripples. */
     val pill = CircleShape
 }
 
@@ -163,7 +163,7 @@ private fun rememberLettering(): Lettering {
 }
 
 /**
- * Applies the theme from the settings. Material components get these colours too, so none show the
+ * Applies the theme from the settings. Material components get these colors too, so none show the
  * default purple.
  */
 @Composable

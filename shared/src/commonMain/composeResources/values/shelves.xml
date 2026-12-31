@@ -247,8 +247,8 @@
     <string name="lib_no_allow_page">That screen couldn’t be opened. Look for “All files access” in your phone’s settings.</string>
 
     <!-- The favorite shelf, chosen from Home -->
-    <string name="lib_favourite">Favorite shelf</string>
-    <string name="lib_favourite_about">Shown first on Home.</string>
+    <string name="lib_favorite">Favorite shelf</string>
+    <string name="lib_favorite_about">Shown first on Home.</string>
     <string name="lib_no_shelves">You have no shelves yet.</string>
 
     <string name="lib_on_the_way">Downloading</string>

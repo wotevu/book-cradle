@@ -273,7 +273,7 @@ object S {
     val keepStyles = Pref("keepStyles", true)
     val keepAlign = Pref("keepAlign", true)
     val keepSizes = Pref("keepSizes", false)
-    val keepColours = Pref("keepColours", false)
+    val keepColors = Pref("keepColors", false)
     val keepIndents = Pref("keepIndents", false)
     val keepSpacing = Pref("keepSpacing", false)
     val publisherButton = Pref("publisherButton", true)
@@ -417,10 +417,10 @@ object S {
     val askAtStart = Pref("askAtStart", false)
     val openAnimation = Pref("openAnimation", false)
     val eink = Pref("eink", false)
-    /** Accent colour; 0: the theme's own. */
+    /** Accent color; 0: the theme's own. */
     val accent = Pref("accent", 0)
     /**
-     * Current app theme id: see AppThemes in the look package. The book page has its own colours
+     * Current app theme id: see AppThemes in the look package. The book page has its own colors
      * ([theme]).
      */
     val appTheme = Pref("appTheme", "night")

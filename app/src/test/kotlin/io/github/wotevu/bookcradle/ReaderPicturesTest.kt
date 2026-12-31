@@ -244,7 +244,7 @@ class ReaderPicturesTest {
             a.popAll()
             S.autoTheme.set(false)
             a.askColor("Text", S.fontColor()) {}
-            shot("look-colour")
+            shot("look-color")
             a.popAll()
             a.askTime("Starts at", S.dayTime)
             shot("look-time")
@@ -347,9 +347,7 @@ class ReaderPicturesTest {
             .remove(d)
     }
 
-    /**
-     * Electronic paper has no colour: what is chosen must show by a thicker line or a bold word.
-     */
+    /** Electronic paper has no color: what is chosen must show by a thicker line or a bold word. */
     @Test
     fun eink() {
         S.eink.set(true)

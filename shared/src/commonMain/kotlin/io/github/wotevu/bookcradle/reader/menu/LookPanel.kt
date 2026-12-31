@@ -205,7 +205,7 @@ internal val keeps =
         Kept(S.keepAlign, Res.string.keep_align),
         Kept(S.bookFonts, Res.string.keep_fonts),
         Kept(S.keepSizes, Res.string.keep_sizes),
-        Kept(S.keepColours, Res.string.keep_colours),
+        Kept(S.keepColors, Res.string.keep_colors),
         Kept(S.keepIndents, Res.string.keep_indents),
         Kept(S.keepSpacing, Res.string.keep_spacing),
     )
@@ -831,17 +831,17 @@ private fun Over.ThemesPart() {
         }
     }
     Switch(
-        stringResource(Res.string.theme_colours_only),
+        stringResource(Res.string.theme_colors_only),
         S.themeColorsOnly,
-        stringResource(Res.string.theme_colours_only_about),
+        stringResource(Res.string.theme_colors_only_about),
     )
     Group(stringResource(Res.string.theme_own))
-    ColourLine(stringResource(Res.string.colour_text), S.fontColor)
-    ColourLine(stringResource(Res.string.colour_page), S.backColor)
-    ColourLine(stringResource(Res.string.set_link_day), S.linkDay)
-    ColourLine(stringResource(Res.string.colour_links_night), S.linkNight)
+    ColorLine(stringResource(Res.string.color_text), S.fontColor)
+    ColorLine(stringResource(Res.string.color_page), S.backColor)
+    ColorLine(stringResource(Res.string.set_link_day), S.linkDay)
+    ColorLine(stringResource(Res.string.color_links_night), S.linkNight)
     Resets(
-        stringResource(Res.string.look_reset_colours),
+        stringResource(Res.string.look_reset_colors),
         S.fontColor,
         S.backColor,
         S.texture,
@@ -938,7 +938,7 @@ private fun Stage.themeMenu(t: Theme) =
         }
     }
 
-/** Makes a theme from a picture on the phone, with a readable text colour. */
+/** Makes a theme from a picture on the phone, with a readable text color. */
 fun Stage.addPicture() =
     pick("image/*") { f ->
         val made = Textures.add(f.bytes)

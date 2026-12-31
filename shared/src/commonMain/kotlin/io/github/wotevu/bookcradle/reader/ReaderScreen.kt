@@ -124,7 +124,7 @@ private val rebuilding =
         S.keepStyles,
         S.keepAlign,
         S.keepSizes,
-        S.keepColours,
+        S.keepColors,
         S.nameRegex,
     )
 

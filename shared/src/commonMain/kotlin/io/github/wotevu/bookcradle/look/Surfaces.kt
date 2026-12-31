@@ -59,13 +59,13 @@ fun Tile(
 
 /**
  * Night sky: light from one corner, dark below, with stars. [seed] fixes the star positions.
- * [into]: colour the sky fades to at the bottom, where the stars thin out; null for no fade.
+ * [into]: color the sky fades to at the bottom, where the stars thin out; null for no fade.
  */
 @Composable
 fun Modifier.nightSky(seed: Long = 7, count: Int = 34, into: Color? = null): Modifier {
     val c = Look.colors
     return drawWithCache {
-        // A radial gradient squashed into an oval, centred slightly above the right corner.
+        // A radial gradient squashed into an oval, centered slightly above the right corner.
         val across = size.width * 1.3f
         val flat = size.height * (if (into != null) 1f else .9f) / across
         val at = Offset(size.width * .85f, size.height * if (into != null) -.14f else -.1f)
@@ -124,7 +124,7 @@ fun Modifier.nightSky(seed: Long = 7, count: Int = 34, into: Color? = null): Mod
 }
 
 /**
- * Full-width night sky, as a header or a section. Content on it uses the sky colours, in light
+ * Full-width night sky, as a header or a section. Content on it uses the sky colors, in light
  * themes too. [clock]: extends behind the status bar and pads for it. [fades]: fades into the
  * screen background at the bottom, only if the background is dark too.
  */
@@ -162,7 +162,7 @@ fun NightBand(
     }
 }
 
-/** Applies on-dark colours to its content. */
+/** Applies on-dark colors to its content. */
 @Composable
 fun OnSky(content: @Composable () -> Unit) {
     val sky = Look.colors.onSky()

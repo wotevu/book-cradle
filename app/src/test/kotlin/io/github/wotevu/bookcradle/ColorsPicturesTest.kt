@@ -26,9 +26,9 @@ import io.github.wotevu.bookcradle.look.BookCradleTheme
 import io.github.wotevu.bookcradle.look.DayNight
 import io.github.wotevu.bookcradle.look.Look
 import io.github.wotevu.bookcradle.reader.ReaderActivity
-import io.github.wotevu.bookcradle.shell.Colours
-import io.github.wotevu.bookcradle.shell.ColoursState
-import io.github.wotevu.bookcradle.shell.ColoursViewModel
+import io.github.wotevu.bookcradle.shell.Colors
+import io.github.wotevu.bookcradle.shell.ColorsState
+import io.github.wotevu.bookcradle.shell.ColorsViewModel
 import io.github.wotevu.bookcradle.shell.Sheet
 import io.github.wotevu.bookcradle.time.minusDays
 import io.github.wotevu.bookcradle.time.now
@@ -46,10 +46,10 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
-/** Home without a server, the page with the colours, and other screens in different themes. */
+/** Home without a server, the page with the colors, and other screens in different themes. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
-class ColoursPicturesTest {
+class ColorsPicturesTest {
     @get:Rule val screen = createAndroidComposeRule<ComponentActivity>()
     private val app
         get() = RuntimeEnvironment.getApplication()
@@ -106,25 +106,25 @@ class ColoursPicturesTest {
         Made.save(screen.onRoot().captureToImage().asAndroidBitmap(), "app-$name")
     }
 
-    private fun colours(name: String) {
-        val vm = ColoursViewModel()
+    private fun colors(name: String) {
+        val vm = ColorsViewModel()
         picture("colors-$name", up = 800) {
-            Box(Modifier.padding(top = 30.dp)) { Colours(ColoursState.now(), vm, {}, {}) }
+            Box(Modifier.padding(top = 30.dp)) { Colors(ColorsState.now(), vm, {}, {}) }
         }
     }
 
-    @Test fun coloursNight() = colours("night")
+    @Test fun colorsNight() = colors("night")
 
     @Test
-    fun coloursPaper() {
+    fun colorsPaper() {
         DayNight.choose(AppThemes.paper)
-        colours("paper")
+        colors("paper")
     }
 
     @Test
-    fun coloursOnElectronicPaper() {
+    fun colorsOnElectronicPaper() {
         S.eink.set(true)
-        colours("eink")
+        colors("eink")
     }
 
     /** Files of the phone and one stored book of a server that nobody is signed in to. */
@@ -242,7 +242,7 @@ class ColoursPicturesTest {
     }
 
     @Test
-    fun theReaderInTheColoursOfTheApp() {
+    fun theReaderInTheColorsOfTheApp() {
         for (t in listOf(AppThemes.night, AppThemes.plum, AppThemes.paper)) {
             DayNight.choose(t)
             Session.open = Session(Library.find(Shown.OPEN)!!, Made.contents, Made.source)

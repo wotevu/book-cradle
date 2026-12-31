@@ -490,8 +490,8 @@ private fun step(width: Dp) = (width * .05f).coerceIn(2.dp, 6.dp)
 private fun lower(p: Pile, width: Dp) = if (p.books.size < 2) 0.dp else step(width) * 2
 
 /**
- * A stack occupies one cover's bounds, to align with neighbouring covers: the first book in front,
- * slightly lower, with the edges of the two behind it above. Nothing extends into a neighbour's
+ * A stack occupies one cover's bounds, to align with neighboring covers: the first book in front,
+ * slightly lower, with the edges of the two behind it above. Nothing extends into a neighbor's
  * space.
  */
 @Composable

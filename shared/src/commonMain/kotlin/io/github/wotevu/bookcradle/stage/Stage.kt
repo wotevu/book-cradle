@@ -23,7 +23,7 @@ enum class Edge {
     ALL,
 }
 
-/** The ARGB colour over what is behind a layer from [Edge.START]. */
+/** The ARGB color over what is behind a layer from [Edge.START]. */
 const val SIDE_DIM = 0x99000000
 
 /**

@@ -28,7 +28,7 @@ import io.github.wotevu.bookcradle.res.*
 import kotlinx.coroutines.flow.StateFlow
 import org.jetbrains.compose.resources.stringResource
 
-/** Themes overlays on the page with the page's colours. */
+/** Themes overlays on the page with the page's colors. */
 @Composable
 fun OnPage(content: @Composable () -> Unit) {
     val app = Look.colors

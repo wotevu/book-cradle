@@ -184,7 +184,7 @@ private fun DrawScope.sign(m: ReadingMode, ink: Color, arrow: Color) {
     }
 }
 
-/** Looping previews of the page animations in the book's colours. Static on e-paper. */
+/** Looping previews of the page animations in the book's colors. Static on e-paper. */
 @Composable
 fun FlipTiles() {
     val mirror = fromSettings { ReadingMode.now == ReadingMode.RIGHT_TO_LEFT }

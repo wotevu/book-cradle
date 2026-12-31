@@ -25,7 +25,7 @@
     <string name="set_reset_question">Everything on this page goes back to the default.</string>
     <string name="set_type_number">Enter a number</string>
     <string name="set_from_to">From %1$d to %2$d</string>
-    <string name="set_use_colour">Use</string>
+    <string name="set_use_color">Use</string>
     <string name="set_done">Done</string>
     <string name="set_move_up">%1$s: move up</string>
     <string name="set_minutes">%1$d min</string>
@@ -326,7 +326,7 @@
     <string name="set_stats_erased">Statistics erased</string>
 
     <!-- Look of the app -->
-    <string name="set_theme_words">theme themes accent color colour dark light black amoled night day follow system mode</string>
+    <string name="set_theme_words">theme themes accent color color dark light black amoled night day follow system mode</string>
     <string name="set_start">On startup</string>
     <string name="set_start_words">startup open last file launch</string>
     <string name="set_start_with">When the app opens</string>

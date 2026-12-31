@@ -36,8 +36,8 @@
     <string name="remove_copy_about">The book stays on your server</string>
 
     <!-- Colors -->
-    <string name="colours">Colors</string>
-    <string name="colours_about">Themes, day and night, accent color</string>
+    <string name="colors">Colors</string>
+    <string name="colors_about">Themes, day and night, accent color</string>
     <string name="theme">Theme</string>
     <string name="to_choose_from">%1$d themes</string>
     <string name="theme_rests">Off while e-ink mode is on</string>
@@ -50,7 +50,7 @@
     <string name="night">Night</string>
     <string name="by_day">By day</string>
     <string name="by_night">By night</string>
-    <string name="accent_colour">Accent color</string>
+    <string name="accent_color">Accent color</string>
     <string name="accent_own">Theme default</string>
     <string name="accent_custom">Custom</string>
     <string name="accent_mix">Custom color</string>

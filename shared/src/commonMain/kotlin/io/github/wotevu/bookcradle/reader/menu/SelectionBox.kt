@@ -94,12 +94,12 @@ private fun name(style: String): StringResource =
         else -> Res.string.mark_filled
     }
 
-private val colours =
+private val colors =
     listOf(
         Res.string.mark_green,
         Res.string.mark_orange,
         Res.string.mark_pink,
-        Res.string.mark_grey,
+        Res.string.mark_gray,
         Res.string.mark_blue,
     )
 
@@ -167,7 +167,7 @@ private fun Buttons(
         }
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Mark.colors.forEachIndexed { i, m ->
-                val says = stringResource(colours[i])
+                val says = stringResource(colors[i])
                 val on = m == s.color
                 Box(
                     Modifier.size(36.dp)

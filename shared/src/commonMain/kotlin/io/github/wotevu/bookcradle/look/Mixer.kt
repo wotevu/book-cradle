@@ -64,8 +64,8 @@ private val ready =
     )
 
 /**
- * Colour picker: wheel, presets, a slider per channel and a hex field. With [alpha] the colour can
- * be translucent.
+ * Color picker: wheel, presets, a slider per channel and a hex field. With [alpha] the color can be
+ * translucent.
  */
 @Composable
 fun Mixer(
@@ -135,7 +135,7 @@ fun Mixer(
                 )
             }
         }
-        // Typed text is left alone while it already matches the colour or is not yet valid.
+        // Typed text is left alone while it already matches the color or is not yet valid.
         var typed by remember { mutableStateOf(hex(color, alpha)) }
         fun read(s: String) =
             readColor(if (s.startsWith("#")) s else "#$s")?.let { if (alpha) it else solid(it) }
@@ -152,7 +152,7 @@ fun Mixer(
         )
     }
 
-/** Hue goes around the wheel, saturation from the centre outwards. */
+/** Hue goes around the wheel, saturation from the center outwards. */
 @Composable
 private fun Wheel(color: Int, onPick: (Int) -> Unit) {
     val pick by rememberUpdatedState(onPick)

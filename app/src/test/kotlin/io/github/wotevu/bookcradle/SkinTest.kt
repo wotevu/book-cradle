@@ -111,7 +111,7 @@ class SkinTest {
     }
 
     @Test
-    fun theColoursAreTheOnesOfTheTheme() {
+    fun theColorsAreTheOnesOfTheTheme() {
         for (t in AppThemes.all) {
             set(t to false)
             val p = t.palette
@@ -141,7 +141,7 @@ class SkinTest {
 
     @Test
     fun readableWithAnyColor() {
-        // Very dark, middle, very light and greyish, all round the wheel; black, white and grey
+        // Very dark, middle, very light and grayish, all round the wheel; black, white and gray
         // too.
         val kinds = listOf(1f to .12f, .85f to .7f, .12f to 1f, .2f to .5f)
         val colors =

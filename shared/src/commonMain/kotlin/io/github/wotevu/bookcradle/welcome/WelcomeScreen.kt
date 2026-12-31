@@ -63,7 +63,7 @@ import io.github.wotevu.bookcradle.reader.menu.Switch
 import io.github.wotevu.bookcradle.reader.menu.Words
 import io.github.wotevu.bookcradle.reader.menu.sampleText
 import io.github.wotevu.bookcradle.res.*
-import io.github.wotevu.bookcradle.shell.ColoursViewModel
+import io.github.wotevu.bookcradle.shell.ColorsViewModel
 import io.github.wotevu.bookcradle.shell.ThemeGrid
 import io.github.wotevu.bookcradle.stage.BackHandler
 import kotlinx.coroutines.launch
@@ -275,7 +275,7 @@ private fun Books(signedIn: Boolean, alone: Boolean, onSignIn: () -> Unit) = Con
 }
 
 @Composable
-private fun AppTheme(vm: ColoursViewModel = viewModel()) = Content {
+private fun AppTheme(vm: ColorsViewModel = viewModel()) = Content {
     val state by vm.state.collectAsStateWithLifecycle()
     val dark = isSystemInDarkTheme()
     ThemeGrid(state.themes, state.chosen, Modifier) { vm.choose(it) }

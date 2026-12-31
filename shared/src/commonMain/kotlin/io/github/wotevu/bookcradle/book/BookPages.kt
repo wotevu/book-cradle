@@ -144,8 +144,8 @@ private fun NavGraphBuilder.ofBook(
 ) = page(route, listOf(navArgument("id") { type = NavType.LongType }), sky) { page(it.book, it) }
 
 /**
- * Destinations for one book or series. Those with their own header background (cover colour or
- * night sky) draw behind the status bar.
+ * Destinations for one book or series. Those with their own header background (cover color or night
+ * sky) draw behind the status bar.
  */
 fun NavGraphBuilder.bookPages(shell: ShellViewModel, ways: Ways) {
     ofBook(BOOK, sky = true) { id, _ ->

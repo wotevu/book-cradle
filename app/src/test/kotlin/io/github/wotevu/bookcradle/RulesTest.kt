@@ -104,7 +104,7 @@ class RulesTest {
     }
 
     @Test
-    fun boldNeighbourStays() {
+    fun boldNeighborStays() {
         val t = bold("big red fox", 8, 11, "red" to "very dark red")
         assertEquals("big very dark red fox", t.toString())
         assertEquals(listOf("fox"), t.bold())

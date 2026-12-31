@@ -173,7 +173,7 @@ fun SeriesPage(vm: SeriesViewModel, ways: Ways, onSheet: (Sheet) -> Unit) {
                 }
             }
         }
-        // The top bar uses the sky's colours over the header, and gets its own background once
+        // The top bar uses the sky's colors over the header, and gets its own background once
         // scrolled.
         SkyUnderClock(!scrolled)
         Box(if (scrolled) Modifier.background(Look.colors.bg) else Modifier) {

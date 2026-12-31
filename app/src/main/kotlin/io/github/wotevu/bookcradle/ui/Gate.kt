@@ -45,7 +45,7 @@ object Gate {
         }
         open = false
         if (cover?.context === a) return
-        // Above every layer of the screen, including later ones. It has the page colour before the
+        // Above every layer of the screen, including later ones. It has the page color before the
         // first draw.
         val v =
             a.look { Locked { ask(a) } }

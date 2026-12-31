@@ -12,12 +12,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** A theme with its current colours, including the accent colour and AMOLED settings. */
+/** A theme with its current colors, including the accent color and AMOLED settings. */
 @Immutable data class ThemeItem(val theme: AppTheme, val palette: Palette)
 
-/** State of the colour screen. [accent] is 0 for the theme's own. */
+/** State of the color screen. [accent] is 0 for the theme's own. */
 @Immutable
-data class ColoursState(
+data class ColorsState(
     val themes: List<ThemeItem>,
     val chosen: AppTheme,
     val day: AppTheme,
@@ -30,7 +30,7 @@ data class ColoursState(
 ) {
     companion object {
         fun now() =
-            ColoursState(
+            ColorsState(
                 AppThemes.all.map { ThemeItem(it, AppThemes.dressed(it)) },
                 AppThemes.chosen(),
                 AppThemes.of(S.dayTheme()),
@@ -45,10 +45,10 @@ data class ColoursState(
 }
 
 /** Every change is stored as a setting at once, so there is nothing to save. */
-class ColoursViewModel : ViewModel() {
-    private val now = MutableStateFlow(ColoursState.now())
-    val state: StateFlow<ColoursState> = now.asStateFlow()
-    private val set: (Pref<*>) -> Unit = { now.value = ColoursState.now() }
+class ColorsViewModel : ViewModel() {
+    private val now = MutableStateFlow(ColorsState.now())
+    val state: StateFlow<ColorsState> = now.asStateFlow()
+    private val set: (Pref<*>) -> Unit = { now.value = ColorsState.now() }
 
     init {
         S.listeners += set

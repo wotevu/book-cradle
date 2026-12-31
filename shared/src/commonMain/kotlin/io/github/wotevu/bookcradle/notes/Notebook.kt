@@ -404,7 +404,7 @@ object Notebook {
                 s.changeBookmark(e.id, JSONObject().put("title", t.take(255)))
             }
             Kind.ABOUT -> s.saveBookNote(e.book, t, e.head, e.id)
-            // Colour and style are sent unchanged, as the reader does.
+            // Color and style are sent unchanged, as the reader does.
             else ->
                 find(s, e).let { m ->
                     s.changeMark(

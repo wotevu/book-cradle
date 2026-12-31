@@ -504,9 +504,9 @@ object Lines {
                             Icons.moon,
                             value = { stringResource(fromSettings { AppThemes.chosen() }.name) },
                         ) {
-                            colours()
+                            colors()
                         }
-                        .with(Res.string.colours_about, Res.string.set_theme_words)
+                        .with(Res.string.colors_about, Res.string.set_theme_words)
                 ),
             ),
             Section(

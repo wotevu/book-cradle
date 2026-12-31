@@ -65,7 +65,7 @@ fun View.keyboard(show: Boolean) {
     } else m.hideSoftInputFromWindow(windowToken, 0)
 }
 
-/** Tells the app's colours whether the system is in dark mode. */
+/** Tells the app's colors whether the system is in dark mode. */
 fun Context.lookAtPhone() =
     DayNight.phone(
         resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
@@ -97,7 +97,7 @@ abstract class Screen : androidx.activity.ComponentActivity(), Stage {
 
     /** The palette this screen and its pages were built with. */
     private var worn: io.github.wotevu.bookcradle.look.Palette? = null
-    /** Set by a page that opens the colour settings: reopens that page in the new colours. */
+    /** Set by a page that opens the color settings: reopens that page in the new colors. */
     var comeBack: (() -> Unit)? = null
 
     /**
@@ -111,18 +111,18 @@ abstract class Screen : androidx.activity.ComponentActivity(), Stage {
     }
 
     /**
-     * Call whenever the colours may have changed. An open page may hold unsaved input, so it is
-     * left until closed, unless the colour settings were reached through it.
+     * Call whenever the colors may have changed. An open page may hold unsaved input, so it is left
+     * until closed, unless the color settings were reached through it.
      */
-    fun recolour() {
+    fun recolor() {
         val back = comeBack
         if (covered && back == null) return
         comeBack = null
-        if (dress()) recoloured(back)
+        if (dress()) recolored(back)
     }
 
     /** Rebuild everything on this screen. [back]: see [comeBack]. */
-    protected open fun recoloured(back: (() -> Unit)?) {
+    protected open fun recolored(back: (() -> Unit)?) {
         popAll()
         back?.invoke()
     }
@@ -141,7 +141,7 @@ abstract class Screen : androidx.activity.ComponentActivity(), Stage {
 
     override fun onConfigurationChanged(c: android.content.res.Configuration) {
         super.onConfigurationChanged(c)
-        recolour()
+        recolor()
     }
 
     /** False for a screen with its own opening animation. */
@@ -208,7 +208,7 @@ abstract class Screen : androidx.activity.ComponentActivity(), Stage {
 
     override fun onStart() {
         super.onStart()
-        recolour()
+        recolor()
         Gate.check(this)
     }
 
@@ -283,7 +283,7 @@ abstract class Screen : androidx.activity.ComponentActivity(), Stage {
         l.shade?.let { root.removeView(it) }
         l.closed()
         layered()
-        if (!covered) recolour()
+        if (!covered) recolor()
         return true
     }
 

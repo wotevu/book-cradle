@@ -295,7 +295,7 @@ private fun Top(
     }
 }
 
-/** Section tabs. The visible section's tab is brighter and underlined in the accent colour. */
+/** Section tabs. The visible section's tab is brighter and underlined in the accent color. */
 @Composable
 private fun PartWords(sections: List<Section>, at: Section?, onGo: (Section) -> Unit) {
     val row = rememberLazyListState()

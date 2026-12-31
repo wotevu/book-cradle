@@ -46,7 +46,7 @@ class AppThemesTest {
     }
 
     @Test
-    fun anyAccentColourCanBeRead() {
+    fun anyAccentColorCanBeRead() {
         for (t in AppThemes.all) for (c in
             listOf(
                 0xFFF3BE6B,

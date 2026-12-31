@@ -144,7 +144,7 @@ fun PageHead(
 
 /**
  * Tracks whether the status bar is over something other than the screen background: the night sky,
- * which is dark in light themes too. The shell picks readable status bar icon colours accordingly.
+ * which is dark in light themes too. The shell picks readable status bar icon colors accordingly.
  */
 class UnderClock {
     private val skies = mutableStateListOf<Any>()

@@ -118,7 +118,7 @@ object MadeEpub {
         }
 
     /**
-     * What Grimmory answers for a file at `/epub/{id}/info`, written by hand from its behaviour:
+     * What Grimmory answers for a file at `/epub/{id}/info`, written by hand from its behavior:
      * names as in the zip, files it does not find left out.
      */
     fun info(

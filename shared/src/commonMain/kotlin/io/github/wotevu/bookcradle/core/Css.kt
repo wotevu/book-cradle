@@ -62,7 +62,7 @@ data class Follow(
                 Follow(
                     S.keepStyles(),
                     S.keepSizes(),
-                    S.keepColours(),
+                    S.keepColors(),
                     justify = false,
                     S.keepAlign(),
                     S.bookFonts(),
@@ -280,7 +280,7 @@ class Css(private val book: Css? = null) {
                             "justify" ->
                                 l.copy(
                                     align = if (f.justify) Align.JUSTIFY else Align.START
-                                ) // never centred, even if justify is off
+                                ) // never centered, even if justify is off
                             else -> l
                         }
                     "text-indent" -> l.copy(indent = em(v) ?: l.indent)

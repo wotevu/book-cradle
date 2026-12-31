@@ -213,7 +213,7 @@ private fun DrawScope.curl(
     }
 }
 
-/** The colour of the back of [sheet]: its own paper, a little lighter. */
+/** The color of the back of [sheet]: its own paper, a little lighter. */
 private fun back(sheet: ImageBitmap): Color {
     val one = IntArray(1)
     sheet.readPixels(one, sheet.width / 2, 2, 1, 1)

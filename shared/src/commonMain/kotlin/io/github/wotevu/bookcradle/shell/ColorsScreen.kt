@@ -53,7 +53,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.wotevu.bookcradle.config.BESIDE
 import io.github.wotevu.bookcradle.config.Between
 import io.github.wotevu.bookcradle.config.Further
-import io.github.wotevu.bookcradle.config.MixColour
+import io.github.wotevu.bookcradle.config.MixColor
 import io.github.wotevu.bookcradle.core.S
 import io.github.wotevu.bookcradle.look.AppTheme
 import io.github.wotevu.bookcradle.look.BottomSheet
@@ -76,15 +76,15 @@ import io.github.wotevu.bookcradle.stage.rememberBack
 import org.jetbrains.compose.resources.stringResource
 
 /** Navigation route of this screen. */
-const val COLOURS = "colours"
+const val COLORS = "colors"
 
-/** App colour settings screen. */
+/** App color settings screen. */
 @Composable
-fun ColoursScreen(vm: ColoursViewModel = viewModel { ColoursViewModel() }) {
+fun ColorsScreen(vm: ColorsViewModel = viewModel { ColorsViewModel() }) {
     val state by vm.state.collectAsStateWithLifecycle()
     val back = rememberBack()
     var mixing by rememberSaveable { mutableStateOf(false) }
-    Colours(
+    Colors(
         state,
         vm,
         onBack = back,
@@ -94,8 +94,8 @@ fun ColoursScreen(vm: ColoursViewModel = viewModel { ColoursViewModel() }) {
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (S.askAtStart()) mixing = false }
     if (mixing)
         BottomSheet({ mixing = false }) {
-            MixColour(
-                stringResource(Res.string.accent_colour),
+            MixColor(
+                stringResource(Res.string.accent_color),
                 Look.colors.accent.toArgb(),
                 false,
                 { mixing = false },
@@ -106,9 +106,9 @@ fun ColoursScreen(vm: ColoursViewModel = viewModel { ColoursViewModel() }) {
 }
 
 @Composable
-fun Colours(
-    state: ColoursState,
-    vm: ColoursViewModel,
+fun Colors(
+    state: ColorsState,
+    vm: ColorsViewModel,
     onBack: () -> Unit,
     onMix: () -> Unit,
 ) =
@@ -116,7 +116,7 @@ fun Colours(
         // Which half (day or night) a theme is being chosen for; null if none.
         var half by rememberSaveable { mutableStateOf<Boolean?>(null) }
         Column(Modifier.widthIn(max = WIDEST)) {
-            TopBar(stringResource(Res.string.colours), onBack = onBack)
+            TopBar(stringResource(Res.string.colors), onBack = onBack)
             Column(
                 Modifier.verticalScroll(rememberScrollState())
                     .navigationBarsPadding()
@@ -137,11 +137,11 @@ fun Colours(
                 Column(list) { DayAndNight(state, vm) { half = it } }
 
                 SectionHead(
-                    stringResource(Res.string.accent_colour),
+                    stringResource(Res.string.accent_color),
                     page,
                     note = accentName(state.accent),
                 )
-                // The dots are centred in larger touch targets, so the row starts further out.
+                // The dots are centered in larger touch targets, so the row starts further out.
                 Accents(state, vm::accent, onMix, Modifier.padding(horizontal = EDGE - 6.dp))
 
                 Rule(Modifier.padding(top = 18.dp, bottom = 4.dp))
@@ -197,7 +197,7 @@ private fun Switch(
     }
 
 @Composable
-private fun DayAndNight(state: ColoursState, vm: ColoursViewModel, onHalf: (Boolean) -> Unit) {
+private fun DayAndNight(state: ColorsState, vm: ColorsViewModel, onHalf: (Boolean) -> Unit) {
     val dark = isSystemInDarkTheme()
     val day = stringResource(Res.string.day)
     val night = stringResource(Res.string.night)
@@ -325,7 +325,7 @@ private fun ThemeTile(t: ThemeItem, on: Boolean, modifier: Modifier, onClick: ()
 private fun Line(width: Int, color: Color, modifier: Modifier) =
     Box(modifier.size(width.dp, 4.dp).clip(Shapes.bar).background(color))
 
-// ---- Accent colour
+// ---- Accent color
 
 @Composable
 private fun accentName(c: Int) =
@@ -336,7 +336,7 @@ private fun accentName(c: Int) =
 
 @Composable
 private fun Accents(
-    state: ColoursState,
+    state: ColorsState,
     onChoose: (Int) -> Unit,
     onMix: () -> Unit,
     modifier: Modifier,
@@ -348,7 +348,7 @@ private fun Accents(
         for (a in accents) Dot(stringResource(a.name), a.color, a.color.toArgb() == state.accent) {
             onChoose(a.color.toArgb())
         }
-        // A custom colour, or one not in the preset list.
+        // A custom color, or one not in the preset list.
         if (state.accent != 0 && accents.none { it.color.toArgb() == state.accent })
             Dot(stringResource(Res.string.accent_custom), Color(state.accent), true, onMix)
         val line = Look.colors.faint

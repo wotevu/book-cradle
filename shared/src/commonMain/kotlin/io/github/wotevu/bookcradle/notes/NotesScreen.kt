@@ -179,7 +179,7 @@ private fun Tools(s: NotesState, vm: NotesViewModel) =
         ) {
             stringResource(it?.label ?: Res.string.all)
         }
-        // A single colour is no choice.
+        // A single color is no choice.
         if (s.colors.size > 1)
             Row(
                 Modifier.fillMaxWidth()
@@ -190,7 +190,7 @@ private fun Tools(s: NotesState, vm: NotesViewModel) =
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    stringResource(Res.string.notes_colour),
+                    stringResource(Res.string.notes_color),
                     Modifier.padding(end = 6.dp),
                     Look.colors.soft,
                     style = Look.type.small,
@@ -198,7 +198,7 @@ private fun Tools(s: NotesState, vm: NotesViewModel) =
                 s.colors.forEachIndexed { i, c ->
                     Dot(
                         Color(c),
-                        stringResource(Res.string.notes_colour_says, i + 1),
+                        stringResource(Res.string.notes_color_says, i + 1),
                         c == s.color,
                     ) {
                         vm.color(c)
@@ -207,7 +207,7 @@ private fun Tools(s: NotesState, vm: NotesViewModel) =
             }
     }
 
-/** Colour filter dot, outlined while selected. */
+/** Color filter dot, outlined while selected. */
 @Composable
 private fun Dot(color: Color, says: String, on: Boolean, onClick: () -> Unit) =
     Box(
@@ -384,7 +384,7 @@ private fun EntryLine(
             .height(IntrinsicSize.Min),
         Arrangement.spacedBy(12.dp),
     ) {
-        // Highlight colour, or an icon for the entry type.
+        // Highlight color, or an icon for the entry type.
         Box(Modifier.width(18.dp).fillMaxHeight()) {
             val color = e.color
             if (color != null) Box(Modifier.width(3.dp).fillMaxHeight().background(Color(color)))

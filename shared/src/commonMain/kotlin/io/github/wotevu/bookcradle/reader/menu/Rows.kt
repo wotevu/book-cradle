@@ -162,7 +162,7 @@ fun Group(name: String, about: String? = null, first: Boolean = false) =
             )
     }
 
-/** Text button in the accent colour. */
+/** Text button in the accent color. */
 @Composable
 fun Words(
     text: String,
@@ -301,7 +301,7 @@ fun Stage.askTime(title: String, p: Pref<String>) = sheet {
     }
 }
 
-/** Custom colour picker for [name]. */
+/** Custom color picker for [name]. */
 fun Stage.askColor(name: String, now: Int, alpha: Boolean = false, done: (Int) -> Unit) = sheet {
     var c by remember { mutableIntStateOf(if (alpha) now else now or 0xFF000000.toInt()) }
     SheetBody(
@@ -311,7 +311,7 @@ fun Stage.askColor(name: String, now: Int, alpha: Boolean = false, done: (Int) -
             NoYes(
                 stringResource(Res.string.cancel),
                 ::close,
-                stringResource(Res.string.reader_use_colour),
+                stringResource(Res.string.reader_use_color),
                 { then { done(c) } },
             )
         },
@@ -320,9 +320,9 @@ fun Stage.askColor(name: String, now: Int, alpha: Boolean = false, done: (Int) -
     }
 }
 
-/** A row whose colour can be changed. */
+/** A row whose color can be changed. */
 @Composable
-fun Over.ColourLine(name: String, p: Pref<Int>, alpha: Boolean = false, about: String? = null) {
+fun Over.ColorLine(name: String, p: Pref<Int>, alpha: Boolean = false, about: String? = null) {
     val c = now(p)
     val says = hex(c, alpha)
     Line(

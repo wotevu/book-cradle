@@ -273,16 +273,15 @@ internal fun hourAndMinute(s: String) =
     }
 
 /**
- * Colour picker; nothing changes until the button is pressed. Also used for the app's accent
- * colour.
+ * Color picker; nothing changes until the button is pressed. Also used for the app's accent color.
  */
 @Composable
-fun MixColour(name: String, now: Int, alpha: Boolean, onClose: () -> Unit, onDone: (Int) -> Unit) {
+fun MixColor(name: String, now: Int, alpha: Boolean, onClose: () -> Unit, onDone: (Int) -> Unit) {
     var c by rememberSaveable { mutableIntStateOf(if (alpha) now else now or 0xFF000000.toInt()) }
     Title(name)
     Mixer(c, { c = it }, alpha = alpha)
     TwoButtons(
-        stringResource(Res.string.set_use_colour),
+        stringResource(Res.string.set_use_color),
         {
             onClose()
             onDone(c)

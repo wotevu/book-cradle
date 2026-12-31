@@ -312,8 +312,8 @@ class Reader(
             Act.LINE_DOWN -> page.line(1)
             Act.PRIOR_CHAPTER -> page.chapterBy(-1)
             Act.NEXT_CHAPTER -> page.chapterBy(1)
-            Act.PRIOR_FILE -> neighbour(-1)
-            Act.NEXT_FILE -> neighbour(1)
+            Act.PRIOR_FILE -> neighbor(-1)
+            Act.NEXT_FILE -> neighbor(1)
             Act.SEARCH -> search(null)
             Act.BOOKMARKS -> contents(1)
             Act.CHAPTERS,
@@ -403,7 +403,7 @@ class Reader(
     }
 
     /** The next or previous book of the series, otherwise of those read last. */
-    private fun neighbour(n: Int) {
+    private fun neighbor(n: Int) {
         val b = session?.book ?: return
         val list =
             if (b.id > 0 && b.series.isNotEmpty())

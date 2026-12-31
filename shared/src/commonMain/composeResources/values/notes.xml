@@ -10,9 +10,9 @@
     <string name="notes_with_note">Notes</string>
     <string name="notes_bookmarks">Bookmarks</string>
     <string name="notes_about_books">Book notes</string>
-    <string name="notes_colour">Color</string>
+    <string name="notes_color">Color</string>
     <!-- For a screen reader: the colors of highlights have no names. -->
-    <string name="notes_colour_says">Only color %1$d</string>
+    <string name="notes_color_says">Only color %1$d</string>
     <string name="notes_phone_only">Only what’s on this phone. Sign in to see the rest.</string>
     <string name="notes_away">Can’t reach the server. Showing your notes from last time.</string>
     <string name="notes_about_away">Couldn’t load your book notes. Everything else is here.</string>

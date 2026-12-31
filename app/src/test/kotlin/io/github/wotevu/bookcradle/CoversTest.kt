@@ -38,7 +38,7 @@ class CoversTest {
         get() = RuntimeEnvironment.getApplication()
 
     private val server = MockWebServer()
-    private val colours = ConcurrentHashMap<Long, Int>()
+    private val colors = ConcurrentHashMap<Long, Int>()
     private val asked = AtomicInteger()
     private val refreshes = AtomicInteger()
     @Volatile private var wanted = ""
@@ -64,7 +64,7 @@ class CoversTest {
                     asked.incrementAndGet()
                     return broken
                         ?: MockResponse.Builder()
-                            .body(Buffer().write(picture(colours[id]!!)))
+                            .body(Buffer().write(picture(colors[id]!!)))
                             .build()
                 }
             }
@@ -82,11 +82,11 @@ class CoversTest {
         Keep.plain = false
     }
 
-    private fun picture(colour: Int) =
+    private fun picture(color: Int) =
         ByteArrayOutputStream()
             .also { o ->
                 Bitmap.createBitmap(30, 44, Bitmap.Config.ARGB_8888)
-                    .apply { eraseColor(colour) }
+                    .apply { eraseColor(color) }
                     .compress(Bitmap.CompressFormat.PNG, 100, o)
             }
             .toByteArray()
@@ -97,18 +97,18 @@ class CoversTest {
             Book(it)
         }
 
-    /** The colour of the cover as it is shown; null if there is none. */
-    private fun colour(b: Book) = runBlocking {
+    /** The color of the cover as it is shown; null if there is none. */
+    private fun color(b: Book) = runBlocking {
         Covers.load(app, b)?.toBitmap()?.getPixel(15, 22)
     }
 
-    private fun show(b: Book, colour: Int) = assertEquals(colour, colour(b))
+    private fun show(b: Book, color: Int) = assertEquals(color, color(b))
 
     @Test
     fun aChangedCoverIsFetchedAgain() {
-        colours[100] = Color.RED
+        colors[100] = Color.RED
         show(book(0), Color.RED)
-        colours[100] = Color.BLUE
+        colors[100] = Color.BLUE
         // The same stamp: kept in memory, and on disk when memory has let go of it.
         show(book(0), Color.RED)
         Covers.loader.memoryCache!!.clear()
@@ -120,9 +120,9 @@ class CoversTest {
 
     @Test
     fun forgottenCoversAreFetchedAgain() {
-        colours[100] = Color.RED
+        colors[100] = Color.RED
         show(book(0), Color.RED)
-        colours[100] = Color.BLUE
+        colors[100] = Color.BLUE
         Covers.forget(book(0))
         show(book(0), Color.BLUE)
     }
@@ -133,17 +133,17 @@ class CoversTest {
             wanted = "new"
             val all =
                 List(5) { i ->
-                    colours[100L + i] = Color.rgb(40 * i, 90, 200)
-                    async(Dispatchers.IO) { colour(book(i)) }
+                    colors[100L + i] = Color.rgb(40 * i, 90, 200)
+                    async(Dispatchers.IO) { color(book(i)) }
                 }
-            assertEquals(List(5) { colours[100L + it] }, all.awaitAll())
+            assertEquals(List(5) { colors[100L + it] }, all.awaitAll())
             assertEquals(1, refreshes.get())
             assertEquals("new", Keep.access)
         }
 
     @Test
     fun whatCannotBeShownIsNotKept() {
-        colours[100] = Color.RED
+        colors[100] = Color.RED
         for (bad in
             listOf(
                 MockResponse.Builder().code(404).build(),
@@ -151,7 +151,7 @@ class CoversTest {
                 MockResponse.Builder().build(),
             )) {
             broken = bad
-            assertNull(colour(book(0)))
+            assertNull(color(book(0)))
         }
         broken = null
         show(book(0), Color.RED)
@@ -162,7 +162,7 @@ class CoversTest {
         runBlocking<Unit> {
             val words =
                 TextMeasurer(createFontFamilyResolver(app), Density(1f), LayoutDirection.Ltr)
-            colours[100] = Color.RED
+            colors[100] = Color.RED
             val b = coverPicture(app, book(0), words).asAndroidBitmap()
             assertEquals(Color.RED, b.getPixel(15, 22))
             broken = MockResponse.Builder().code(404).build()

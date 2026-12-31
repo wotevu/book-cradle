@@ -55,7 +55,7 @@ class Rustle(private val rate: Int, seed: Long = 11) {
             drift += ((r.nextFloat() * 2 - 1) - drift) * slow
             flutter += (drift - flutter) * slow
             val hand = (.62f + flutter * 9f).coerceIn(.25f, 1f)
-            // Brushing: wideband noise whose centre frequency rises with speed.
+            // Brushing: wideband noise whose center frequency rises with speed.
             val f = 2 * sin(PI.toFloat() * (1500f + 2300f * level) / rate)
             low += f * band
             band += f * (n - low - 1.25f * band)

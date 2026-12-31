@@ -174,11 +174,11 @@ fun ColumnScope.OverContent(
             TwoButtons(stringResource(Res.string.remove), { then { vm.clear(o.all) } }, vm::close)
         }
         is Over.Favorite -> {
-            Title(stringResource(Res.string.lib_favourite))
+            Title(stringResource(Res.string.lib_favorite))
             Quiet(
                 stringResource(
                     if (o.shelves.isEmpty()) Res.string.lib_no_shelves
-                    else Res.string.lib_favourite_about
+                    else Res.string.lib_favorite_about
                 )
             )
             val now = fromSettings { S.favorite() }
