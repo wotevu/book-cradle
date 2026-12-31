@@ -9,11 +9,18 @@
 </p>
 
 <p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/wotevu/book-cradle?label=release&logo=github&color=7c6fe0" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/wotevu/book-cradle?label=license&color=e0a63c" alt="License: AGPL-3.0"></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Android-10%2B-34a853?logo=android&logoColor=white" alt="Android 10 or newer"></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/wotevu/book-cradle?style=flat&label=stars&logo=github&color=d98a2b" alt="Stars on GitHub"></a>
+  <a href="https://discord.gg/NXcJfQXV3Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Install</a> ·
   <a href="docs/features.md">All features</a> ·
   <a href="docs/roadmap.md">Roadmap</a> ·
-  <a href="docs/building.md">Build it yourself</a> ·
-  <a href="https://discord.gg/NXcJfQXV3Q">Discord</a>
+  <a href="docs/building.md">Build it yourself</a>
 </p>
 
 <p align="center">
