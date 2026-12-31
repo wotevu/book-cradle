@@ -277,6 +277,30 @@ class FrameTest {
     }
 
     @Test
+    fun aTapOnTheLibraryThatPeeksInGoesThere() {
+        S.welcomed.set(true)
+        S.noServer.set(true)
+        S.swipeHint.set(true)
+        start()
+        screen.mainClock.autoAdvance = false
+        // Home has given way as far as it does.
+        screen.mainClock.advanceTimeBy(2150)
+        // The heading of the Library opens a menu of its own.
+        val heading =
+            screen.onAllNodes(hasText("My files") and hasClickAction()).fetchSemanticsNodes().map {
+                it.boundsInRoot
+            }
+        val at = heading.first { it.top < 200 }
+        screen.onRoot().performTouchInput { click(Offset(at.left + 20 * density, at.center.y)) }
+        screen.mainClock.autoAdvance = true
+        screen.waitForIdle()
+        assertFalse(shown("Swipe left for your Library"))
+        assertFalse("nothing opens over Home", shown("Browse the folders on this phone"))
+        assertTrue("the Library is there", shown("Files on this phone"))
+        assertFalse("Home is gone", shown("No books yet"))
+    }
+
+    @Test
     fun theNextStartBringsTheSignInPage() {
         S.welcomed.set(true)
         start()

@@ -6,6 +6,7 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.ScrollableState
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -311,6 +313,13 @@ internal fun TabPages(
                         .semantics { paneTitle = name }
                 ) {
                     if (spot != null) library(spot, n) else home()
+                    // While the Library only peeks in, a tap on it goes there and presses nothing.
+                    if (hint && spot != null)
+                        Box(
+                            Modifier.matchParentSize().pointerInput(tabs) {
+                                detectTapGestures { tabs.go(Tab.LIBRARY) }
+                            }
+                        )
                 }
             }
         }
