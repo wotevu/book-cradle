@@ -1,0 +1,71 @@
+<!-- Wording of the frame: Home without a server, books of the phone, and the page with the colors. -->
+<resources>
+    <!-- Home: nobody has said yet where the books are -->
+    <string name="where_books_text">Sign in to your Grimmory server, or use the app with just the books on this phone.</string>
+
+    <!-- Home: without a server -->
+    <string name="no_files_text">Open an EPUB from this phone, or sign in to your Grimmory server.</string>
+    <string name="open_my_files">Open my files</string>
+    <string name="my_files">My files</string>
+    <string name="my_files_about">Browse the folders on this phone</string>
+    <plurals name="files_opened">
+        <item quantity="one">%1$d book opened</item>
+        <item quantity="other">%1$d books opened</item>
+    </plurals>
+    <string name="from_your_server">From your server</string>
+    <string name="sign_in_to_server">Sign in to a server</string>
+    <string name="sign_in_to_server_about">The books on this phone stay</string>
+    <string name="needs_sign_in">This book is on your server. Sign in to read it.</string>
+
+    <!-- The menu of a book of this phone -->
+    <string name="about_book">About this book</string>
+    <string name="send_to_server">Upload to server</string>
+    <string name="send_to_server_about">It goes to BookDrop for review</string>
+    <string name="show_in_files">Show in My Files</string>
+    <string name="remove_from_list">Remove from list</string>
+    <string name="remove_from_list_about">The file stays on the phone</string>
+    <string name="remove_question">“%1$s” will be removed from the list, along with your progress, bookmarks, highlights and notes. The file stays on the phone.</string>
+    <string name="remove">Remove</string>
+    <string name="delete_file">Delete file</string>
+    <string name="delete_question">“%1$s” will be deleted from this phone, along with your progress, bookmarks, highlights and notes. This can’t be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="file_deleted">Deleted</string>
+    <string name="file_not_deleted">The file couldn’t be deleted</string>
+    <string name="file_gone">The file was moved or deleted.</string>
+    <string name="remove_copy">Remove from this phone</string>
+    <string name="remove_copy_about">The book stays on your server</string>
+
+    <!-- Colors -->
+    <string name="colours">Colors</string>
+    <string name="colours_about">Themes, day and night, accent color</string>
+    <string name="theme">Theme</string>
+    <string name="to_choose_from">%1$d themes</string>
+    <string name="theme_rests">Off while e-ink mode is on</string>
+    <string name="day_and_night">Day and night</string>
+    <string name="follow_phone">Follow system</string>
+    <string name="follow_phone_about">Switches with your phone’s dark mode</string>
+    <string name="theme_now">In use</string>
+    <string name="theme_now_until">In use until the system switches</string>
+    <string name="day">Day</string>
+    <string name="night">Night</string>
+    <string name="by_day">By day</string>
+    <string name="by_night">By night</string>
+    <string name="accent_colour">Accent color</string>
+    <string name="accent_own">Theme default</string>
+    <string name="accent_custom">Custom</string>
+    <string name="accent_mix">Custom color</string>
+    <string name="accent_gold">Moon gold</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_red">Red</string>
+    <string name="accent_rose">Rose</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_sky">Sky</string>
+    <string name="accent_aqua">Aqua</string>
+    <string name="accent_green">Leaf green</string>
+    <string name="accent_silver">Silver</string>
+    <string name="pure_black">Pure black</string>
+    <string name="pure_black_about">For AMOLED screens, in every dark theme</string>
+    <string name="paper_screen">E-ink mode</string>
+    <string name="paper_screen_about">Black on white, no animations</string>
+</resources>

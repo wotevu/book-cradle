@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Editing several books at once -->
+    <string name="many_edit_about">Authors, series, genres and more, for all of them</string>
+    <string name="many_about">Only what you fill in here is changed. Everything else stays as it is.</string>
+    <string name="many_total">Books in the series</string>
+    <string name="many_differs">Different in these books</string>
+    <string name="many_unknown">Leave as it is</string>
+    <string name="many_all_have">All have: %1$s</string>
+    <string name="many_none_yet">None yet</string>
+    <string name="many_will_be_empty">Will be cleared</string>
+    <string name="many_set">Set</string>
+    <string name="many_add">Add</string>
+    <string name="many_replace">Replace</string>
+    <string name="many_empty">Clear</string>
+    <string name="many_add_about">Keeps what each book has</string>
+    <string name="many_replace_about">Takes the place of what each book has</string>
+    <string name="many_empty_about">Removes it from all of these books</string>
+    <string name="many_how">What to do with: %1$s</string>
+    <plurals name="many_change">
+        <item quantity="one">Change %1$d book</item>
+        <item quantity="other">Change %1$d books</item>
+    </plurals>
+    <plurals name="many_ask">
+        <item quantity="one">Change %1$d book?</item>
+        <item quantity="other">Change %1$d books?</item>
+    </plurals>
+    <string name="many_ask_about">Locked details are changed too. You can undo this afterwards, in the Library’s menu.</string>
+    <string name="many_says_empty">%1$s: cleared</string>
+    <string name="many_says_add">%1$s: add %2$s</string>
+    <string name="many_says_set">%1$s: %2$s</string>
+    <string name="many_partly">Saved in %1$d of %2$d books</string>
+    <string name="many_undo">Undo last edit</string>
+    <plurals name="many_undo_ask">
+        <item quantity="one">Undo the edit of %1$d book?</item>
+        <item quantity="other">Undo the edit of %1$d books?</item>
+    </plurals>
+    <string name="many_undo_about">Each book gets its old details back: %1$s. What was changed again since then stays.</string>
+    <string name="many_undone">Old details are back in %1$d of %2$d books</string>
+</resources>

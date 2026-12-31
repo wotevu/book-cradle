@@ -1,0 +1,49 @@
+<!-- Wording of the small windows that can come up on any screen, and of the messages and notifications around them. -->
+<resources>
+    <!-- Sending files to the server's inbox. "2 of 5" and "40%" can stand on one line. -->
+    <string name="send_nth">%1$d of %2$d</string>
+    <string name="send_waiting">Waiting for the server</string>
+    <string name="send_nothing">Nothing was uploaded</string>
+    <plurals name="send_in_inbox">
+        <item quantity="one">%1$d file is in BookDrop. Review it in Grimmory to add it to a library.</item>
+        <item quantity="other">%1$d files are in BookDrop. Review them in Grimmory to add them to a library.</item>
+    </plurals>
+    <string name="send_failed">“%1$s” wasn’t uploaded: %2$s</string>
+    <plurals name="send_rest">
+        <item quantity="one">%1$d more wasn’t uploaded.</item>
+        <item quantity="other">%1$d more weren’t uploaded.</item>
+    </plurals>
+    <string name="send_needs_server">Sign in to a server to upload books.</string>
+    <string name="server_not_safe">Couldn’t make a secure connection to the server</string>
+
+    <!-- A book handed over by another app -->
+    <string name="open_waiting">Opening the book…</string>
+    <string name="open_failed">Couldn’t open this book</string>
+    <string name="open_refused">The other app didn’t allow access to this file.</string>
+
+    <!-- The lock at the start -->
+    <string name="lock_title">Book Cradle is locked</string>
+    <string name="lock_text">Use your fingerprint or the phone’s PIN.</string>
+    <string name="lock_open">Unlock</string>
+
+    <!-- Downloads: messages -->
+    <plurals name="download_here_already">
+        <item quantity="one">This book is already on this phone</item>
+        <item quantity="other">These books are already on this phone</item>
+    </plurals>
+    <string name="download_one">Downloading “%1$s”</string>
+    <plurals name="download_many">
+        <item quantity="one">Downloading %1$d book</item>
+        <item quantity="other">Downloading %1$d books</item>
+    </plurals>
+
+    <!-- Downloads: the notification, and the name of its kind in the phone's settings -->
+    <string name="download_channel">Downloads</string>
+    <string name="download_running">Downloading books</string>
+    <plurals name="download_left">
+        <item quantity="one">%1$d more after this one</item>
+        <item quantity="other">%1$d more after this one</item>
+    </plurals>
+    <string name="download_cancel_all">Cancel all</string>
+    <string name="download_lost">Not downloaded: %1$s</string>
+</resources>

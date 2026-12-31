@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The advanced search of the Library -->
+    <string name="filter_open">Filters</string>
+    <string name="filter_open_n">Filters: %1$d chosen</string>
+    <string name="filter_title">Filters</string>
+    <string name="filter_about">Tap to include, tap again to exclude.</string>
+    <string name="filter_reset">Reset</string>
+    <plurals name="filter_show">
+        <item quantity="one">Show %1$d book</item>
+        <item quantity="other">Show %1$d books</item>
+    </plurals>
+    <string name="filter_any">Any of these</string>
+    <string name="filter_all">All of these</string>
+    <string name="filter_find">Find in %1$s</string>
+    <string name="filter_whole">Show all %1$d</string>
+    <string name="filter_more">Show more</string>
+    <string name="filter_nothing">Nothing with these words</string>
+    <string name="filter_from">From</string>
+    <string name="filter_to">To</string>
+    <string name="filter_none">Your server has no filters for these books.</string>
+    <string name="filter_included">included</string>
+    <string name="filter_left_out">excluded</string>
+    <string name="filter_chosen">%1$s: %2$s</string>
+    <string name="filter_chosen_not">%1$s: not %2$s</string>
+    <string name="filter_remove">Remove %1$s</string>
+    <!-- Names of the filters; one that is not here has the name the server gives it. -->
+    <string name="filter_read_status">Read status</string>
+    <string name="filter_genre">Genre</string>
+    <string name="filter_tag">Tags</string>
+    <string name="filter_library">Library</string>
+    <string name="filter_shelf">Shelf</string>
+    <string name="filter_author">Author</string>
+    <string name="filter_series">Series</string>
+    <string name="filter_publisher">Publisher</string>
+    <string name="filter_file_type">Format</string>
+    <string name="filter_language">Language</string>
+    <string name="filter_mood">Mood</string>
+    <string name="filter_personal_rating">Your rating</string>
+    <string name="filter_published_year">Year published</string>
+    <string name="filter_page_count">Pages</string>
+    <string name="filter_file_size">File size (MB)</string>
+    <string name="filter_age_rating">Age rating</string>
+    <string name="filter_content_rating">Content rating</string>
+    <string name="filter_shelf_status">On a shelf</string>
+    <string name="filter_match_score">Metadata score</string>
+    <!-- Their values -->
+    <string name="filter_status_none">No status</string>
+    <string name="filter_shelved">On a shelf</string>
+    <string name="filter_unshelved">On no shelf</string>
+    <string name="filter_all_ages">All ages</string>
+    <string name="filter_age">%1$s+</string>
+    <string name="filter_of_ten">%1$s of 10</string>
+    <string name="filter_range">%1$s to %2$s</string>
+    <string name="filter_at_least">%1$s and up</string>
+    <string name="filter_at_most">Up to %1$s</string>
+</resources>

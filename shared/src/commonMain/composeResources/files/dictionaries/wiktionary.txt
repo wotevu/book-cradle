@@ -1,0 +1,8 @@
+Wiktionary, the free dictionary, English words, edition of October 2026
+
+Copyright (c) the authors of Wiktionary, https://en.wiktionary.org
+License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+The authors of an entry are listed on the history page of its word there.
+Read with Wiktextract by Tatu Ylonen, https://kaikki.org
+
+Changes: words, pronunciations, forms, meanings, one example for each and words of the same meaning were taken over, in another file format. Names, parts of words and symbols are left out. This file is under the same license.

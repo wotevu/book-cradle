@@ -1,0 +1,256 @@
+<resources>
+    <!-- The Library tab: its three sides -->
+    <string name="lib_server">Grimmory</string>
+    <string name="lib_phone">On this phone</string>
+    <string name="lib_files">My files</string>
+    <plurals name="lib_series">
+        <item quantity="one">%1$d series</item>
+        <item quantity="other">%1$d series</item>
+    </plurals>
+    <plurals name="lib_books_here">
+        <item quantity="one">%1$d book on this phone</item>
+        <item quantity="other">%1$d books on this phone</item>
+    </plurals>
+    <string name="lib_files_about">Files on this phone</string>
+    <string name="lib_sort">Sort</string>
+    <string name="lib_filter">Filter</string>
+    <string name="lib_sort_filter">Sort and filter</string>
+    <plurals name="lib_filters_on">
+        <item quantity="one">%1$d filter is on</item>
+        <item quantity="other">%1$d filters are on</item>
+    </plurals>
+    <string name="lib_file_names">Names below covers</string>
+    <string name="lib_file_details">Type and size</string>
+    <string name="lib_folders_first">Folders first</string>
+    <string name="lib_menu">More</string>
+    <string name="lib_search_books">Title, author or series</string>
+    <string name="lib_search_files">Search files</string>
+    <string name="lib_stop_search">Stop searching</string>
+
+    <!-- What the books are piled by -->
+    <string name="lib_series_chip">Series</string>
+    <string name="lib_authors">Authors</string>
+    <string name="lib_shelves">Shelves</string>
+    <string name="lib_genres">Genres</string>
+    <string name="lib_tags">Tags</string>
+    <string name="lib_all_libraries">All libraries</string>
+    <string name="lib_browse_folders">Browse folders</string>
+    <string name="lib_source">Choose where the books are</string>
+    <string name="lib_library">Choose a library</string>
+    <string name="lib_server_sign_in">Sign in to read the books of your server</string>
+    <string name="lib_ratings">Ratings</string>
+    <string name="lib_not_rated">Not rated</string>
+    <string name="lib_no_name">Unknown</string>
+    <plurals name="lib_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <string name="lib_n_finished">%1$d finished</string>
+    <string name="lib_series_finished">Series · %1$d finished</string>
+    <string name="lib_series_word">Series</string>
+    <string name="lib_open_pile">Open</string>
+    <string name="lib_choose">Select</string>
+
+    <!-- The order, and what is shown -->
+    <string name="lib_sort_by">Sort by</string>
+    <string name="lib_sort_turn">%1$s · tap to reverse</string>
+    <string name="lib_by_title">Title</string>
+    <string name="lib_by_author">Author</string>
+    <string name="lib_by_added">Date added</string>
+    <string name="lib_by_library">Library</string>
+    <string name="lib_by_read">Last read</string>
+    <string name="lib_title_down">Title, A to Z</string>
+    <string name="lib_title_up">Title, Z to A</string>
+    <string name="lib_author_down">Author, A to Z</string>
+    <string name="lib_author_up">Author, Z to A</string>
+    <string name="lib_added_down">Date added, newest first</string>
+    <string name="lib_added_up">Date added, oldest first</string>
+    <string name="lib_library_down">Library, A to Z</string>
+    <string name="lib_library_up">Library, Z to A</string>
+    <string name="lib_read_down">Last read, newest first</string>
+    <string name="lib_read_up">Last read, oldest first</string>
+    <string name="lib_by_name">By name</string>
+    <string name="lib_best_first">Highest first</string>
+    <plurals name="lib_found">
+        <item quantity="one">%1$d book found</item>
+        <item quantity="other">%1$d books found</item>
+    </plurals>
+    <string name="lib_show">Show</string>
+    <string name="lib_unread">Unread</string>
+    <string name="lib_reading">Reading</string>
+    <string name="lib_finished">Finished</string>
+    <string name="lib_shows_nothing">Everything is hidden</string>
+    <string name="lib_layout">Layout</string>
+    <string name="lib_only_here">Downloaded only</string>
+    <string name="lib_list">List</string>
+    <string name="lib_grid">Grid</string>
+    <string name="lib_large">Large</string>
+    <string name="lib_per_row">Books per row</string>
+    <string name="lib_names">Show title and author</string>
+    <string name="lib_progress">Show progress on covers</string>
+    <string name="lib_progress_about">A small moon that fills as you read</string>
+    <string name="lib_rating">Show my rating on covers</string>
+    <string name="lib_piles">Group by series</string>
+    <string name="lib_piles_about">When showing all books. Search always lists single books</string>
+
+    <!-- Quiet times -->
+    <string name="lib_hidden_title">Nothing to show</string>
+    <string name="lib_hidden_text">Your Unread, Reading and Finished filter hides all the books here.</string>
+    <string name="lib_show_all">Show all books</string>
+    <string name="lib_none_found_title">Nothing found</string>
+    <string name="lib_none_found_text">No books match your search.</string>
+    <string name="lib_no_piles_title">Nothing here yet</string>
+    <string name="lib_no_piles_text">None of your books have this info.</string>
+    <string name="lib_empty_pile">No books here</string>
+
+    <!-- The menu at the top -->
+    <string name="lib_select_books">Select books</string>
+    <string name="lib_random">Open a random book</string>
+    <string name="lib_add_book">Upload a book</string>
+    <string name="lib_in_inbox">“%1$s” is in BookDrop. Review it in Grimmory to add it to a library.</string>
+    <string name="lib_sending">Uploading “%1$s”…</string>
+    <string name="lib_new_covers">Reload all covers</string>
+    <string name="lib_read_again">Refresh</string>
+
+    <!-- Choosing several -->
+    <string name="lib_n_chosen">%1$d selected</string>
+    <string name="lib_choose_hint">Tap to select. Hold a group to open it</string>
+    <string name="lib_choose_files_hint">Tap to select files</string>
+    <string name="lib_stop_choosing">Cancel selection</string>
+    <string name="lib_select_all">Select all</string>
+    <string name="lib_choose_first">Select some books first</string>
+    <string name="lib_choose_files_first">Select some files first</string>
+    <string name="lib_mark">Mark</string>
+    <string name="lib_send">Share</string>
+    <string name="lib_mark_as">Mark as</string>
+    <string name="lib_status_read">Finished</string>
+    <string name="lib_status_unread">Unread</string>
+    <string name="lib_status_reading">Reading</string>
+    <string name="lib_status_again">Re-reading</string>
+    <string name="lib_status_partly">Partially read</string>
+    <string name="lib_status_paused">Paused</string>
+    <string name="lib_status_wont">Won’t read</string>
+    <string name="lib_status_abandoned">Abandoned</string>
+    <string name="lib_status_auto">Automatic</string>
+    <string name="lib_some_of">%1$d of %2$d on this shelf</string>
+    <string name="lib_fetch_details_about">Your server picks and saves them for you</string>
+    <plurals name="lib_looking_up">
+        <item quantity="one">Your server is fetching details for %1$d book. This can take a while.</item>
+        <item quantity="other">Your server is fetching details for %1$d books. This can take a while.</item>
+    </plurals>
+    <string name="lib_lock">Lock details</string>
+    <string name="lib_lock_about">Protects them from automatic changes</string>
+    <string name="lib_unlock">Unlock details</string>
+    <string name="lib_locked">Details locked</string>
+    <string name="lib_unlocked">Details unlocked</string>
+    <string name="lib_off_shelf">Remove from this shelf</string>
+    <string name="lib_copies_removed">Removed from this phone</string>
+
+    <!-- On this phone -->
+    <string name="lib_room">%1$s of books</string>
+    <string name="lib_free">%1$s free</string>
+    <string name="lib_room_says">Downloads %1$s, cache %2$s</string>
+    <string name="lib_downloaded_n">Downloaded · %1$d</string>
+    <string name="lib_kept_n">Cached · %1$d</string>
+    <string name="lib_downloaded">Downloaded</string>
+    <string name="lib_downloaded_about">stay until you remove them</string>
+    <string name="lib_kept">Cached</string>
+    <plurals name="lib_kept_about">
+        <item quantity="one">the last one you opened</item>
+        <item quantity="other">the last %1$d you opened</item>
+    </plurals>
+    <string name="lib_kept_text">Books you open are cached for a while, so you can keep reading offline.</string>
+    <string name="lib_coming">Downloading</string>
+    <string name="lib_waiting">Waiting</string>
+    <string name="lib_keep">Keep</string>
+    <string name="lib_keep_long">Save as download</string>
+    <string name="lib_keep_long_about">Stays until you remove it</string>
+    <string name="lib_unkeep">Move to cache</string>
+    <string name="lib_unkeep_about">Removed automatically when space is needed</string>
+    <string name="lib_cancel_download">Cancel download</string>
+    <string name="lib_book_menu">More options</string>
+    <string name="lib_opened_never">not opened yet</string>
+    <string name="lib_opened_today">opened today</string>
+    <string name="lib_opened_yesterday">opened yesterday</string>
+    <string name="lib_opened_days">opened %1$d days ago</string>
+    <string name="lib_opened_on">opened %1$s</string>
+    <string name="lib_cache_settings">Storage and Wi-Fi</string>
+    <string name="lib_cache_settings_about">Cache size and Wi-Fi only, in the settings</string>
+    <string name="lib_clear_kept">Clear cache</string>
+    <string name="lib_clear_kept_question">Cached books are removed from this phone. Your downloads, your progress and the book you have open stay.</string>
+    <string name="lib_clear_all">Remove all books from this phone</string>
+    <string name="lib_clear_all_question">All downloaded and cached books are removed from this phone. They stay on your server, and so does your progress.</string>
+    <string name="lib_clear_all_alone">All downloaded and cached books are removed. To get them back, sign in to your server.</string>
+    <string name="lib_none_here">No downloads yet</string>
+    <string name="lib_copy_by_opened">Recently opened</string>
+    <string name="lib_copy_by_size">Largest first</string>
+
+    <!-- Phone files -->
+    <string name="lib_folder">Folder</string>
+    <plurals name="lib_n_files">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <plurals name="lib_n_folders">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <plurals name="lib_n_things">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="lib_and">%1$s, %2$s</string>
+    <string name="lib_select">Select</string>
+    <string name="lib_files_name">Name, A to Z</string>
+    <string name="lib_files_name_up">Name, Z to A</string>
+    <string name="lib_files_small">Smallest first</string>
+    <string name="lib_files_large">Largest first</string>
+    <string name="lib_files_old">Oldest first</string>
+    <string name="lib_files_new">Newest first</string>
+    <string name="lib_cards">Cards</string>
+    <string name="lib_today">today</string>
+    <string name="lib_yesterday">yesterday</string>
+    <string name="lib_percent_read">%1$d% read</string>
+    <string name="lib_file_menu">Options for %1$s</string>
+    <string name="lib_no_files_title">No books in this folder</string>
+    <string name="lib_no_files_text">Only books and documents are shown here.</string>
+    <string name="lib_no_file_found">No files match your search.</string>
+    <string name="lib_refused_title">Can’t open this folder</string>
+    <string name="lib_refused_text">Android doesn’t allow apps to read it.</string>
+    <string name="lib_storages">Storage</string>
+    <string name="lib_send_card">Choose books to upload to BookDrop. The files stay on your phone.</string>
+    <string name="lib_opened_before">Recently opened</string>
+    <string name="lib_open">Open</string>
+    <string name="lib_open_with">Open with another app</string>
+    <string name="lib_only_epub">Book Cradle can only open EPUB files for now.</string>
+    <string name="lib_cannot_open">Can’t open this book</string>
+    <string name="lib_cannot_read">The file can’t be read.</string>
+    <string name="lib_no_app">No app found for this</string>
+    <string name="lib_opening">Opening “%1$s”…</string>
+    <plurals name="lib_delete_files">
+        <item quantity="one">Delete %1$d file</item>
+        <item quantity="other">Delete %1$d files</item>
+    </plurals>
+    <string name="lib_delete_files_question">%1$d files will be deleted from this phone, along with your progress, bookmarks, highlights and notes in them. This can’t be undone.</string>
+    <plurals name="lib_deleted">
+        <item quantity="one">%1$d file deleted</item>
+        <item quantity="other">%1$d files deleted</item>
+    </plurals>
+    <plurals name="lib_not_deleted">
+        <item quantity="one">%1$d file could not be deleted</item>
+        <item quantity="other">%1$d files could not be deleted</item>
+    </plurals>
+    <string name="lib_allow_text">To show your folders, Book Cradle needs “All files access”. Tap the button, turn it on, then come back.</string>
+    <string name="lib_allow_text_old">To show your folders, Book Cradle needs access to your files.</string>
+    <string name="lib_allow_promise">The app only reads your files. It deletes or uploads a file only when you ask it to.</string>
+    <string name="lib_allow">Allow access</string>
+    <string name="lib_no_allow_page">That screen couldn’t be opened. Look for “All files access” in your phone’s settings.</string>
+
+    <!-- The favorite shelf, chosen from Home -->
+    <string name="lib_favourite">Favorite shelf</string>
+    <string name="lib_favourite_about">Shown first on Home.</string>
+    <string name="lib_no_shelves">You have no shelves yet.</string>
+
+    <string name="lib_on_the_way">Downloading</string>
+    <string name="lib_close">Close</string>
+</resources>

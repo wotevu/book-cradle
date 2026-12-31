@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The introduction -->
+    <string name="welcome_text">Long novels, read your way.</string>
+    <string name="welcome_text_about">A few choices first. You can change all of them later.</string>
+    <string name="welcome_books">Where are your books?</string>
+    <string name="welcome_books_about">Connect your own Grimmory server, or just read the EPUB files on this phone.</string>
+    <string name="welcome_server">Sign in to Grimmory</string>
+    <string name="welcome_server_about">Syncs your progress, highlights and notes.</string>
+    <string name="welcome_phone">Only the books on this phone</string>
+    <string name="welcome_phone_about">You can add a server later in the settings.</string>
+    <string name="welcome_signed_in">Signed in as %1$s</string>
+    <string name="welcome_app">Pick a theme</string>
+    <string name="welcome_app_about">For the whole app. The pages of books have their own colors, on the next step.</string>
+    <string name="welcome_page">Set up your page</string>
+    <string name="welcome_page_about">This is how a book will look.</string>
+    <string name="welcome_page_theme">Colors</string>
+    <string name="welcome_page_layout">Layout</string>
+    <string name="welcome_mode">How do you like to read?</string>
+    <string name="welcome_mode_about">Scroll, or turn pages.</string>
+    <string name="welcome_words">Get a dictionary</string>
+    <string name="welcome_words_about">Hold a word in a book to see what it means. Works without internet.</string>
+    <string name="welcome_volume">Turn pages with the volume keys</string>
+    <string name="welcome_begin">Get started</string>
+    <string name="welcome_next">Next</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_open">Open my books</string>
+    <string name="welcome_step">Step %1$d of %2$d</string>
+    <!-- On Home, once, after the introduction -->
+    <string name="swipe_hint">Swipe left for your Library</string>
+    <string name="welcome_again">Show the introduction</string>
+    <string name="welcome_again_about">Books, colors, page and reading mode, step by step</string>
+    <string name="welcome_again_words">welcome onboarding tour start first setup wizard intro</string>
+    <!-- The opening of Pride and Prejudice by Jane Austen, public domain -->
+    <string name="welcome_sample_1">It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.</string>
+    <string name="welcome_sample_2">However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.</string>
+</resources>

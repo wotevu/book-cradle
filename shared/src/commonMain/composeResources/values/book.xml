@@ -1,0 +1,297 @@
+<resources>
+    <!-- The page of a book: parts -->
+    <string name="book_about">About</string>
+    <string name="book_reading">My reading</string>
+    <string name="book_notes">Notes</string>
+    <string name="book_reviews">Reviews</string>
+    <string name="book_files">Files</string>
+    <string name="book_waiting">Loading…</string>
+    <string name="book_needs_server">Sign in to your server to see this.</string>
+    <string name="book_old">Couldn’t refresh. Showing older data.</string>
+
+    <!-- The page of a book: head -->
+    <string name="book_n_of">%1$s of %2$d</string>
+    <string name="book_n_of_text">%1$s of %2$s</string>
+    <string name="book_read_again">Read again</string>
+    <string name="book_asking">Loading…</string>
+    <string name="book_unknown">Book not found</string>
+    <string name="book_unknown_text">It’s no longer in your library.</string>
+    <string name="book_unknown_signed_out">It isn’t on this phone. Sign in to find it on your server.</string>
+    <string name="book_away_text">Showing what’s saved on this phone.</string>
+    <string name="book_signed_out">You’re signed out</string>
+    <string name="book_signed_out_text">Notes, reviews, similar books and changes need your server.</string>
+    <string name="book_state">Reading status</string>
+    <string name="status_auto">Automatic</string>
+    <string name="status_auto_about">Follows your place in the book</string>
+    <string name="status_unread">Unread</string>
+    <string name="status_reading">Reading</string>
+    <string name="status_re_reading">Re-reading</string>
+    <string name="status_partly">Partially read</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_wont">Won’t read</string>
+    <string name="status_abandoned">Abandoned</string>
+
+    <!-- The page of a book: its series -->
+    <string name="book_in_series">In this series</string>
+    <string name="book_all_n">All %1$d</string>
+    <string name="book_you_are_here">You are here</string>
+    <string name="book_next">Next</string>
+    <string name="book_missing">Book %1$s\nnot in your\nlibrary</string>
+    <string name="book_missing_short">Missing</string>
+    <string name="book_missing_long">Not in your library</string>
+
+    <!-- The page of a book: about -->
+    <string name="book_no_description">This book has no description.</string>
+    <string name="book_more">Read more</string>
+    <string name="book_less">Show less</string>
+    <string name="book_library">Library</string>
+    <string name="book_added">Added</string>
+    <string name="book_put_on_shelf">Add to shelf</string>
+
+    <!-- The page of a book: reading -->
+    <string name="book_minutes">%1$d min</string>
+    <string name="book_under_minute">&lt; 1 min</string>
+    <string name="book_hours">%1$d h %2$s</string>
+    <string name="book_time_so_far">time read</string>
+    <plurals name="book_sessions">
+        <item quantity="one">session</item>
+        <item quantity="other">sessions</item>
+    </plurals>
+    <plurals name="book_days_read">
+        <item quantity="one">day read</item>
+        <item quantity="other">days read</item>
+    </plurals>
+    <string name="book_words_min">words / min</string>
+    <string name="book_last_days">Last %1$d days</string>
+    <string name="book_last_days_says">Last %1$d days: %2$s</string>
+    <plurals name="book_all_sessions">
+        <item quantity="one">%1$d session</item>
+        <item quantity="other">All %1$d sessions</item>
+    </plurals>
+    <string name="book_all_days">All days</string>
+    <string name="book_never_read">You haven’t started this book yet.</string>
+    <string name="book_sessions_away">Can’t reach the server. Showing what was counted on this phone.</string>
+    <string name="book_tonight">Tonight</string>
+    <string name="book_today">Today</string>
+    <string name="book_yesterday">Yesterday</string>
+    <string name="book_from_to">%1$d% → %2$d%</string>
+    <string name="book_up_to">up to %1$d%</string>
+    <string name="book_listened">listened</string>
+    <string name="book_not_sent">not sent yet</string>
+    <string name="book_started">Started %1$s</string>
+    <string name="book_pace">On pace to finish %1$s</string>
+    <string name="book_finished_on">Finished %1$s</string>
+    <string name="book_set_finished">Date finished</string>
+
+    <!-- The page of a book: notes -->
+    <string name="book_notes_head">Notes and highlights</string>
+    <string name="book_open_notebook">All notes</string>
+    <string name="book_no_marks">No highlights or bookmarks in this book yet.</string>
+    <plurals name="book_highlights">
+        <item quantity="one">%1$d highlight</item>
+        <item quantity="other">%1$d highlights</item>
+    </plurals>
+    <plurals name="book_with_note">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="book_bookmarks">
+        <item quantity="one">%1$d bookmark</item>
+        <item quantity="other">%1$d bookmarks</item>
+    </plurals>
+    <string name="book_all_marks">Show all %1$d</string>
+    <string name="book_quote">“%1$s”</string>
+    <string name="book_your_note">Your note: %1$s</string>
+    <string name="book_open_there">Open in book</string>
+    <string name="book_write_note">Add a note</string>
+    <string name="book_change_note">Edit note</string>
+    <string name="book_note_hint">What do you want to remember?</string>
+    <string name="book_drop_note">Delete note</string>
+    <string name="book_drop_note_question">It’s deleted from your server too. This can’t be undone.</string>
+    <string name="book_delete">Delete</string>
+
+    <!-- The page of a book: reviews, similar books, files -->
+    <string name="book_refresh">Refresh</string>
+    <string name="book_no_reviews">No reviews yet.</string>
+    <string name="book_all_reviews">Show all %1$d reviews</string>
+    <string name="book_someone">Someone</string>
+    <string name="book_spoilers">Has spoilers · tap to show</string>
+    <string name="book_similar">You might also like</string>
+    <string name="book_no_similar">No suggestions for this book yet.</string>
+    <string name="book_file_kept">on this phone</string>
+    <string name="book_file_cached">cached on this phone</string>
+    <string name="book_file_waiting">waiting to download</string>
+    <string name="book_file_coming">%1$d% downloaded</string>
+    <string name="book_file_server">on the server</string>
+    <string name="book_file_format">another format on the server</string>
+    <string name="book_file_extra">extra file on the server</string>
+    <string name="book_changed">changed %1$s</string>
+    <string name="book_own_copy">A copy saved inside Book Cradle, opened from another app.</string>
+    <string name="book_remove">Remove</string>
+    <string name="book_keep">Keep</string>
+    <string name="book_save_file">Save %1$s to this phone</string>
+    <string name="book_file_saved">File saved</string>
+    <string name="book_server_fetch">Fill in details automatically</string>
+    <string name="book_looking_up">Your server is filling in the details. Pull down to refresh in a minute.</string>
+    <plurals name="book_pages">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
+    </plurals>
+    <string name="book_width_height">%1$d × %2$d</string>
+
+    <!-- A series -->
+    <string name="series_gone">No books in this series</string>
+    <string name="series_gone_text">None of your books belong to it.</string>
+    <string name="series_order">In reading order</string>
+    <string name="series_several">Select books</string>
+    <plurals name="series_picked">
+        <item quantity="one">%1$d book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
+    <string name="series_have">%1$d in your library</string>
+    <plurals name="series_done">
+        <item quantity="one">%1$d finished</item>
+        <item quantity="other">%1$d finished</item>
+    </plurals>
+    <string name="series_time">%1$s read on this phone</string>
+    <string name="series_continue">Continue book %1$s</string>
+    <string name="series_start">Start book %1$s</string>
+    <string name="series_on_shelf">Show in the Library</string>
+    <string name="series_on_shelf_about">Sort, filter and select books</string>
+    <string name="series_by_author">More by %1$s</string>
+
+    <!-- Details: their names -->
+    <string name="field_title">Title</string>
+    <string name="field_subtitle">Subtitle</string>
+    <string name="field_author">Author</string>
+    <string name="field_authors">Authors</string>
+    <string name="field_number">Book</string>
+    <string name="field_total">of</string>
+    <string name="field_description">Description</string>
+    <string name="field_genres">Genres</string>
+    <string name="field_moods">Moods</string>
+    <string name="field_tags">Tags</string>
+    <string name="field_publisher">Publisher</string>
+    <string name="field_published">Published</string>
+    <string name="field_language">Language</string>
+    <string name="field_pages">Pages</string>
+    <string name="field_age">Age rating</string>
+    <string name="field_age_short">Age</string>
+    <string name="field_content">Content rating</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn13">ISBN 13</string>
+    <string name="field_isbn10">ISBN 10</string>
+    <string name="field_web">Website</string>
+    <string name="site_goodreads">Goodreads</string>
+    <string name="site_goodreads_n">Goodreads reviews</string>
+    <string name="site_asin">Amazon (ASIN)</string>
+    <string name="site_amazon">Amazon</string>
+    <string name="site_amazon_n">Amazon reviews</string>
+    <string name="site_google">Google Books</string>
+    <string name="site_openlibrary">Open Library</string>
+    <string name="site_hardcover">Hardcover</string>
+    <string name="site_hardcover_book">Hardcover book</string>
+    <string name="site_hardcover_n">Hardcover reviews</string>
+    <string name="site_ranobedb">RanobeDB</string>
+    <string name="site_douban">Douban</string>
+    <string name="site_lubimy">Lubimyczytac</string>
+    <string name="site_comicvine">Comic Vine</string>
+    <string name="site_audible">Audible</string>
+    <string name="site_apple">Apple Books</string>
+
+    <!-- Editing details -->
+    <string name="book_locked_says">%1$s is locked</string>
+    <string name="book_unlocked_says">%1$s is not locked</string>
+    <string name="edit_lock_all">Lock all</string>
+    <string name="edit_unlock_all">Unlock all</string>
+    <string name="edit_none">None</string>
+    <string name="edit_date_hint">2021-03-14</string>
+    <string name="edit_head_book">Title and series</string>
+    <string name="edit_head_edition">Edition</string>
+    <string name="edit_cover">Cover</string>
+    <string name="edit_cover_search">Search</string>
+    <string name="edit_cover_file">From a file</string>
+    <string name="edit_cover_link">From a link</string>
+    <string name="edit_cover_book">From the book</string>
+    <string name="edit_cover_made">Generate</string>
+    <string name="edit_link_text">Paste a link to an image.</string>
+    <string name="edit_covers">Covers online</string>
+    <string name="edit_covers_text">Tap a cover to use it.</string>
+    <string name="edit_no_covers">No covers found.</string>
+    <string name="edit_take_cover">Use this cover</string>
+    <string name="edit_sites">IDs on other sites</string>
+    <string name="edit_scores">Ratings on other sites</string>
+    <string name="edit_take_out">Remove %1$s</string>
+    <string name="edit_add_to">Add to %1$s</string>
+    <string name="edit_add_hint">Add another</string>
+    <string name="edit_add">Add</string>
+    <plurals name="edit_save">
+        <item quantity="one">Save %1$d change</item>
+        <item quantity="other">Save %1$d changes</item>
+    </plurals>
+    <plurals name="edit_give_up">
+        <item quantity="one">Discard %1$d change?</item>
+        <item quantity="other">Discard %1$d changes?</item>
+    </plurals>
+    <string name="edit_give_up_text">They haven’t been saved. New covers and locks are kept.</string>
+    <string name="edit_give_up_yes">Discard</string>
+    <string name="edit_wrong">This value isn’t valid</string>
+    <string name="edit_needs_title">A book needs a title</string>
+    <string name="edit_saved">Saved</string>
+    <string name="edit_not_taken">Saved, but the server didn’t change %1$d of them</string>
+    <string name="edit_locked">Locked. Automatic updates won’t change it</string>
+    <string name="edit_unlocked">Unlocked</string>
+    <string name="edit_all_locked">All details are locked</string>
+    <string name="edit_all_unlocked">All details are unlocked</string>
+    <string name="edit_new_cover">Cover saved</string>
+    <string name="edit_needs_server">Sign in to edit details</string>
+    <string name="edit_needs_server_text">Details are stored on your server.</string>
+    <string name="edit_not_allowed">You don’t have permission to edit details</string>
+    <string name="edit_not_allowed_text">Ask your server’s admin to allow it.</string>
+
+    <!-- Finding details -->
+    <string name="find_isbn_hint">Used first if filled in</string>
+    <string name="find_search">Search</string>
+    <string name="find_again">Search again</string>
+    <plurals name="find_on">
+        <item quantity="one">On %1$d site</item>
+        <item quantity="other">On %1$d sites</item>
+    </plurals>
+    <string name="find_sites">Sites</string>
+    <string name="find_sites_text">Your server’s default sites are already on.</string>
+    <string name="find_no_title">No title</string>
+    <string name="find_has">Has %1$s</string>
+    <string name="find_has_nothing">Title only</string>
+    <string name="find_has_description">a description</string>
+    <string name="find_has_series">series</string>
+    <string name="find_has_genres">genres</string>
+    <string name="find_has_moods">moods</string>
+    <string name="find_has_tags">tags</string>
+    <string name="find_has_publisher">publisher</string>
+    <string name="find_has_cover">a cover</string>
+    <string name="find_waiting">Searching…</string>
+    <string name="find_waiting_for">Waiting for %1$s…</string>
+    <string name="find_no_sites">Choose at least one site.</string>
+    <string name="find_nothing">Nothing found. A shorter title often helps.</string>
+
+    <!-- Comparing -->
+    <string name="compare_title">Choose what to use</string>
+    <string name="compare_missing">Fill in missing</string>
+    <string name="compare_all">Use all</string>
+    <string name="compare_now">Current</string>
+    <string name="compare_found">Found · %1$s</string>
+    <string name="compare_empty">Empty</string>
+    <string name="compare_plain">%1$s</string>
+    <string name="compare_id">ID: %1$s</string>
+    <string name="compare_score">Rating: %1$s</string>
+    <string name="compare_take">Use %1$d selected</string>
+    <string name="compare_none">Nothing selected</string>
+    <string name="compare_no_cover">Details saved, but the cover couldn’t be downloaded</string>
+    <string name="compare_gone">These results have expired</string>
+    <string name="compare_gone_text">Go back and search again.</string>
+    <string name="book_server_fetch_about">Your server picks and saves them for you</string>
+    <string name="fetch_question">Fill in details automatically?</string>
+    <string name="fetch_text">Your server looks this book up and saves what it finds, by the rules set in Grimmory. You do not see it before it is saved.</string>
+    <string name="fetch_yes">Fill in</string>
+    <string name="fetch_no">Let me choose</string>
+</resources>
