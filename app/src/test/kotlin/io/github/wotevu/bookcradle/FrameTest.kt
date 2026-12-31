@@ -241,12 +241,16 @@ class FrameTest {
         assertEquals("paper", S.appTheme())
         tap("Skip")
         assertTrue(shown("No books yet"))
-        // Once, Home shows that there is something beside it. A tap ends that and does nothing
-        // else.
+        // Once, Home shows that there is something beside it. A tap ends that, and the button that
+        // was meant is pressed.
         assertTrue(shown("Swipe left for your Library"))
         tap("Open my files")
         assertFalse(shown("Swipe left for your Library"))
-        assertTrue("the button was not pressed", shown("No books yet"))
+        assertTrue("the button was pressed", shown("Files on this phone"))
+        screen.onRoot().performTouchInput {
+            swipe(Offset(width * .15f, 60 * density), Offset(width * .85f, 60 * density), 150)
+        }
+        screen.waitForIdle()
         S.swipeHint.set(true)
         screen.waitForIdle()
         screen.onRoot().performTouchInput {

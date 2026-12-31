@@ -1565,6 +1565,25 @@ class ReaderPanelsTest {
         }
     }
 
+    /** A new book opens with its chapters, but the very first one with the tip alone. */
+    @Test
+    fun theFirstBookIsANewOneToo() {
+        S.welcomed.set(true)
+        S.tipReader.reset()
+        S.chaptersAtNew.set(true)
+        on.open(105)
+        p.idle()
+        assertTrue(p.shows("Tap anywhere to open the menu"))
+        assertFalse(p.shows("Bookmarks"))
+        on.tap(400f, 900f)
+        p.idle()
+        assertNotNull(r.menu)
+        assertFalse("nothing lies over the menu", a.covered)
+        on.open(106)
+        p.idle()
+        assertTrue(p.shows("Bookmarks"))
+    }
+
     @Test
     fun theTipOfReadAloudComesOnce() {
         S.welcomed.set(true)

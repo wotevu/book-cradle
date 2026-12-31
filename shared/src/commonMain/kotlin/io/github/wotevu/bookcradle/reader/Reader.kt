@@ -176,8 +176,9 @@ class Reader(
         val there = { if (aloud && speech?.on != true) speak() }
         val further = Cfi.spine(cfi) != null
         page.show(i, there = if (further) ({}) else there) { l -> l.top(f(l.chapter)) }
-        if (fresh && S.chaptersAtNew() && s.contents.toc.size > 1) contents(0)
+        // The tip comes alone: the list of chapters would lie over the menu that it opens.
         if (tips && S.tipReader() && !aloud) stage.readerTip(::showMenu)
+        else if (fresh && S.chaptersAtNew() && s.contents.toc.size > 1) contents(0)
         if (speech?.on == true) listen()
         if (further) goCfi(cfi, false, there)
     }

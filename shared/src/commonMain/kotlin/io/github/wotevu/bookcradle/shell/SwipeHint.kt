@@ -62,19 +62,15 @@ private suspend fun PagerState.pull(by: Float, ms: Int) = scroll {
 }
 
 /**
- * While [on], a tap anywhere ends the hint and does nothing else; a swipe goes through to the
- * pages. This has to stay in place when the hint ends: taking it away in the middle of a swipe
- * would cancel the swipe.
+ * While [on], a tap anywhere ends the hint, and also does what it was meant for; a swipe goes
+ * through to the pages. This has to stay in place when the hint ends: taking it away in the middle
+ * of a swipe would cancel the swipe.
  */
 internal fun Modifier.endsOnTap(on: () -> Boolean, onEnd: () -> Unit) =
     pointerInput(Unit) {
         awaitEachGesture {
             awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-            if (on())
-                waitForUpOrCancellation(PointerEventPass.Initial)?.let {
-                    it.consume()
-                    onEnd()
-                }
+            if (on()) waitForUpOrCancellation(PointerEventPass.Initial)?.let { onEnd() }
         }
     }
 
