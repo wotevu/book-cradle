@@ -101,10 +101,11 @@ interface Source {
     fun close() {}
 }
 
-class ServerSource(private val api: Api) : Source {
-    override suspend fun contents(id: Long) = api.contents(id)
+/** [beside]: see [Book.beside]. */
+class ServerSource(private val api: Api, private val beside: Boolean = false) : Source {
+    override suspend fun contents(id: Long) = api.contents(id, beside)
 
-    override suspend fun file(id: Long, path: String) = api.file(id, path)
+    override suspend fun file(id: Long, path: String) = api.file(id, path, beside)
 
     override suspend fun savePlace(book: Book, cfi: String, href: String, percent: Float) =
         api.savePlace(book, cfi, href, percent)

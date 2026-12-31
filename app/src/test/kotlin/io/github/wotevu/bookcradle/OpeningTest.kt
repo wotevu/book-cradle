@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import io.github.wotevu.bookcradle.core.*
+import io.github.wotevu.bookcradle.json.JSONArray
 import io.github.wotevu.bookcradle.json.JSONObject
 import io.github.wotevu.bookcradle.reader.ReaderActivity
 import io.github.wotevu.bookcradle.shell.ShellActivity
@@ -39,6 +40,7 @@ class OpeningTest {
 
     private val server = MockWebServer()
     private val paths = CopyOnWriteArrayList<String>()
+    private val questions = CopyOnWriteArrayList<String?>()
     private var files = MadeEpub.novel("The Lantern Keeper", 5)
     private var said = Made.book(0)
     @Volatile private var silent = false
@@ -61,6 +63,7 @@ class OpeningTest {
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val p = request.url.encodedPath
                     paths += p
+                    questions += request.url.encodedQuery
                     if (silent) Thread.sleep(1500)
                     return when {
                         p.endsWith("/download") ->
@@ -215,6 +218,33 @@ class OpeningTest {
                 ShellActivity::class.java.name,
                 shadowOf(a).nextStartedActivity.component!!.className,
             )
+        }
+
+    @Test
+    fun anEpubBesideAnotherMainFile() =
+        runBlocking<Unit> {
+            val epub = said.getJSONObject("primaryFile")
+            val main = JSONObject().put("id", 7).put("bookType", "MOBI").put("fileName", "a.mobi")
+            val other = JSONObject().put("id", 9000).put("bookType", "EPUB")
+            said.put("primaryFile", main).put("alternativeFormats", JSONArray(listOf(other, epub)))
+            assertEquals(1, Library.read(JSONArray(listOf(said)).toString()).size)
+            val alone = JSONObject(said.toString()).put("alternativeFormats", JSONArray())
+            assertEquals(0, Library.read(JSONArray(listOf(alone)).toString()).size)
+            // From the server: every question names the format, or it would open the main file.
+            val s = Opening.open(100, api)
+            assertEquals(epub.getLong("id"), s.book.fileId)
+            assertTrue(s.load(0).text.isNotEmpty())
+            val asked = paths.zip(questions).filter { "/epub/" in it.first }
+            assertTrue(asked.size > 1)
+            assertTrue(asked.toString(), asked.all { it.second == "bookType=EPUB" })
+            // Downloaded: the file itself, not the main one.
+            paths.clear()
+            Copies.fetch(api, s.book, kept = true)
+            assertEquals(
+                listOf("/api/v1/books/100/files/${epub.getLong("id")}/download"),
+                paths.filter { it.endsWith("/download") },
+            )
+            assertEquals("The Lantern Keeper", Opening.open(100, null).book.title)
         }
 
     @Test

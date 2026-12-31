@@ -256,8 +256,9 @@ object Copies {
             part.delete()
             disk.openReadWrite(part).use { f ->
                 f.sink().buffer().use { out ->
-                    api.download(
-                        id,
+                    api.downloadFile(
+                        book,
+                        book.fileId,
                         out,
                         { c ->
                             run.call = c

@@ -105,9 +105,12 @@ class Api(val server: String) {
         withTimeoutOrNull(patience) { book(id) }
             ?: throw Unreached(IOException("No answer within $patience ms"))
 
-    /** [Epub.contents] produces the same structure for local files. */
-    suspend fun contents(id: Long): Contents {
-        val o = JSONObject(get("/api/v1/epub/$id/info"))
+    /**
+     * [Epub.contents] produces the same structure for local files. [beside]: the EPUB is not the
+     * main file of the book ([Book.beside]).
+     */
+    suspend fun contents(id: Long, beside: Boolean = false): Contents {
+        val o = JSONObject(get("/api/v1/epub/$id/info" + kind(beside)))
         val files = o.optJSONArray("manifest")?.objects() ?: emptyList()
         val list =
             files.firstOrNull { f ->
@@ -120,7 +123,7 @@ class Api(val server: String) {
                 }
         val own = list?.let {
             try {
-                file(id, it.text("href")).decodeToString()
+                file(id, it.text("href"), beside).decodeToString()
             } catch (_: IOException) {
                 null
             }
@@ -128,8 +131,15 @@ class Api(val server: String) {
         return Contents(o, own, list?.text("href") ?: "")
     }
 
-    suspend fun file(id: Long, path: String): ByteArray =
-        call("GET", "/api/v1/epub/$id/file/" + path.split('/').joinToString("/") { encode(it) })
+    suspend fun file(id: Long, path: String, beside: Boolean = false): ByteArray =
+        call(
+            "GET",
+            "/api/v1/epub/$id/file/" +
+                path.split('/').joinToString("/") { encode(it) } +
+                kind(beside),
+        )
+
+    private fun kind(beside: Boolean) = if (beside) "?bookType=${Book.EPUB}" else ""
 
     suspend fun cover(id: Long, small: Boolean = true): ByteArray =
         call("GET", coverPath(id, small))

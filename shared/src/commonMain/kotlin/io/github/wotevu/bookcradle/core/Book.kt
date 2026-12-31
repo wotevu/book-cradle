@@ -9,7 +9,20 @@ private fun time(s: String): Long = if (s.isEmpty()) 0 else parseUtc(s) ?: 0
 class Book(val json: JSONObject) {
     val id = json.getLong("id")
     val details: JSONObject = json.optJSONObject("metadata") ?: JSONObject()
-    private val file: JSONObject? = json.optJSONObject("primaryFile")
+    private val main: JSONObject? = json.optJSONObject("primaryFile")
+    /** The file that is read: the main one, or an EPUB beside it. */
+    private val file: JSONObject? =
+        main?.takeIf { it.text("bookType") == EPUB }
+            ?: json
+                .optJSONArray("alternativeFormats")
+                ?.objects()
+                ?.filter { it.text("bookType") == EPUB }
+                // Asked for an EPUB, the server takes the first one too.
+                ?.minByOrNull { it.optLong("id") }
+            ?: main
+    val mainFileId = main?.optLong("id") ?: 0L
+    /** Whether the main file has another format, so that the EPUB has to be asked for. */
+    val beside = file !== main
     val fileId = file?.optLong("id") ?: 0L
     val fileType = file?.text("bookType") ?: ""
     val fileName = file?.text("fileName") ?: ""
@@ -41,7 +54,7 @@ class Book(val json: JSONObject) {
     val coverStamp = details.text("coverUpdatedOn")
 
     val readable
-        get() = fileType == "EPUB"
+        get() = fileType == EPUB
 
     val finished
         get() = status == "READ" || percent >= 99.5f
@@ -50,6 +63,10 @@ class Book(val json: JSONObject) {
         get() = !finished && (percent > 0f || status == "READING" || status == "RE_READING")
 
     val sortTitle = title.lowercase().removePrefix("the ").removePrefix("a ").removePrefix("an ")
+
+    companion object {
+        const val EPUB = "EPUB"
+    }
 }
 
 class SpineItem(val href: String, val size: Long)

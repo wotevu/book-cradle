@@ -753,8 +753,8 @@ suspend fun Api.dropReviews(bookId: Long) {
 // Files of a book
 
 /**
- * [PRIMARY] is the file that is read, [FORMAT] the same book in another format, [EXTRA] any
- * supplementary file.
+ * [PRIMARY] is the main file, [FORMAT] the same book in another format, [EXTRA] any supplementary
+ * file. The file that is read is [Book.fileId].
  */
 enum class FileRole {
     PRIMARY,
@@ -807,7 +807,7 @@ suspend fun Api.downloadFile(
     started: (Transfer) -> Unit = {},
     progress: (Long, Long) -> Unit = { _, _ -> },
 ) =
-    if (fileId == book.fileId) download(book.id, to, started, progress)
+    if (fileId == book.mainFileId) download(book.id, to, started, progress)
     else fetch("/api/v1/books/${book.id}/files/$fileId/download", to, started, progress)
 
 /** All files of a book in one archive. */

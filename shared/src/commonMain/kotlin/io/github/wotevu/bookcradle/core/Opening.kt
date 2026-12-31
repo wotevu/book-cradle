@@ -68,8 +68,8 @@ object Opening {
         val a = api ?: throw SignedOut()
         return try {
             val b = fresh ?: a.book(id)
-            val c = a.contents(id)
-            Session(b, some(c), ServerSource(a), Marks(id, if (trial) null else a), trial)
+            val source = ServerSource(a, b.beside)
+            Session(b, some(source.contents(id)), source, Marks(id, if (trial) null else a), trial)
         } catch (e: IOException) {
             // The old file is better than nothing.
             (if (replaced) stored(id, fresh, api, trial) else null)

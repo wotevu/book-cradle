@@ -1293,12 +1293,12 @@ private fun ColumnScope.Files(s: BookPageState, item: BookItem, vm: BookViewMode
                 }
             files.forEachIndexed { i, f ->
                 if (i > 0) Hairline()
-                val main = f.role == FileRole.PRIMARY
+                val main = f.id == item.book.fileId
                 val where =
                     if (!main)
                         stringResource(
-                            if (f.role == FileRole.FORMAT) Res.string.book_file_format
-                            else Res.string.book_file_extra
+                            if (f.role == FileRole.EXTRA) Res.string.book_file_extra
+                            else Res.string.book_file_format
                         )
                     else
                         when (s.copy.state) {
