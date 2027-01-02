@@ -303,6 +303,10 @@
     <string name="aloud_voice_about">Voice and speech engine</string>
     <string name="aloud_more">Read aloud settings</string>
     <string name="aloud_panel">Show the read-aloud panel</string>
+    <string name="touch_lock">Lock touch</string>
+    <string name="touch_unlock">Unlock touch</string>
+    <string name="touch_is_locked">Touch is locked</string>
+    <string name="touch_is_unlocked">Touch is unlocked</string>
     <string name="aloud_paused">Paused</string>
     <string name="aloud_goes_on">Resumed</string>
     <string name="aloud_ended">Read aloud ended</string>
@@ -452,6 +456,7 @@
     <string name="tip_aloud_line">One finger up or down: choose the sentence to go on from</string>
     <string name="tip_aloud_speed">Two fingers up or down: faster or slower</string>
     <string name="tip_aloud_stop">Long swipe sideways: stop</string>
+    <string name="tip_aloud_lock">Lock: the page ignores touches until you tap it again</string>
     <string name="aloud_let_go">Let go to stop reading</string>
     <string name="scroll_let_go">Let go to stop scrolling</string>
     <string name="run_on">Keep reading with the screen off?</string>

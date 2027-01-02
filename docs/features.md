@@ -72,6 +72,7 @@ Books among the phone files stay where they are; only the app's list of them, th
 ## Read aloud
 - Any voice on the phone; volume, pitch and speed over the page; the spoken words are marked; two fingers up or down change the speed while they move; its gestures are shown once, before the first time; a long swipe sideways ends it
 - Goes on with the screen off, with controls on the lock screen and the headset
+- A lock beside the button of the panel makes the page ignore every touch until it is tapped again
 - Pause after commas, sentences, paragraphs or pages, for as long as you like; a sleep timer
 
 ## Replacements

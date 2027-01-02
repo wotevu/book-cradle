@@ -989,6 +989,73 @@ class ReaderPanelsTest {
     }
 
     @Test
+    fun touchesCanBeLockedWhileItReads() {
+        voice()
+        val v = Speaker.reciter!!
+        fun tap() {
+            on.tap(a.root.width / 2f, a.root.height / 2f)
+            p.idle(400)
+        }
+        assertFalse("the panel is there first", p.shows("Lock touch"))
+        p.idle(5000)
+        tap()
+        assertEquals("a tap pauses", Reciter.State.PAUSED, v.state)
+        tap()
+        assertNotEquals(Reciter.State.PAUSED, v.state)
+        Made.save(on.shot(), "touch-unlocked")
+        p.press("Lock touch")
+        assertTrue(r.locked)
+        assertFalse("nothing else can be touched", p.shows("Show the read-aloud panel"))
+        tap()
+        assertNotEquals("the page does not notice", Reciter.State.PAUSED, v.state)
+        assertTrue(p.shows("Touch is locked"))
+        on.pass(2000)
+        assertFalse(p.shows("Touch is locked"))
+        Made.save(on.shot(), "touch-locked")
+        // A swipe sideways would end it.
+        on.send(MotionEvent.ACTION_DOWN, a.root.width * .9f, a.root.height / 2f)
+        for (i in 8 downTo 1) {
+            OpenReader.time += 20
+            on.send(MotionEvent.ACTION_MOVE, a.root.width * i / 10f, a.root.height / 2f)
+        }
+        on.send(MotionEvent.ACTION_UP, a.root.width * .1f, a.root.height / 2f)
+        OpenReader.time += 1000
+        p.idle(400)
+        assertTrue(Speaker.on)
+        r.back()
+        p.idle()
+        assertFalse("Back does not leave the book", a.isFinishing)
+        // The one way out, and back to where it was.
+        p.press("Unlock touch")
+        assertFalse(r.locked)
+        assertTrue(p.shows("Show the read-aloud panel"))
+        tap()
+        assertEquals(Reciter.State.PAUSED, v.state)
+        // It ends with the voice, and does not wait for the next time.
+        tap()
+        p.press("Lock touch")
+        Speaker.stop()
+        p.idle()
+        assertFalse(r.locked)
+        assertFalse(p.shows("Unlock touch"))
+        voice()
+        assertFalse(r.locked)
+    }
+
+    @Test
+    fun theLockOutlivesATurnOfThePhone() {
+        voice()
+        p.idle(5000)
+        p.press("Lock touch")
+        on.c.recreate()
+        on.settle()
+        assertTrue(Speaker.on)
+        assertTrue(r.locked)
+        p.press("Unlock touch")
+        assertFalse(r.locked)
+    }
+
+    @Test
     fun askedBeforeItReads() {
         S.askBeforeSpeak.set(true)
         r.act(Act.SPEAK)

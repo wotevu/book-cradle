@@ -153,17 +153,16 @@ private fun BoxScope.Around(r: Reader, bottom: Int) {
         Box(Modifier.align(Alignment.BottomCenter).padding(bottom = low + 48.dp)) {
             BackToResults({ r.leaveResults(true) }) { r.leaveResults(false) }
         }
-    when (r.voicePanel) {
-        Reader.VoicePanel.NONE -> {}
-        Reader.VoicePanel.BUTTON ->
-            Box(Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = low + 44.dp)) {
-                VoiceDot { r.showVoice(true) }
-            }
-        Reader.VoicePanel.OPEN ->
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
-                AloudPanel(r.voice, r.aloud)
-            }
-    }
+    val locked = r.locked
+    if (locked) TouchLock(r::refuse)
+    if (locked || r.voicePanel == Reader.VoicePanel.BUTTON)
+        Box(Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = low + 44.dp)) {
+            VoiceKeys(locked, { r.showVoice(true) }, r::lock)
+        }
+    else if (r.voicePanel == Reader.VoicePanel.OPEN)
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+            AloudPanel(r.voice, r.aloud)
+        }
     r.menu?.let { ReaderMenu(it, r.actions) }
     Hint(r)
     if (r.leaving)

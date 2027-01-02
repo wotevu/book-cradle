@@ -79,6 +79,9 @@ fun Stage.aloudTip(start: () -> Unit) {
             TipLine({ gesture(it, 1, 0f, 1f) }, stringResource(Res.string.tip_aloud_line))
             TipLine({ gesture(it, 2, 0f, 1f) }, stringResource(Res.string.tip_aloud_speed))
             TipLine({ gesture(it, 1, 1f, 0f) }, stringResource(Res.string.tip_aloud_stop))
+            TipLine(stringResource(Res.string.tip_aloud_lock)) {
+                Icon(Icons.unlock, null, Modifier.size(26.dp), Look.colors.accent)
+            }
             CradleButton(
                 stringResource(Res.string.tip_start),
                 { o.then(start) },

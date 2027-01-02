@@ -48,11 +48,15 @@ class Trail : ViewModel() {
     /** The last search in this book. */
     internal var results: Finder? = null
 
+    /** See [Reader.locked]. */
+    internal var locked by mutableStateOf(false)
+
     /** Another book is read instead. */
     fun fresh() {
         begun = false
         places = emptyList()
         results = null
+        locked = false
     }
 
     /** The book was left for good. */
@@ -120,6 +124,23 @@ class Reader(
 
     var voicePanel by mutableStateOf(VoicePanel.NONE)
         private set
+
+    /**
+     * Touches on the page do nothing while it is read aloud; only the lock itself still answers.
+     * Ends with read aloud.
+     */
+    val locked
+        get() = trail.locked && voicePanel != VoicePanel.NONE
+
+    fun lock(on: Boolean) {
+        trail.locked = on
+        hint.value = say(if (on) Res.string.touch_is_locked else Res.string.touch_is_unlocked)
+    }
+
+    /** Somebody touched the locked page. */
+    fun refuse() {
+        hint.value = say(Res.string.touch_is_locked)
+    }
 
     init {
         page.host = this
@@ -430,6 +451,7 @@ class Reader(
     fun back() {
         val key = Act.of(S.keyBack())
         when {
+            locked -> refuse()
             chosen != null || page.selection != null -> endSelection()
             auto.on -> auto.stop()
             key != Act.NONE -> act(key)
@@ -1224,6 +1246,7 @@ class Reader(
         page.autoRunning = false
         page.spoken = null
         voicePanel = VoicePanel.NONE
+        trail.locked = false
     }
 
     private var tuck: Work.Later? = null

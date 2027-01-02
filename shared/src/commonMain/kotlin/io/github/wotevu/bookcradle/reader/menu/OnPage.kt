@@ -3,6 +3,8 @@ package io.github.wotevu.bookcradle.reader.menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -16,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -97,11 +100,59 @@ fun BackToResults(onBack: () -> Unit, onClose: () -> Unit) = OnPage {
     }
 }
 
+private val DOT = 50.dp
+
+/**
+ * While the page is read aloud and the panel is away: the button that brings the panel back, and
+ * the lock. Only the lock is left while touches are [locked], and it stays where it is.
+ */
+@Composable
+fun VoiceKeys(locked: Boolean, onPanel: () -> Unit, onLock: (Boolean) -> Unit) =
+    Row(
+        Modifier.height(DOT),
+        Arrangement.spacedBy(8.dp),
+        Alignment.CenterVertically,
+    ) {
+        LockKey(locked) { onLock(!locked) }
+        if (locked) Spacer(Modifier.size(DOT)) else VoiceDot(onPanel)
+    }
+
+@Composable
+private fun LockKey(locked: Boolean, onClick: () -> Unit) = OnPage {
+    Box(
+        Modifier.size(DOT).clip(Shapes.choice).clickable(role = Role.Button, onClick = onClick),
+        Alignment.Center,
+    ) {
+        Icon(
+            if (locked) Icons.lock else Icons.unlock,
+            stringResource(if (locked) Res.string.touch_unlock else Res.string.touch_lock),
+            Modifier.size(26.dp),
+            Look.colors.accent,
+        )
+    }
+}
+
+/** Takes every touch, so that nothing below it moves or opens. */
+@Composable
+fun TouchLock(onTouch: () -> Unit) =
+    Box(
+        Modifier.fillMaxSize().pointerInput(onTouch) {
+            awaitEachGesture {
+                awaitFirstDown(requireUnconsumed = false).consume()
+                onTouch()
+                do {
+                    val e = awaitPointerEvent()
+                    e.changes.forEach { it.consume() }
+                } while (e.changes.any { it.pressed })
+            }
+        }
+    )
+
 /** Brings back the hidden read-aloud panel. */
 @Composable
-fun VoiceDot(onClick: () -> Unit) = OnPage {
+private fun VoiceDot(onClick: () -> Unit) = OnPage {
     Box(
-        Modifier.size(50.dp).onPage(Shapes.choice).clickable(role = Role.Button, onClick = onClick),
+        Modifier.size(DOT).onPage(Shapes.choice).clickable(role = Role.Button, onClick = onClick),
         Alignment.Center,
     ) {
         Icon(

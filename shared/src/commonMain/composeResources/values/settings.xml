@@ -278,7 +278,7 @@
     <string name="set_spoken_about">Only change what is read aloud, not the text</string>
     <string name="set_battery">If it stops when the screen is off</string>
     <string name="set_gestures">Read aloud gestures</string>
-    <string name="set_gestures_text">One finger up or down: move the highlighted line. Reading continues where you lift your finger.\n\nTwo fingers up or down: faster or slower.\n\nTap: pause or resume.\n\nSwipe sideways: stop.</string>
+    <string name="set_gestures_text">One finger up or down: move the highlighted line. Reading continues where you lift your finger.\n\nTwo fingers up or down: faster or slower.\n\nTap: pause or resume.\n\nSwipe sideways: stop.\n\nLock: the page ignores touches until you tap it again.</string>
 
     <!-- Replacements -->
     <string name="set_regex_about">Match several spellings with one rule</string>
