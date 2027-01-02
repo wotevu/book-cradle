@@ -19,6 +19,7 @@ Everything the app can do.
 - All books, or by shelf, series, author, tag, genre or rating; the folders of a library can be browsed
 - One button above the books for the order (title, author, date added, library or last read, both ways), the filter (unread, reading, finished, only what is on this phone) and the layout; search
 - Advanced search inside the search field: every filter the server has (read status, genre, tags, library, shelf, author, series, publisher, format, language, pages and more), with counts; include or leave out values, any or all of them. The filters and their values come from the server, so new ones appear by themselves
+- The same filters work without the server for downloaded books and for the files of the phone: there they look into the books of a folder and of the folders below it
 - Pin books on top, forget a reading place, random book, shortcut on the home screen, send a book file to another app
 - Choose several books: download, shelves, read status, lock details, fetch details
 - Add books through the server's inbox (BookDrop)

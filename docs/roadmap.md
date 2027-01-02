@@ -3,7 +3,6 @@
 What is meant to come, roughly with the next things first. Bugs always go before all of this. Missing something? [Open an issue](../../../issues).
 
 **Books**
-- [ ] The filters of the advanced search for downloaded books and for files on the phone, without a server
 - [ ] Comics and PDF: CBZ, CBR, PDF, books inside RAR, with notes and highlights saved back to the PDF
 - [ ] Online libraries through OPDS
 - [ ] Office files and rare ones: DOCX, ODT, RTF, MHT, DJVU, CHM, UMD

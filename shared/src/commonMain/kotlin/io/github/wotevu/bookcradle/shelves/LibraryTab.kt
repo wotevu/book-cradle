@@ -204,7 +204,7 @@ private fun ServerHead(
 
 /** Opens the advanced search from inside the search field; shows how many filters are chosen. */
 @Composable
-private fun FilterButton(vm: ShelvesViewModel) {
+internal fun FilterButton(vm: ShelvesViewModel) {
     val s by vm.filter.state.collectAsStateWithLifecycle()
     val keys = LocalSoftwareKeyboardController.current
     val says =

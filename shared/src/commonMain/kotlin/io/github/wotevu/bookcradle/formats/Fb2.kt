@@ -110,6 +110,24 @@ internal class Fb2(b: ByteArray) {
             ?.let { "files/" + clean(it) }
             .orEmpty()
 
+    fun about(name: String): MadeBook.About {
+        val title = root.selectFirst("title-info")
+        fun of(s: String) = title?.selectFirst(s)?.text()?.trim().orEmpty()
+        val series = title?.selectFirst("sequence")
+        return MadeBook.About(
+            of("book-title").ifEmpty { name },
+            title?.select("author")?.map(::person)?.filter { it.isNotEmpty() }.orEmpty(),
+            of("lang"),
+            of("annotation"),
+            root.selectFirst("publish-info publisher")?.text().orEmpty(),
+            title?.selectFirst("date")?.let { it.attr("value").ifEmpty { it.text() } }.orEmpty(),
+            root.selectFirst("publish-info isbn")?.text().orEmpty(),
+            title?.select("genre")?.map { it.text().replace('_', ' ') }.orEmpty(),
+            series?.attr("name").orEmpty(),
+            series?.attr("number").orEmpty(),
+        )
+    }
+
     fun cover(): ByteArray? =
         root
             .selectFirst("title-info coverpage image")
@@ -189,26 +207,9 @@ internal class Fb2(b: ByteArray) {
                         page(buildString { for (s in x.children()) write(s, body) })
                     }
                 }
-        val title = root.selectFirst("title-info")
-        fun of(s: String) = title?.selectFirst(s)?.text()?.trim().orEmpty()
-        val cover = title?.selectFirst("coverpage image")?.let(::picture)
-        val series = title?.selectFirst("sequence")
+        val cover = root.selectFirst("title-info coverpage image")?.let(::picture)
         return MadeBook(
-            MadeBook.About(
-                of("book-title").ifEmpty { name },
-                title?.select("author")?.map(::person)?.filter { it.isNotEmpty() }.orEmpty(),
-                of("lang"),
-                of("annotation"),
-                root.selectFirst("publish-info publisher")?.text().orEmpty(),
-                title
-                    ?.selectFirst("date")
-                    ?.let { it.attr("value").ifEmpty { it.text() } }
-                    .orEmpty(),
-                root.selectFirst("publish-info isbn")?.text().orEmpty(),
-                title?.select("genre")?.map { it.text().replace('_', ' ') }.orEmpty(),
-                series?.attr("name").orEmpty(),
-                series?.attr("number").orEmpty(),
-            ),
+            about(name),
             sections,
             places,
             {

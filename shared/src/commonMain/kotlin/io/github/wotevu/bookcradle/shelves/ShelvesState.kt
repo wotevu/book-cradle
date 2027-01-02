@@ -352,6 +352,9 @@ data class CopiesState(
     val count
         get() = downloaded.size + kept.size
 
+    val all
+        get() = coming + downloaded + kept
+
     fun bytes(l: List<CopyItem>) = l.sumOf { it.bytes }
 }
 

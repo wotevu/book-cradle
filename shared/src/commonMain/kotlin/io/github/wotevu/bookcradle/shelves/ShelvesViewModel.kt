@@ -6,10 +6,16 @@ import androidx.lifecycle.viewModelScope
 import io.github.wotevu.bookcradle.book.Before
 import io.github.wotevu.bookcradle.book.ManyUndo
 import io.github.wotevu.bookcradle.core.*
+import io.github.wotevu.bookcradle.core.Facets
+import io.github.wotevu.bookcradle.core.OwnFacets
+import io.github.wotevu.bookcradle.core.ServerFacets
 import io.github.wotevu.bookcradle.json.JSONException
 import io.github.wotevu.bookcradle.json.JSONObject
 import io.github.wotevu.bookcradle.library.Covers
 import io.github.wotevu.bookcradle.library.Entry
+import io.github.wotevu.bookcradle.library.FileBook
+import io.github.wotevu.bookcradle.library.FileBooks
+import io.github.wotevu.bookcradle.library.LocalFiles
 import io.github.wotevu.bookcradle.library.Shelf
 import io.github.wotevu.bookcradle.library.Storage
 import io.github.wotevu.bookcradle.res.*
@@ -84,7 +90,38 @@ class ShelvesViewModel(private val shell: ShellViewModel) : ViewModel() {
 
     /** The books as they were when the filters were last asked for matches. */
     private var asked: List<Book> = Library.books
-    val filter = Filtering({ shell.api }, shell::problem) { fresh() }
+    val filter = Filtering(::facets, shell::problem) { fresh() }
+
+    /** A search is about the page it was begun on. */
+    private fun facets(): Facets? =
+        when (shown(shell.home.value.alone)) {
+            Side.SERVER -> shell.api?.let(::ServerFacets)
+            Side.PHONE -> OwnFacets { stored.value.all.map { it.book.book } }
+            Side.FILES ->
+                OwnFacets {
+                    LocalFiles.start(S.filesFolder())?.let(FileBooks::under).orEmpty().map {
+                        it.book
+                    }
+                }
+        }
+
+    /** The downloaded books a search finds; all of them without one. */
+    fun found(l: List<CopyItem>, f: FilterState): List<CopyItem> = l.filter {
+        (f.found == null || it.id in f.found) &&
+            (find.isBlank() || fits(find, it.book.title, it.book.author, it.book.series))
+    }
+
+    /** The files that the filters leave, here and in the folders below; null without filters. */
+    fun files(f: FilterState): List<FileBook>? =
+        if (f.any) FileBooks.of(f.found.orEmpty()) else null
+
+    /** How many books the search finds. */
+    fun count(f: FilterState): Int =
+        when (here.value.side) {
+            Side.SERVER -> here.value.books.size
+            Side.PHONE -> found(stored.value.all, f).size
+            Side.FILES -> LocalFiles.sorted(files(f)?.map { it.entry }.orEmpty(), 0, find).size
+        }
 
     private val here = MutableStateFlow(make())
     val state: StateFlow<LibraryState> = here.asStateFlow()

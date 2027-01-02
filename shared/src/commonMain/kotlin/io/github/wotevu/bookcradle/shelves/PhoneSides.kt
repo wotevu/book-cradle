@@ -88,7 +88,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Every word of the query must match. */
-private fun fits(find: String, vararg of: String): Boolean {
+internal fun fits(find: String, vararg of: String): Boolean {
     val t = of.joinToString(" ").lowercase()
     return find.lowercase().split(' ').all { it in t }
 }
@@ -149,20 +149,21 @@ internal fun CopiesSide(
                             stringResource(Res.string.lib_search_books),
                             vm::find,
                             vm::endSearch,
-                        )
+                        ) {
+                            FilterButton(vm)
+                        }
                     }),
         )
     }
     Rule(inset = 0.dp)
     ServerAway(state, vm, heading)
-    fun List<CopyItem>.found() = filter {
-        state.find.isBlank() || fits(state.find, it.book.title, it.book.author, it.book.series)
-    }
-    val coming = copies.coming.found()
-    val downloaded = copies.downloaded.found()
-    val kept = copies.kept.found()
+    val f by vm.filter.state.collectAsStateWithLifecycle()
+    val coming = vm.found(copies.coming, f)
+    val downloaded = vm.found(copies.downloaded, f)
+    val kept = vm.found(copies.kept, f)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = below(false))) {
         if (!state.finding) item("groupings") { Groupings(state, vm, heading) }
+        if (f.any) item("filters") { ChosenFilters(f, vm.filter, Modifier.padding(top = 12.dp)) }
         if (copies.count > 0)
             item("line") {
                 ViewButton(
@@ -443,7 +444,7 @@ internal val fileSorts =
 @Composable
 internal fun FilesSide(
     state: LibraryState,
-    folder: FilesState,
+    here: FilesState,
     vm: ShelvesViewModel,
     files: FilesViewModel,
     doors: Doors,
@@ -456,6 +457,19 @@ internal fun FilesSide(
         files.load()
         onPauseOrDispose {}
     }
+    val f by vm.filter.state.collectAsStateWithLifecycle()
+    // With filters the books in the folders below count too, and nothing else.
+    val folder =
+        remember(here, f) {
+            vm.files(f)
+                ?.takeIf { f.found != null }
+                ?.let { l ->
+                    here.copy(
+                        entries = l.map { it.entry },
+                        known = l.mapNotNull { b -> b.row?.let { b.entry.file to it } }.toMap(),
+                    )
+                } ?: here
+        }
     val rows by Files.flow.collectAsStateWithLifecycle()
     LaunchedEffect(rows) { files.load() }
     // Up one folder, as far as the storage itself.
@@ -511,7 +525,9 @@ internal fun FilesSide(
                             stringResource(Res.string.lib_search_files),
                             vm::find,
                             vm::endSearch,
-                        )
+                        ) {
+                            FilterButton(vm)
+                        }
                     })
                 else null,
         )
@@ -550,6 +566,10 @@ internal fun FilesSide(
                         vm.show(Over.Storages(folder.storages, folder.folder))
                     }
                 }
+                if (f.any)
+                    item("filters") {
+                        ChosenFilters(f, vm.filter, Modifier.padding(top = 12.dp))
+                    }
                 if (shown.isNotEmpty())
                     item("line") {
                         ViewButton(
@@ -572,7 +592,7 @@ internal fun FilesSide(
                                     stringResource(Res.string.lib_refused_title),
                                     stringResource(Res.string.lib_refused_text),
                                 )
-                            else if (state.find.isNotBlank())
+                            else if (state.searched)
                                 QuietPage(
                                     stringResource(Res.string.lib_none_found_title),
                                     stringResource(Res.string.lib_no_file_found),
@@ -612,7 +632,7 @@ internal fun FilesSide(
                         }
                     }
             }
-            if (chosen == null && folder.before.isNotEmpty() && state.find.isBlank())
+            if (chosen == null && folder.before.isNotEmpty() && !state.searched)
                 item("before") {
                     Column {
                         SectionHead(
@@ -631,9 +651,7 @@ internal fun FilesSide(
                 item("sign in") {
                     Box(
                         Modifier.padding(
-                            top =
-                                if (folder.before.isNotEmpty() && state.find.isBlank()) 14.dp
-                                else 0.dp
+                            top = if (folder.before.isNotEmpty() && !state.searched) 14.dp else 0.dp
                         )
                     ) {
                         After { SignInRow(doors) }

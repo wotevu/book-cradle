@@ -90,6 +90,17 @@ internal class Mobi(file: FileHandle) {
         val newer = head.version >= 8
         val (sections, places) = if (newer) Newer(raw).read() else Older(raw).read()
         if (sections.isEmpty()) throw BadBook("This book has no readable chapters")
+        val cover = (head.number(201) ?: head.number(202))?.let { picture(it.toInt() + 1) }
+        return MadeBook(
+            about(name),
+            sections,
+            places,
+            { pages },
+            cover,
+        )
+    }
+
+    fun about(name: String): MadeBook.About {
         val (at, length) = head.title
         val title =
             head.text(503).ifEmpty {
@@ -102,22 +113,15 @@ internal class Mobi(file: FileHandle) {
                     )
                 )
             }
-        val cover = (head.number(201) ?: head.number(202))?.let { picture(it.toInt() + 1) }
-        return MadeBook(
-            MadeBook.About(
-                title.ifEmpty { name },
-                head.texts(100),
-                head.text(524),
-                head.text(103),
-                head.text(101),
-                head.text(106),
-                head.text(104),
-                head.texts(105),
-            ),
-            sections,
-            places,
-            { pages },
-            cover,
+        return MadeBook.About(
+            title.ifEmpty { name },
+            head.texts(100),
+            head.text(524),
+            head.text(103),
+            head.text(101),
+            head.text(106),
+            head.text(104),
+            head.texts(105),
         )
     }
 

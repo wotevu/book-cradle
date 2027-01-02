@@ -18,7 +18,7 @@
     <string name="filter_nothing">Nothing with these words</string>
     <string name="filter_from">From</string>
     <string name="filter_to">To</string>
-    <string name="filter_none">Your server has no filters for these books.</string>
+    <string name="filter_none">There are no filters for these books.</string>
     <string name="filter_included">included</string>
     <string name="filter_left_out">excluded</string>
     <string name="filter_chosen">%1$s: %2$s</string>

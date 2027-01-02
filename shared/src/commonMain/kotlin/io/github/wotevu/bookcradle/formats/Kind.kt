@@ -10,6 +10,7 @@ import io.github.wotevu.bookcradle.core.disk
 import io.github.wotevu.bookcradle.core.isFile
 import io.github.wotevu.bookcradle.core.length
 import io.github.wotevu.bookcradle.core.resolve
+import io.github.wotevu.bookcradle.json.JSONObject
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import okio.ByteString.Companion.encodeUtf8
@@ -112,6 +113,21 @@ object Converted {
             Kind.FB2 -> Fb2(disk.read(file) { readByteArray() }).cover()
             else -> null
         }
+
+    /**
+     * What a book says about itself, in the words of the server, without turning it into an EPUB.
+     * Kinds that say little have only a title.
+     */
+    fun details(file: Path): JSONObject {
+        val name = file.name.substringBeforeLast('.')
+        return when (kind(file)) {
+            Kind.EPUB -> Epub(file).use { it.details.json() }
+            Kind.MOBI,
+            Kind.AZW3 -> disk.openReadOnly(file).use { Mobi(it).about(name).json() }
+            Kind.FB2 -> Fb2(disk.read(file) { readByteArray() }).about(name).json()
+            else -> MadeBook.About(name).json()
+        }
+    }
 
     fun clear() = synchronized(lock) { disk.listOrNull(folder).orEmpty().forEach { it.delete() } }
 

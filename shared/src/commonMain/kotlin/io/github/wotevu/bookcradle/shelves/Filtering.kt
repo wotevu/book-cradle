@@ -3,18 +3,13 @@ package io.github.wotevu.bookcradle.shelves
 import androidx.compose.runtime.Immutable
 import io.github.wotevu.bookcradle.book.Part
 import io.github.wotevu.bookcradle.book.said
-import io.github.wotevu.bookcradle.core.Api
 import io.github.wotevu.bookcradle.core.Facet
 import io.github.wotevu.bookcradle.core.FacetPage
 import io.github.wotevu.bookcradle.core.FacetValue
-import io.github.wotevu.bookcradle.core.Library
+import io.github.wotevu.bookcradle.core.Facets
 import io.github.wotevu.bookcradle.core.Picks
 import io.github.wotevu.bookcradle.core.SignedOut
 import io.github.wotevu.bookcradle.core.Work
-import io.github.wotevu.bookcradle.core.facet
-import io.github.wotevu.bookcradle.core.facets
-import io.github.wotevu.bookcradle.core.matching
-import io.github.wotevu.bookcradle.core.shelfNames
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -54,11 +49,11 @@ data class FilterState(
 }
 
 /**
- * The advanced search of the Library. Everything it offers comes from the server; see
- * `core/Facets.kt`. [changed] is called when other books match.
+ * The advanced search of the Library. Everything it offers comes from [source]: the server, or the
+ * device for its own books. [changed] is called when other books match.
  */
 class Filtering(
-    private val api: () -> Api?,
+    private val source: () -> Facets?,
     private val signedOut: (Exception) -> Unit,
     private val changed: () -> Unit,
 ) {
@@ -76,7 +71,7 @@ class Filtering(
     }
 
     private fun list() {
-        val a = api() ?: return
+        val a = source() ?: return
         val mine = run
         val picks = now.value.picks
         Work.run(
@@ -117,20 +112,19 @@ class Filtering(
 
     /** Loads the values of an opened filter again, as many pages as are shown. */
     private fun values(key: String) {
-        val a = api() ?: return
+        val a = source() ?: return
         val o = now.value.opened[key] ?: return
         val picks = now.value.picks
-        val names = names(key)
         val term = o.term.takeIf { searches(o) } ?: ""
         Work.run(
             {
-                var page = a.facet(key, picks, term)
+                var page = a.values(key, picks, term)
                 for (n in 1 until o.pages) if (page.more)
                     page =
-                        a.facet(key, picks, term, n).let {
+                        a.values(key, picks, term, n).let {
                             it.copy(values = page.values + it.values)
                         }
-                page to names(a)
+                page to a.names(key)
             },
             { e ->
                 if (e is SignedOut) signedOut(e)
@@ -148,21 +142,6 @@ class Filtering(
                 now.value = now.value.copy(names = now.value.names + (key to called))
         }
     }
-
-    /** For filters whose values are ids: how to get their names. */
-    private fun names(key: String): suspend (Api) -> Map<String, String> =
-        when (key) {
-            "shelf" -> { a ->
-                a.shelfNames()
-            }
-            "library" ->
-                Library.books
-                    .associate { it.json.optString("libraryId") to it.library }
-                    .let { l -> { l } }
-            else -> { _ ->
-                emptyMap()
-            }
-        }
 
     /** Whether typing in this filter is a question for the server: there is more than is here. */
     private fun searches(o: Opened) = (o.part as? Part.Here)?.value?.searches == true
@@ -237,7 +216,7 @@ class Filtering(
     }
 
     private fun ask() {
-        val a = api() ?: return
+        val a = source() ?: return
         val mine = ++run
         val picks = now.value.picks
         now.value = now.value.copy(asking = true, failed = null)

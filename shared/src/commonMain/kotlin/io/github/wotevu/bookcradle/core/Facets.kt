@@ -4,8 +4,51 @@ import io.github.wotevu.bookcradle.json.JSONArray
 import io.github.wotevu.bookcradle.json.JSONException
 import io.github.wotevu.bookcradle.json.JSONObject
 
-// The filters of the server's book list. The server says which filters there are, which values each
-// has and which books match, so new tags, and new kinds of filters, appear here without a change.
+/**
+ * Who answers the questions of the advanced search: the server, or the device for its own books.
+ */
+interface Facets {
+    /** The filters for which a matching book has a value. */
+    suspend fun facets(filters: Map<String, Picks>): List<Facet>
+
+    /** The values of one filter among the books that match the others, most frequent first. */
+    suspend fun values(
+        key: String,
+        filters: Map<String, Picks>,
+        search: String = "",
+        page: Int = 0,
+    ): FacetPage
+
+    /** The books that match all [filters]. */
+    suspend fun matching(filters: Map<String, Picks>): Set<Long>
+
+    /** Names for values that are ids. */
+    suspend fun names(key: String): Map<String, String> = emptyMap()
+}
+
+/**
+ * The filters of the server's book list. The server says which filters there are, which values each
+ * has and which books match, so new tags, and new kinds of filters, appear here without a change.
+ */
+class ServerFacets(private val api: Api) : Facets {
+    override suspend fun facets(filters: Map<String, Picks>) = api.facets(filters)
+
+    override suspend fun values(
+        key: String,
+        filters: Map<String, Picks>,
+        search: String,
+        page: Int,
+    ) = api.facet(key, filters, search, page)
+
+    override suspend fun matching(filters: Map<String, Picks>) = api.matching(filters)
+
+    override suspend fun names(key: String) =
+        when (key) {
+            "shelf" -> api.shelfNames()
+            "library" -> Library.books.associate { it.json.optString("libraryId") to it.library }
+            else -> emptyMap()
+        }
+}
 
 /** A filter. [key] is its name in requests, [title] what the server calls it. */
 data class Facet(val key: String, val title: String)
@@ -47,7 +90,7 @@ data class Picks(
 }
 
 /** The largest page of values the server sends. */
-private const val VALUES = 100
+internal const val VALUES = 100
 
 private const val TYPE = "file_type"
 

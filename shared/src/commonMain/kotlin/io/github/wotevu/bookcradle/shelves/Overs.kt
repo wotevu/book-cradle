@@ -70,7 +70,7 @@ fun Overs(
 fun ColumnScope.Filters(vm: ShelvesViewModel) {
     val s by vm.filter.state.collectAsStateWithLifecycle()
     val library by vm.state.collectAsStateWithLifecycle()
-    FilterContent(s, vm.filter, library.books.size, vm::close)
+    FilterContent(s, vm.filter, remember(s, library) { vm.count(s) }, vm::close)
 }
 
 @Composable

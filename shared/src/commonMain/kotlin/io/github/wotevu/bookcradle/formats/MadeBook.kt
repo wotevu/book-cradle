@@ -1,8 +1,10 @@
 package io.github.wotevu.bookcradle.formats
 
 import io.github.wotevu.bookcradle.core.Epub
+import io.github.wotevu.bookcradle.core.EpubDetails
 import io.github.wotevu.bookcradle.core.ZipOut
 import io.github.wotevu.bookcradle.core.disk
+import io.github.wotevu.bookcradle.json.JSONObject
 import okio.Path
 import okio.buffer
 import okio.use
@@ -39,7 +41,23 @@ internal class MadeBook(
         val subjects: List<String> = emptyList(),
         val series: String = "",
         val number: String = "",
-    )
+    ) {
+        /** In the words of the server, as [io.github.wotevu.bookcradle.core.EpubDetails.json]. */
+        fun json(): JSONObject =
+            EpubDetails(
+                    title,
+                    authors,
+                    description,
+                    language,
+                    publisher,
+                    date,
+                    subjects,
+                    listOf(isbn),
+                    series,
+                    number.toDoubleOrNull(),
+                )
+                .json()
+    }
 
     fun write(to: Path) =
         disk.sink(to).buffer().use { out ->

@@ -7,6 +7,7 @@ import io.github.wotevu.bookcradle.core.FileRow
 import io.github.wotevu.bookcradle.core.Files
 import io.github.wotevu.bookcradle.core.S
 import io.github.wotevu.bookcradle.core.Work
+import io.github.wotevu.bookcradle.core.disk
 import io.github.wotevu.bookcradle.core.toBook
 import io.github.wotevu.bookcradle.library.Entry
 import io.github.wotevu.bookcradle.library.LocalFiles
@@ -70,10 +71,8 @@ class FilesViewModel(
             if (turn != asked) return@run
             here.update { old ->
                 new.copy(
-                    chosen =
-                        old.chosen?.let { c ->
-                            c.intersect(new.entries.orEmpty().map { it.file }.toSet())
-                        },
+                    // A search also finds files in the folders below.
+                    chosen = old.chosen?.filterTo(HashSet()) { disk.exists(it) },
                     opening = old.opening,
                     inside = if (old.folder == new.folder) old.inside else emptyMap(),
                 )

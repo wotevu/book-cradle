@@ -1278,6 +1278,29 @@ class LibraryTest {
             assertTrue(shown("No downloads yet"))
         }
 
+    @Test
+    fun filtersForDownloadedBooks() =
+        runBlocking<Unit> {
+            for (id in listOf(102L, 109L, 103L)) Copies.fetch(api, Library.find(id)!!, true)
+            start()
+            tab("Downloaded")
+            button("Search your books")
+            button("Filters")
+            val one = Library.find(109)!!
+            val same = listOf(102L, 103L).filter { Library.find(it)!!.authors == one.authors }
+            assertEquals(emptyList<Long>(), same)
+            tap("Author")
+            choice(one.authors[0])
+            assertTrue(shown("Show 1 book"))
+            tap("Show 1 book")
+            shut()
+            assertTrue(shown(one.title))
+            assertFalse(shown(Library.find(102)!!.title))
+            tap("Author: ${one.authors[0]}")
+            assertTrue(shown(Library.find(102)!!.title))
+            assertNull("the server is not asked", questions["ids"])
+        }
+
     private fun down(s: String) {
         screen
             .onAllNodes(
@@ -1362,6 +1385,36 @@ class LibraryTest {
         assertTrue("nothing is above it", shown("Press back again to exit"))
         back()
         assertTrue(a.isFinishing)
+    }
+
+    /** They look into files that were never opened, in this folder and below. */
+    @Test
+    fun filtersForFiles() {
+        epub("Download/Clockwork Harbor.epub")
+        text("Download/Broken.epub")
+        text("Download/Old/Tides.fb2")
+            .writeText(
+                "<FictionBook><description><title-info><genre>sea</genre><author><first-name>Bo</first-name></author>" +
+                    "<book-title>Tides</book-title></title-info></description><body><section><p>x</p></section></body></FictionBook>"
+            )
+        start()
+        source("My files")
+        button("Search files")
+        button("Filters")
+        assertFalse("nobody has one", shown("Tags"))
+        tap("Genre")
+        choice("sea")
+        assertTrue(shown("Show 1 book"))
+        tap("Show 1 book")
+        shut()
+        assertTrue(shown("Tides.fb2"))
+        assertFalse(shown("Clockwork Harbor.epub") || shown("Old"))
+        assertEquals("looking is not opening", 0, Files.flow.value.size)
+        tap("Tides.fb2")
+        assertEquals("Tides", Files.row(started()!!.getLongExtra("book", 0))!!.title)
+        tap("Genre: sea")
+        assertTrue(shown("Clockwork Harbor.epub") && shown("Old"))
+        assertNull("the server is not asked", questions["ids"])
     }
 
     @Test
