@@ -72,7 +72,7 @@ object Converted {
      * Goes up when books come out differently than before, so that they are made again. Places and
      * highlights count letters and elements: changes should leave these as they are.
      */
-    private const val MADE = 1
+    private const val MADE = 2
     /** How many are kept, and how much they may take. */
     private const val MOST = 30
     private const val MOST_BYTES = 300L * 1024 * 1024

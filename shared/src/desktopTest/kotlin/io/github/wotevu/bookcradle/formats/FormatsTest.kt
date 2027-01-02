@@ -218,11 +218,11 @@ class FormatsTest {
         """<?xml version="1.0" encoding="utf-8"?>
         <FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
         <description><title-info><genre>sf_space</genre><author><first-name>Ada</first-name><last-name>Made</last-name></author>
-        <book-title>The Harbor</book-title><annotation><p>About it.</p></annotation><coverpage><image l:href="#c.png"/></coverpage>
+        <book-title>The Harbor</book-title><annotation><p>About it.</p><p>And more.</p></annotation><coverpage><image l:href="#c.png"/></coverpage>
         <lang>en</lang><sequence name="Lamps" number="3"/></title-info></description>
         <body><title><p>The Harbor</p></title><section id="s1"><title><p>One</p></title><p>First <strong>bold</strong> <emphasis>thin</emphasis><a l:href="#n1" type="note">[1]</a>.</p>
         <poem><stanza><v>A line</v></stanza></poem></section>
-        <section><title><p>Two</p></title><section><title><p>Inside</p></title><p>See <a l:href="#s1">one</a>.</p></section></section></body>
+        <section><title><p>Two</p><p>The Door</p></title><section><title><p>Inside</p><p>of it</p></title><p>See <a l:href="#s1">one</a>.</p></section></section></body>
         <body name="notes"><section id="n1"><title><p>1</p></title><p>The note.</p></section></body>
         <binary id="c.png" content-type="image/png">${java.util.Base64.getEncoder().encodeToString(dot)}</binary></FictionBook>"""
 
@@ -232,9 +232,10 @@ class FormatsTest {
         assertEquals("The Harbor", r.details.title)
         assertEquals(listOf("Ada Made"), r.details.authors)
         assertEquals("Lamps", r.details.series)
+        assertEquals("About it. And more.", r.details.description)
         assertContentEquals(dot, r.cover)
         assertEquals(
-            listOf("The Harbor" to 0, "One" to 0, "Two" to 0, "Inside" to 1),
+            listOf("The Harbor" to 0, "One" to 0, "Two The Door" to 0, "Inside of it" to 1),
             r.places.map { it.first to it.second }.take(4),
         )
         val one = r.pages.indexOfFirst { "First" in it }

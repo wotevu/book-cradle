@@ -112,7 +112,7 @@ internal class Fb2(b: ByteArray) {
 
     fun about(name: String): MadeBook.About {
         val title = root.selectFirst("title-info")
-        fun of(s: String) = title?.selectFirst(s)?.text()?.trim().orEmpty()
+        fun of(s: String) = title?.selectFirst(s)?.let(::words).orEmpty()
         val series = title?.selectFirst("sequence")
         return MadeBook.About(
             of("book-title").ifEmpty { name },
@@ -196,7 +196,7 @@ internal class Fb2(b: ByteArray) {
             for ((k, s) in x.children().filter { it.tagName() == "section" }.withIndex()) s
                 .children()
                 .firstOrNull { it.tagName() == "title" }
-                ?.let { places += Place(it.text(), "${MadeBook.name(i)}#${titleOf(it, k)}", 1) }
+                ?.let { places += Place(words(it), "${MadeBook.name(i)}#${titleOf(it, k)}", 1) }
         }
         val sections =
             main.mapIndexed { i, x ->
@@ -220,6 +220,14 @@ internal class Fb2(b: ByteArray) {
         )
     }
 
+    /** The text of a title or the like, which can have several lines. */
+    private fun words(x: Element): String =
+        x.children()
+            .filter { it.tagName() == "p" }
+            .ifEmpty { listOf(x) }
+            .joinToString(" ") { it.text().trim() }
+            .trim()
+
     private fun titleOf(x: Element, k: Int) = x.id().ifEmpty { "title-$k" }
 
     private fun StringBuilder.chapter(x: Element) {
@@ -239,8 +247,8 @@ internal class Fb2(b: ByteArray) {
 
     /** What a part is called: its title, or how it begins. */
     private fun heading(x: Element): String =
-        (if (x.tagName() == "title") x.text()
-            else x.selectFirst("title, subtitle, p")?.text().orEmpty())
+        (if (x.tagName() == "title") words(x)
+            else x.selectFirst("title, subtitle, p")?.let(::words).orEmpty())
             .let { if (it.length > 80) it.take(79) + "…" else it }
 
     private fun person(x: Element): String {
