@@ -88,4 +88,4 @@ Books among the phone files stay where they are; only the app's list of them, th
 - Covers: search, from a file, from a link, from the book, made from the title, lock
 - Read status, rating, shelves
 
-What is planned is in the [roadmap](roadmap.md).
+What is meant to come is in [Planned](roadmap.md).

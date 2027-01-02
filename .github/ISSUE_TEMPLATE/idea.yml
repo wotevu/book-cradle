@@ -6,6 +6,6 @@ body:
     id: what
     attributes:
       label: What would you like to do?
-      description: What for matters more than how. The roadmap in docs/roadmap.md shows what is planned.
+      description: What for matters more than how. docs/roadmap.md shows what is planned already.
     validations:
       required: true
