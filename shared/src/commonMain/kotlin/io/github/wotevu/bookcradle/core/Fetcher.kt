@@ -1,5 +1,6 @@
 package io.github.wotevu.bookcradle.core
 
+import io.github.wotevu.bookcradle.formats.Converted
 import io.github.wotevu.bookcradle.json.JSONObject
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
@@ -150,6 +151,9 @@ object Fetcher {
                         trim()
                     })
             }
+        else if (book.id > 0 && !book.inParts)
+            // It was downloaded to be opened, whatever the limits are.
+            Work.later(PAUSE) { if (Session.open?.book?.id == book.id) Work.run({ trim() }) }
     }
 
     /** Whether opening this book should cache it: not stored yet, or replaced on the server. */
@@ -163,5 +167,8 @@ object Fetcher {
     fun trim() = Copies.trim(S.cacheCount(), S.cacheSize() * 1024L * 1024)
 
     /** Clears the cache except the open book. */
-    fun clear() = Copies.trim(0, 0)
+    fun clear() {
+        Copies.trim(0, 0)
+        Converted.clear()
+    }
 }

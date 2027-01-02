@@ -12,6 +12,7 @@ import coil3.request.crossfade
 import coil3.size.Scale
 import coil3.size.Size
 import io.github.wotevu.bookcradle.core.*
+import io.github.wotevu.bookcradle.formats.Converted
 import kotlin.concurrent.Volatile
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
@@ -110,7 +111,7 @@ object Covers {
         val k = "$file-$size-$modified"
         if (k in none) return null
         return ImageRequest.Builder(c)
-            .data(Picture { Epub(file).use { it.cover() } })
+            .data(Picture { Converted.cover(file) })
             .memoryCacheKey(k)
             .size(300, 300)
             .scale(Scale.FIT)

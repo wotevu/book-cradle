@@ -4,7 +4,7 @@
     <string name="where_books_text">Sign in to your Grimmory server, or use the app with just the books on this phone.</string>
 
     <!-- Home: without a server -->
-    <string name="no_files_text">Open an EPUB from this phone, or sign in to your Grimmory server.</string>
+    <string name="no_files_text">Open a book from this phone, or sign in to your Grimmory server.</string>
     <string name="open_my_files">Open my files</string>
     <string name="my_files">My files</string>
     <string name="my_files_about">Browse the folders on this phone</string>

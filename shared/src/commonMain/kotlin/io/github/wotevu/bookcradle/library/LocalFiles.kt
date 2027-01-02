@@ -4,6 +4,7 @@ import io.github.wotevu.bookcradle.core.FileRow
 import io.github.wotevu.bookcradle.core.Files
 import io.github.wotevu.bookcradle.core.Folders
 import io.github.wotevu.bookcradle.core.disk
+import io.github.wotevu.bookcradle.formats.Kind
 import io.github.wotevu.bookcradle.res.*
 import okio.IOException
 import okio.Path
@@ -16,10 +17,18 @@ class Storage(val name: String, val root: Path)
 /** A folder entry. File system attributes are read once off the main thread and kept here. */
 class Entry(val file: Path, val folder: Boolean, val size: Long, val modified: Long) {
     val name: String = file.name
-    /** File type from the extension, e.g. "EPUB". */
-    val type: String = if (folder) "" else name.substringAfterLast('.', "").uppercase()
-    val epub
-        get() = type == "EPUB"
+    /** Null if the app cannot open it. */
+    private val kind: Kind? =
+        if (folder) null else Kind.of(name)?.takeIf { it != Kind.ZIP || Kind.packed(name) }
+    /** File type from the extension, e.g. "EPUB"; of a packed book, what is in it. */
+    val type: String =
+        when {
+            folder -> ""
+            kind == Kind.ZIP -> Kind.of(name.dropLast(4))?.name ?: Kind.FB2.name
+            else -> name.substringAfterLast('.', "").uppercase()
+        }
+    val readable
+        get() = kind != null
 
     /** Natural sort of numbers in names: volume 2 before volume 10. */
     internal val sortName =
@@ -28,18 +37,11 @@ class Entry(val file: Path, val folder: Boolean, val size: Long, val modified: L
 
 /** The files of the device as shown in the Library. No UI code here. */
 object LocalFiles {
-    /** Only book and document types are listed. */
+    /** Besides what the app can open, only these book and document types are listed. */
     private val types =
         setOf(
-            "EPUB",
             "PDF",
-            "MOBI",
-            "AZW",
-            "AZW3",
             "KFX",
-            "FB2",
-            "TXT",
-            "MD",
             "CBZ",
             "CBR",
             "CB7",
@@ -47,8 +49,6 @@ object LocalFiles {
             "DOCX",
             "ODT",
             "RTF",
-            "HTML",
-            "HTM",
             "DJVU",
             "CHM",
         )
@@ -95,7 +95,7 @@ object LocalFiles {
                     Entry(f, it.isDirectory, it.size ?: 0, it.lastModifiedAtMillis ?: 0)
                 }
             }
-            ?.filter { it.folder || it.type in types }
+            ?.filter { it.folder || it.readable || it.type in types }
 
     val sorts = listOf("Name", "Size", "Time")
 

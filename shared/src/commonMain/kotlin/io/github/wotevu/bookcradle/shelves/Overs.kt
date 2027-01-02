@@ -238,7 +238,7 @@ fun ColumnScope.OverContent(
         }
         is Over.Other -> {
             Title(o.entry.name)
-            Quiet(stringResource(Res.string.lib_only_epub))
+            Quiet(stringResource(Res.string.lib_not_opened))
             TwoButtons(
                 stringResource(Res.string.lib_open_with),
                 { then { doors.outside(o.entry.file, share = false) } },
@@ -490,7 +490,7 @@ private fun FileMenu(
 ) {
     val e = o.entry
     Title(e.name)
-    if (e.epub) {
+    if (e.readable) {
         ListRow(
             stringResource(Res.string.lib_open),
             icon = Icons.play,
@@ -506,7 +506,7 @@ private fun FileMenu(
         ListRow(
             stringResource(Res.string.lib_open_with),
             icon = Icons.play,
-            about = stringResource(Res.string.lib_only_epub),
+            about = stringResource(Res.string.lib_not_opened),
             onClick = { then { doors.outside(e.file, share = false) } },
         )
     ListRow(

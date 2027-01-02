@@ -1,5 +1,7 @@
 package io.github.wotevu.bookcradle.core
 
+import io.github.wotevu.bookcradle.formats.Converted
+import io.github.wotevu.bookcradle.formats.Kind
 import io.github.wotevu.bookcradle.json.JSONObject
 import io.github.wotevu.bookcradle.time.millis
 import io.github.wotevu.bookcradle.time.utc
@@ -71,7 +73,7 @@ object Files {
     /**
      * The book in this file. On first sight, or if the file was replaced, reads metadata and cover,
      * which takes a moment: call it from [Work]. A replaced file keeps its id, and so its position,
-     * statistics and replacement lists. Throws [BadBook] if it is not a readable EPUB.
+     * statistics and replacement lists. Throws [BadBook] if it cannot be read.
      */
     fun book(file: Path): Book {
         val f = real(file)
@@ -80,10 +82,10 @@ object Files {
         val modified = about?.lastModifiedAtMillis ?: 0
         row(f)?.let { if (it.size == size && it.modified == modified) return it.toBook() }
         val (json, picture) =
-            Epub(f).use { e ->
+            Epub(Converted.epub(f)).use { e ->
                 if (e.contents(asServer = false).spine.isEmpty())
                     throw BadBook("This book has no readable chapters")
-                details(e) to e.cover()
+                details(e, f) to e.cover()
             }
         val b = Book(JSONObject(json.toString()).put("id", 0))
         if (Db.failed) throw IOException("The book could not be added to the list")
@@ -111,7 +113,7 @@ object Files {
         }
     }
 
-    private fun details(e: Epub) =
+    private fun details(e: Epub, f: Path) =
         JSONObject()
             .put("libraryName", "")
             .put("addedOn", utc(millis()))
@@ -119,9 +121,9 @@ object Files {
             .put(
                 "primaryFile",
                 JSONObject()
-                    .put("bookType", "EPUB")
-                    .put("fileName", e.file.name)
-                    .put("fileSizeKb", e.file.length / 1024),
+                    .put("bookType", (Converted.kind(f) ?: Kind.EPUB).name)
+                    .put("fileName", f.name)
+                    .put("fileSizeKb", f.length / 1024),
             )
 
     /** A new cover gets a new file name, so image caches keyed by name do not show the old one. */

@@ -222,7 +222,7 @@
     <string name="lib_opened_before">Recently opened</string>
     <string name="lib_open">Open</string>
     <string name="lib_open_with">Open with another app</string>
-    <string name="lib_only_epub">Book Cradle can only open EPUB files for now.</string>
+    <string name="lib_not_opened">Book Cradle cannot open this kind of file yet.</string>
     <string name="lib_cannot_open">Can’t open this book</string>
     <string name="lib_cannot_read">The file can’t be read.</string>
     <string name="lib_no_app">No app found for this</string>

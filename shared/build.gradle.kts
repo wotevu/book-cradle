@@ -64,6 +64,9 @@ kotlin {
             // What is kept on the device. Everything goes through one database.
             api("androidx.room3:room3-runtime:3.0.3")
             implementation("org.jetbrains.kotlinx:atomicfu:0.33.0")
+            // Pages of HTML as a browser understands them, and Markdown, for books that are no EPUB.
+            implementation("com.fleeksoft.ksoup:ksoup:0.2.6")
+            implementation("org.jetbrains:markdown:0.7.18")
         }
         androidMain.dependencies {
             implementation("io.ktor:ktor-client-okhttp:3.6.3")

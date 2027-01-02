@@ -4,7 +4,7 @@
     <string name="welcome_text">Long novels, read your way.</string>
     <string name="welcome_text_about">A few choices first. You can change all of them later.</string>
     <string name="welcome_books">Where are your books?</string>
-    <string name="welcome_books_about">Connect your own Grimmory server, or just read the EPUB files on this phone.</string>
+    <string name="welcome_books_about">Connect your own Grimmory server, or just read the books on this phone.</string>
     <string name="welcome_server">Sign in to Grimmory</string>
     <string name="welcome_server_about">Syncs your progress, highlights and notes.</string>
     <string name="welcome_phone">Only the books on this phone</string>

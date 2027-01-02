@@ -2,12 +2,15 @@ package io.github.wotevu.bookcradle.shell
 
 import io.github.wotevu.bookcradle.config.Page
 import io.github.wotevu.bookcradle.core.*
+import io.github.wotevu.bookcradle.core.downloadFile
+import io.github.wotevu.bookcradle.formats.Kind
 import io.github.wotevu.bookcradle.library.Downloads
 import io.github.wotevu.bookcradle.library.LocalFiles
 import io.github.wotevu.bookcradle.library.Sending
 import io.github.wotevu.bookcradle.res.*
 import io.github.wotevu.bookcradle.stage.Handed
 import io.github.wotevu.bookcradle.stage.Stage
+import okio.Buffer
 import okio.Path
 import okio.Path.Companion.toPath
 
@@ -101,10 +104,14 @@ class StageDoors(private val a: Stage, private val vm: ShellViewModel) : Doors {
 
     /** The file of a book of the server, from this device or else from the server. */
     private fun file(b: BookItem, name: String) =
-        Handed(name, EPUB) {
-            val own = Files.row(b.id)?.path?.toPath() ?: Copies.of(b.id)?.use { it.file }
+        Handed(name, (Kind.of(name) ?: Kind.EPUB).type) {
+            val own = Files.row(b.id)?.path?.toPath() ?: Copies.original(b.id)
             own?.let { f -> disk.read(f) { readByteArray() } }
-                ?: (vm.api ?: throw SignedOut()).download(b.id)
+                ?: Buffer()
+                    .also {
+                        (vm.api ?: throw SignedOut()).downloadFile(b.book, b.book.fileId, it)
+                    }
+                    .readByteArray()
         }
 
     override fun sendFile(b: BookItem) {

@@ -49,14 +49,14 @@ data class Picks(
 /** The largest page of values the server sends. */
 private const val VALUES = 100
 
-/**
- * Only books this app can open are counted and found. Being a parameter of its own, it also keeps
- * the server from splitting a single value at its commas.
- */
-private const val READABLE = "+file_type:EPUB"
+private const val TYPE = "file_type"
 
+/**
+ * Only books this app can open are counted and found, so some format is always asked for. More than
+ * one parameter also keeps the server from splitting a single value at its commas.
+ */
 private fun asked(filters: Map<String, Picks>): String =
-    (listOf(READABLE) +
+    ((if (filters[TYPE]?.include.isNullOrEmpty()) Book.READ.map { "$TYPE:$it" } else emptyList()) +
             filters.flatMap { (key, p) ->
                 p.include.map { (if (p.all) "+" else "") + "$key:$it" } +
                     p.exclude.map { "-$key:$it" } +
@@ -108,7 +108,8 @@ suspend fun Api.facet(
                     it.getString("value"),
                     it.optJSONObject("properties")?.optInt("numberOfItems") ?: 0,
                 )
-            },
+            }
+            .filter { key != TYPE || it.value in Book.READ },
         range?.number("min"),
         range?.number("max"),
         links.any { "page=" in it.text("href") },

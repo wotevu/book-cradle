@@ -1263,6 +1263,8 @@ private fun Similar(s: BookPageState, vm: BookViewModel, ways: Ways, onSheet: (S
         }
 }
 
+private fun ending(b: Book) = b.fileName.substringAfterLast('.', "epub")
+
 @Composable
 private fun ColumnScope.Files(s: BookPageState, item: BookItem, vm: BookViewModel, ways: Ways) {
     SectionHead(stringResource(Res.string.book_files))
@@ -1271,7 +1273,7 @@ private fun ColumnScope.Files(s: BookPageState, item: BookItem, vm: BookViewMode
         if (own != null) {
             val copied = remember(own) { LocalFiles.copied(own.path.toPath()) }
             FileRow(
-                "epub",
+                ending(item.book),
                 true,
                 item.book.fileName,
                 joined(
@@ -1297,7 +1299,7 @@ private fun ColumnScope.Files(s: BookPageState, item: BookItem, vm: BookViewMode
                             FileRole.PRIMARY,
                             item.book.fileName,
                             item.book.fileType,
-                            "epub",
+                            ending(item.book),
                             item.book.fileKb,
                             null,
                             null,

@@ -524,13 +524,13 @@ internal fun FilesSide(
         }
         when {
             e.folder -> files.go(e.file)
-            e.epub -> files.book(e.file) { doors.read(it.id) }
+            e.readable -> files.book(e.file) { doors.read(it.id) }
             else -> vm.show(Over.Other(e))
         }
     }
     /** The page of a book, as everywhere else; other files and folders have none. */
     fun twice(e: Entry): (() -> Unit)? =
-        if (chosen != null || !e.epub) null else ({ files.book(e.file) { doors.page(it.id) } })
+        if (chosen != null || !e.readable) null else ({ files.book(e.file) { doors.page(it.id) } })
     fun hold(e: Entry) {
         if (chosen != null) tap(e)
         else if (e.folder) files.go(e.file)
@@ -718,12 +718,10 @@ private fun Picture(e: Entry, s: FilesState, modifier: Modifier) {
     val known = s.known[e.file]
     val context = LocalPlatformContext.current
     val ink =
-        when (e.type) {
-            "PDF" -> c.red
-            "CBZ",
-            "CBR",
-            "CB7" -> c.green
-            "EPUB" -> c.accent
+        when {
+            e.readable -> c.accent
+            e.type == "PDF" -> c.red
+            e.type.startsWith("CB") -> c.green
             else -> c.blue
         }
     Box(
@@ -731,7 +729,7 @@ private fun Picture(e: Entry, s: FilesState, modifier: Modifier) {
         Alignment.Center,
     ) {
         Text(e.type, color = ink, style = Look.type.tag)
-        if (e.epub) {
+        if (e.readable) {
             // A previously opened book already has its cover cached.
             val ask =
                 remember(e.file, e.modified, known?.cover) {

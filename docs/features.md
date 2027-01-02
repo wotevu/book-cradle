@@ -6,7 +6,8 @@ Everything the app can do.
 - Works without a server too: the files of the phone, reading, marks and the settings need no sign-in. Signing in later, or out again, leaves the books of the phone as they are; downloaded books can still be read after signing out
 - Sign in to a Grimmory server; the password is not kept, the sign-in is encrypted with the phone's key store. The address can be typed as it is known at home, such as `nas.local:6060`; the app finds out whether the connection can be encrypted, and says so if it may not be
 - Says clearly when a server is too old for something, only allows single sign-on, or is no Grimmory server
-- A book with several formats is read from its EPUB, also when that is not the main file
+- Reads EPUB, MOBI, AZW3, PRC, FB2, HTML, Markdown and TXT, also packed in a ZIP file. Books with a shop's copy protection (DRM) do not open
+- A book with several formats is read from its EPUB, also when that is not the main file; without one from its AZW3, MOBI or FB2. Those are downloaded when they are opened, and the place in them is shared with Grimmory's web reader
 - Home: the book you are reading, the next books of your series, recent books, your shelves, and what is new on the server
 - Library: covers with 2 to 8 books in a row, large covers, or a list. Its heading is a menu: the books of Grimmory, or the files of the phone; below it, one library of the server or all of them
 - One swipe after the other goes from Home through the whole Library: all books, series, authors, shelves, genres, tags, ratings and what is downloaded
@@ -22,8 +23,9 @@ Everything the app can do.
 - Choose several books: download, shelves, read status, lock details, fetch details
 - Add books through the server's inbox (BookDrop)
 - Phone files: the folders of the phone and of an SD card, as a list, a grid or large covers, with a switch for names, details, progress and folders first; sort by name, size or time, search; the last folder is remembered. Needs the permission "All files access", which nothing else in the app does
-- EPUB files on the phone open like books of the server: recent books, progress, reading times, bookmarks, highlights and notes, all kept on the phone. Other kinds (PDF, MOBI, CBZ, ...) are listed and can be handed to another app
-- "Open with" for EPUB files in file managers, browsers and mail apps. A file that cannot be read where it lies is copied into the app first
+- Book files on the phone open like books of the server: recent books, progress, reading times, bookmarks, highlights and notes, all kept on the phone. Other kinds (PDF, CBZ, ...) are listed and can be handed to another app
+- A plain text gets chapters where it has headings, and lines that were cut at a fixed width are joined again. Its encoding is found out, old Chinese, Japanese, Korean and Russian ones too
+- "Open with" for all these files in file managers, browsers and mail apps. A file that cannot be read where it lies is copied into the app first
 - A book whose file was deleted elsewhere leaves the list by itself; one on an SD card that is only pulled out stays, with its place
 - For one file or several: send to the server's inbox, delete; also share, and book information as the file gives it
 - Nine themes for the whole app, six dark and three light, each with a small preview; one for the day and one for the night, by hand or with the phone's dark mode; ten accent colors or one of your own; the page of a book keeps colors of its own

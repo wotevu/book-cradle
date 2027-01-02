@@ -314,10 +314,36 @@ class FilesTest {
     }
 
     @Test
+    fun openWithAnotherKind() {
+        fun id(u: Uri, type: String) =
+            Intent(Intent.ACTION_VIEW).setDataAndType(u, type).let { i ->
+                shadowOf(start(Robolectric.buildActivity(OpenFile::class.java, i)))
+                    .nextStartedActivity
+                    .getLongExtra("book", 0)
+            }
+        val text = "Chapter 1\nThe lamps went out.\nChapter 2\nA door opened."
+        val b = Files.row(id(address("Night Harbor.txt", text.toByteArray()), "text/plain"))!!
+        assertEquals("Night Harbor", b.title)
+        // Kept and handed on as it came; what is read is made from it.
+        assertEquals(text, File(b.path).readText())
+        assertEquals("TXT", b.toBook().fileType)
+        assertTrue(b.toBook().readable)
+        runBlocking {
+            val s = Opening.open(b.book, null)
+            assertEquals(listOf("Chapter 1", "Chapter 2"), s.contents.toc.map { it.title })
+            assertTrue("The lamps went out." in s.load(0).text)
+        }
+        // A name that says nothing, and a type that does.
+        val page = "<h1>A</h1><p>One.</p>".toByteArray()
+        val row = Files.row(id(address("mail/4", page), "text/html"))!!
+        assertEquals("4.html", File(row.path).name)
+    }
+
+    @Test
     fun openWithSomethingBad() {
         val a = handIn(address("x.epub", "no book at all, just words".toByteArray()))
         assertNull(shadowOf(a).nextStartedActivity)
-        assertTrue(p.has("This file is not an EPUB, or it is damaged"))
+        assertTrue(p.has("This is not a book the app can open, or it is damaged"))
         assertEquals(0, File(app.filesDir, "opened").listFiles().orEmpty().size)
         assertTrue(Files.flow.value.isEmpty())
         p.press("Close")
@@ -353,6 +379,12 @@ class FilesTest {
             ours("content://files/storage/My. Book. Vol. 2.epub", "application/octet-stream")
         )
         assertTrue(ours("content://files/a.epub", "application/zip"))
+        for (n in listOf("mobi", "azw3", "prc", "fb2", "fb2.zip", "md")) assertTrue(
+            n,
+            ours("content://files/storage/My. Book.$n", "application/octet-stream"),
+        )
+        assertTrue(ours("content://downloads/all/12", "text/plain"))
+        assertFalse(ours("content://files/a.zip", "application/zip"))
         assertFalse(ours("content://files/a.pdf", "application/pdf"))
         assertFalse(ours("content://downloads/all/12", "application/octet-stream"))
         assertFalse(ours("https://example.org/a.epub", "application/epub+zip"))

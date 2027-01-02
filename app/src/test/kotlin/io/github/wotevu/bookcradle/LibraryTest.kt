@@ -355,6 +355,9 @@ class LibraryTest {
         BookItem.of(it, emptySet(), S.strings(S.pinned).toSet())
     }
 
+    /** What is always asked for: any of the formats the app reads. */
+    private val formats = listOf("EPUB", "AZW3", "MOBI", "FB2").map { "file_type:$it" }
+
     @Test
     fun theOrderIsThatOfTheOlderShelf() {
         val l = Made.books(30)
@@ -933,7 +936,7 @@ class LibraryTest {
                 "Pages",
                 "Aura",
             )) assertTrue(s, shown(s))
-        assertEquals("only what this app can open", listOf("+file_type:EPUB"), questions["facets"])
+        assertEquals("only what this app can open", formats, questions["facets"])
         tap("Tags")
         choice("Isekai")
         assertEquals("included", state("Isekai"))
@@ -944,7 +947,7 @@ class LibraryTest {
         assertTrue(shown("Show 2 books"))
         choice("Harem")
         assertEquals("excluded", state("Harem"))
-        assertEquals(listOf("+file_type:EPUB", "tag:Isekai", "-genre:Harem"), questions["ids"])
+        assertEquals(formats + listOf("tag:Isekai", "-genre:Harem"), questions["ids"])
         assertTrue(shown("Show 2 books"))
         tap("Show 2 books")
         shut()
@@ -957,7 +960,7 @@ class LibraryTest {
         // The chosen filters stand under the field; a tap takes one off.
         tap("Genre: not Harem")
         assertFalse(shown("Genre: not Harem"))
-        assertEquals(listOf("+file_type:EPUB", "tag:Isekai"), questions["ids"])
+        assertEquals(formats + listOf("tag:Isekai"), questions["ids"])
         button("Stop searching")
         assertEquals("all of them again", 14, state().books.size)
         button("Search your books")
@@ -1011,7 +1014,7 @@ class LibraryTest {
         }
         assertEquals(14, state().books.size)
         screen.runOnIdle { f.all("tag", true) }
-        assertEquals(listOf("+file_type:EPUB", "+tag:Isekai", "+tag:Magic"), questions["ids"])
+        assertEquals(formats + listOf("+tag:Isekai", "+tag:Magic"), questions["ids"])
         assertEquals(4, state().books.size)
         // Pages 200 to 300: the third, fourth and fifth book.
         screen.runOnIdle {
@@ -1319,9 +1322,9 @@ class LibraryTest {
         assertFalse(shown("Tides.pdf"))
         tap("Download")
         assertTrue(shown("Tides.pdf"))
-        // Only EPUB files open here.
+        // Not everything opens here.
         tap("Tides.pdf")
-        assertTrue(shown("Book Cradle can only open EPUB files for now."))
+        assertTrue(shown("Book Cradle cannot open this kind of file yet."))
         tap("Cancel")
         assertNull(started())
         tap("Clockwork Harbor.epub")

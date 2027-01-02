@@ -43,6 +43,8 @@ class OpeningTest {
     private val questions = CopyOnWriteArrayList<String?>()
     private var files = MadeEpub.novel("The Lantern Keeper", 5)
     private var said = Made.book(0)
+    /** What the server sends as the file of a book, if not an EPUB of [files]. */
+    @Volatile private var whole: ByteArray? = null
     @Volatile private var silent = false
     private lateinit var api: Api
 
@@ -67,7 +69,9 @@ class OpeningTest {
                     if (silent) Thread.sleep(1500)
                     return when {
                         p.endsWith("/download") ->
-                            MockResponse.Builder().body(Buffer().write(MadeEpub.zip(files))).build()
+                            MockResponse.Builder()
+                                .body(Buffer().write(whole ?: MadeEpub.zip(files)))
+                                .build()
                         p.endsWith("/info") ->
                             MockResponse(
                                 body =
@@ -229,6 +233,8 @@ class OpeningTest {
             said.put("primaryFile", main).put("alternativeFormats", JSONArray(listOf(other, epub)))
             assertEquals(1, Library.read(JSONArray(listOf(said)).toString()).size)
             val alone = JSONObject(said.toString()).put("alternativeFormats", JSONArray())
+            assertEquals(1, Library.read(JSONArray(listOf(alone)).toString()).size)
+            alone.getJSONObject("primaryFile").put("bookType", "PDF")
             assertEquals(0, Library.read(JSONArray(listOf(alone)).toString()).size)
             // From the server: every question names the format, or it would open the main file.
             val s = Opening.open(100, api)
@@ -245,6 +251,45 @@ class OpeningTest {
                 paths.filter { it.endsWith("/download") },
             )
             assertEquals("The Lantern Keeper", Opening.open(100, null).book.title)
+        }
+
+    /** The server hands out only EPUBs chapter by chapter; others come as a whole. */
+    @Test
+    fun aBookOfAnotherKind() =
+        runBlocking<Unit> {
+            val fb2 =
+                "<FictionBook><description><title-info><book-title>x</book-title></title-info></description>" +
+                    "<body><section><title><p>One</p></title><p>The lamps went out.</p></section>" +
+                    "<section><p>A door opened.</p></section></body></FictionBook>"
+            whole = fb2.toByteArray()
+            said.getJSONObject("primaryFile").put("bookType", "FB2").put("fileName", "a.fb2")
+            val s = Opening.open(100, api)
+            assertEquals(2, s.contents.spine.size)
+            assertTrue("The lamps went out." in s.load(0).text)
+            assertFalse(paths.any { "/epub/" in it })
+            // It is in the cache now and opens without the server, and is handed on as it came.
+            val row = Copies.row(100)!!
+            assertFalse(row.kept)
+            assertEquals("100.fb2", row.name)
+            assertEquals(fb2, File(Copies.original(100)!!.toString()).readText())
+            paths.clear()
+            Opening.open(100, null)
+            assertEquals(emptyList<String>(), paths.toList())
+            // Another format on the server now: the old file goes.
+            whole = null
+            said.getJSONObject("primaryFile").put("bookType", "EPUB").put("id", 77)
+            Copies.fetch(api, Book(said), kept = false)
+            assertEquals("100.epub", Copies.row(100)!!.name)
+            assertEquals(
+                listOf("100.epub"),
+                File(Copies.original(100)!!.toString()).parentFile!!.list()!!.toList(),
+            )
+            // Damaged on the way: said, and not kept.
+            Copies.drop(100)
+            whole = "no book".toByteArray()
+            said.getJSONObject("primaryFile").put("bookType", "MOBI").put("id", 78)
+            assertThrows(BadBook::class.java) { runBlocking { Opening.open(100, api) } }
+            assertFalse(Copies.has(100))
         }
 
     @Test

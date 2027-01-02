@@ -26,11 +26,14 @@ private val fonts =
         "Literata" to "Literata-OFL.txt",
         "Atkinson Hyperlegible" to "Atkinson-OFL.txt",
     )
-/** Libraries the app is built with, all under the Apache License 2.0. */
+/** Libraries the app is built with under the MIT License, each with its license file. */
+private val small =
+    listOf("foliate-js" to "John Factotum", "Ksoup" to "Fleek Soft, Jonathan Hedley")
+/** Libraries the app is built with under the Apache License 2.0. */
 private val parts =
     listOf(
         "AndroidX, Jetpack Compose, Room, WorkManager" to Res.string.set_by_android,
-        "Kotlin, Coroutines" to Res.string.set_by_kotlin,
+        "Kotlin, Coroutines, Markdown" to Res.string.set_by_kotlin,
         "OkHttp, Okio" to Res.string.set_by_square,
         "Coil" to Res.string.set_by_coil,
     )
@@ -103,6 +106,21 @@ internal fun About(ways: SettingsWays) = Column {
         parts.forEachIndexed { i, (name, by) ->
             if (i > 0) Between()
             ListRow(name, about = stringResource(by))
+        }
+        for ((name, by) in small) {
+            Between()
+            ListRow(
+                name,
+                about = by,
+                onClick = {
+                    scope.launch {
+                        val file = "files/licenses/${name.lowercase()}.txt"
+                        ways.ask(Ask.Paper(name, Res.readBytes(file).decodeToString()))
+                    }
+                },
+            ) {
+                Further()
+            }
         }
     }
     Text(

@@ -8,7 +8,7 @@ import okio.FileNotFoundException
 import okio.IOException
 import okio.Path
 
-/** The file is not an EPUB or is too damaged to read. The message is shown to the user. */
+/** The file is no book or is too damaged to read. The message is shown to the user. */
 class BadBook(message: String, cause: Throwable? = null) : IOException(message, cause)
 
 /**
@@ -79,7 +79,7 @@ class Epub(val file: Path) : AutoCloseable {
                 is BadBook -> e
                 is BadZip,
                 is IllegalArgumentException ->
-                    BadBook("This file is not an EPUB, or it is damaged", e)
+                    BadBook("This is not a book the app can open, or it is damaged", e)
                 else -> e
             }
         }

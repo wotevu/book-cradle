@@ -12,6 +12,7 @@ import android.provider.OpenableColumns
 import android.system.Os
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
+import io.github.wotevu.bookcradle.formats.Kind
 import io.github.wotevu.bookcradle.res.*
 import java.io.File
 import java.io.IOException
@@ -59,12 +60,10 @@ object PhoneFiles {
     fun type(f: File): String = type(f.name)
 
     fun type(name: String): String =
-        name.substringAfterLast('.', "").lowercase().let {
-            if (it == "epub") "application/epub+zip"
-            else
-                MimeTypeMap.getSingleton().getMimeTypeFromExtension(it)
-                    ?: "application/octet-stream"
-        }
+        Kind.of(name)?.type
+            ?: MimeTypeMap.getSingleton()
+                .getMimeTypeFromExtension(name.substringAfterLast('.', "").lowercase())
+            ?: "application/octet-stream"
 
     /** Content URI through which another app may read this file. */
     fun uri(c: Context, f: File): Uri = FileProvider.getUriForFile(c, c.packageName + ".files", f)
@@ -72,9 +71,10 @@ object PhoneFiles {
     /**
      * The file for a URI from another app: the file itself if readable, else a copy in app storage,
      * because the URI permission expires soon. The same content gives the same copy, so reopening
-     * keeps the reading position. Call it from [io.github.wotevu.bookcradle.core.Work].
+     * keeps the reading position. [type]: what the other app says it is. Call it from
+     * [io.github.wotevu.bookcradle.core.Work].
      */
-    fun bring(c: Context, u: Uri): File {
+    fun bring(c: Context, u: Uri, type: String? = null): File {
         if (u.scheme == ContentResolver.SCHEME_FILE)
             return File(u.path ?: "").also {
                 if (!it.canRead())
@@ -101,7 +101,9 @@ object PhoneFiles {
                     return it
                 }
             home.mkdirs()
-            return File(home, named(r, u)).also { if (!half.renameTo(it)) half.copyTo(it, true) }
+            return File(home, named(r, u, type)).also {
+                if (!half.renameTo(it)) half.copyTo(it, true)
+            }
         } finally {
             half.delete()
         }
@@ -125,7 +127,7 @@ object PhoneFiles {
             null
         }
 
-    private fun named(r: ContentResolver, u: Uri): String {
+    private fun named(r: ContentResolver, u: Uri, type: String?): String {
         val said =
             try {
                 r.query(u, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
@@ -136,7 +138,9 @@ object PhoneFiles {
             }
         return SendFile.safe(
             (said ?: u.lastPathSegment ?: "book").let {
-                if (it.endsWith(".epub", true)) it else "$it.epub"
+                // What a book is can be seen by its name alone for some kinds.
+                if (Kind.of(it) != null) it
+                else "$it." + (Kind.typed(r.getType(u) ?: type) ?: Kind.EPUB).ends[0]
             }
         )
     }

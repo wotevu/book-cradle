@@ -5,7 +5,7 @@
 <h1 align="center">Book Cradle</h1>
 
 <p align="center">
-  A novel reader for your <a href="https://github.com/grimmory-tools/grimmory">Grimmory</a> library and the EPUBs on your phone.
+  A novel reader for your <a href="https://github.com/grimmory-tools/grimmory">Grimmory</a> library and the books on your phone.
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
 ## Highlights
 
 - **Stays in sync with Grimmory.** Your place, highlights, notes and reading times are kept on your server.
-- **Works without a server too.** Open the EPUBs on your phone, or download books and read them offline.
+- **Works without a server too.** Open the book files on your phone, or download books and read them offline.
 - **Your page, your way.** Fonts, spacing, layouts, 15 color themes, endless scrolling or pages with a curl you can hold.
 - **Read aloud** with any voice on your phone, also with the screen off.
 - **Replace names and words** in the text, or only how they are spoken. Made for translated novels.
@@ -53,7 +53,7 @@
 |---|---|---|
 | **Android** | Android 10 or newer | Tested on a phone with Android 17, and in an emulator with 16 and 10. One download for every processor. Made for phones: it runs on tablets, but the [layout is not made for them yet](docs/roadmap.md) |
 | **Grimmory** (optional) | 3.6 or newer | Tested with 3.6.0. The filters do not work with older ones. Sign in with name and password; single sign-on does not work yet |
-| **Books** | EPUB | [Other formats](docs/roadmap.md) are planned |
+| **Books** | EPUB, MOBI, AZW3, FB2, HTML, Markdown, TXT | No copy protection (DRM). [Comics and PDF](docs/roadmap.md) are planned |
 | **Read aloud** (optional) | A text-to-speech engine | Most phones have one |
 | **Dictionaries** (optional) | 8 to 37 MB each | Downloaded once, in the app |
 

@@ -111,7 +111,7 @@ class FilesViewModel(
             l,
             known =
                 l.orEmpty()
-                    .filter { it.epub }
+                    .filter { it.readable }
                     .mapNotNull { e ->
                         known[LocalFiles.real(e.file).toString()]?.let { e.file to it }
                     }

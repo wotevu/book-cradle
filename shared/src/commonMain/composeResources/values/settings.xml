@@ -391,7 +391,7 @@
     <string name="set_by_kotlin">JetBrains</string>
     <string name="set_by_square">Square</string>
     <string name="set_by_coil">Coil Contributors</string>
-    <string name="set_apache">All of these are under the Apache License 2.0.</string>
+    <string name="set_apache">The last two are under the MIT License, the others under the Apache License 2.0.</string>
     <string name="tips">Show the tips again</string>
     <string name="tips_said">The tips come again with the next book and the next time you read aloud</string>
     <string name="tips_about">For tapping a page and for read aloud</string>

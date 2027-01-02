@@ -10,16 +10,16 @@ class Book(val json: JSONObject) {
     val id = json.getLong("id")
     val details: JSONObject = json.optJSONObject("metadata") ?: JSONObject()
     private val main: JSONObject? = json.optJSONObject("primaryFile")
-    /** The file that is read: the main one, or an EPUB beside it. */
+    /** The file that is read: of all formats the one the app reads best. */
     private val file: JSONObject? =
-        main?.takeIf { it.text("bookType") == EPUB }
-            ?: json
-                .optJSONArray("alternativeFormats")
-                ?.objects()
-                ?.filter { it.text("bookType") == EPUB }
-                // Asked for an EPUB, the server takes the first one too.
-                ?.minByOrNull { it.optLong("id") }
-            ?: main
+        // Asked for an EPUB, the server takes the main file or else the first one too.
+        (listOfNotNull(main) +
+                json.optJSONArray("alternativeFormats")?.objects().orEmpty().sortedBy {
+                    it.optLong("id")
+                })
+            .let { all ->
+                READ.firstNotNullOfOrNull { t -> all.firstOrNull { it.text("bookType") == t } }
+            } ?: main
     val mainFileId = main?.optLong("id") ?: 0L
     /** Whether the main file has another format, so that the EPUB has to be asked for. */
     val beside = file !== main
@@ -53,7 +53,12 @@ class Book(val json: JSONObject) {
     var percent = (place?.number("percentage") ?: 0.0).toFloat()
     val coverStamp = details.text("coverUpdatedOn")
 
+    /** Files of the device are in the list only if they can be read. */
     val readable
+        get() = id < 0 || fileType in READ
+
+    /** Whether the server hands the book out chapter by chapter; others are downloaded first. */
+    val inParts
         get() = fileType == EPUB
 
     val finished
@@ -66,6 +71,8 @@ class Book(val json: JSONObject) {
 
     companion object {
         const val EPUB = "EPUB"
+        /** The formats of the server that the app can read, the best one first. */
+        val READ = listOf(EPUB, "AZW3", "MOBI", "FB2")
     }
 }
 

@@ -278,7 +278,9 @@ class WindowsTest {
             ByteArrayInputStream("only words".toByteArray())
         }
         val a = start(Robolectric.buildActivity(OpenFile::class.java, i))
-        assertTrue(p.shows("Couldn’t open this book") && p.has("This file is not an EPUB"))
+        assertTrue(
+            p.shows("Couldn’t open this book") && p.has("This is not a book the app can open")
+        )
         assertNull(intent(a))
         shot(a, "open-failed")
         DayNight.choose(AppThemes.paper)

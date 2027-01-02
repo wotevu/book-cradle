@@ -1,5 +1,6 @@
 package io.github.wotevu.bookcradle.core
 
+import io.github.wotevu.bookcradle.formats.Converted
 import io.github.wotevu.bookcradle.json.JSONObject
 import io.github.wotevu.bookcradle.time.millis
 import kotlin.concurrent.Volatile
@@ -142,7 +143,7 @@ object Copies {
     fun of(book: Long): Epub? {
         val r = row(book) ?: return null
         return try {
-            Epub(file(r))
+            epub(file(r), r.name, r.fileId)
         } catch (e: IOException) {
             if (e is BadBook) {
                 file(r).delete()
@@ -151,6 +152,13 @@ object Copies {
             null
         }
     }
+
+    /** The stored file as the server has it, to hand it on. */
+    fun original(book: Long): Path? = row(book)?.let(::file)
+
+    /** A file of another kind is turned into an EPUB first. */
+    private fun epub(file: Path, name: String, id: Long) =
+        Epub(Converted.epub(file, name, "file $id"))
 
     /** All completely stored books, most recently used first. */
     fun list(): List<CopyRow> = all().mapNotNull { row(it.book) }.sortedByDescending { it.used }
@@ -182,11 +190,14 @@ object Copies {
 
     // Downloading
 
+    private fun name(book: Book) =
+        "${book.id}." + if (book.readable) book.fileType.lowercase() else "epub"
+
     /** The row of a book that is not here yet. */
     private fun new(book: Book, kept: Boolean) =
         CopyRow(
             book.id,
-            "${book.id}.epub",
+            name(book),
             0,
             kept,
             false,
@@ -276,16 +287,19 @@ object Copies {
                 // file under the final name.
                 f.flush()
             }
-            Epub(part).use {
+            epub(part, name(book), book.fileId).use {
                 if (it.contents(asServer = true).spine.isEmpty())
                     throw BadBook("This book has no readable chapters")
             }
             if (run.stopped) throw Stopped()
-            move(part, file(row))
+            val new = row.copy(name = name(book))
+            move(part, file(new))
+            // The server has the book in another format now.
+            if (new.name != row.name) file(row).delete()
             synchronized(lock) {
-                val now = rows[id] ?: row
+                val now = (rows[id] ?: row).copy(name = new.name)
                 // The user requested the download while it was being cached.
-                if (now.kept != row.kept) move(file(row), file(now))
+                if (now.kept != row.kept) move(file(new), file(now))
                 put(
                     now.copy(
                         bytes = file(now).length,

@@ -8,7 +8,9 @@ Under the SIL Open Font License 1.1: [Lora](../shared/src/commonMain/composeReso
 
 ## Libraries
 
-Under the Apache License 2.0: [AndroidX](https://github.com/androidx/androidx), [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform), [Kotlin](https://github.com/JetBrains/kotlin), [Ktor](https://github.com/ktorio/ktor), [Okio](https://github.com/square/okio), [Coil](https://github.com/coil-kt/coil), [Multiplatform Settings](https://github.com/russhwolf/multiplatform-settings).
+Under the Apache License 2.0: [AndroidX](https://github.com/androidx/androidx), [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform), [Kotlin](https://github.com/JetBrains/kotlin), [Ktor](https://github.com/ktorio/ktor), [Okio](https://github.com/square/okio), [Coil](https://github.com/coil-kt/coil), [Multiplatform Settings](https://github.com/russhwolf/multiplatform-settings), [Markdown](https://github.com/JetBrains/markdown).
+
+Under the MIT License: [Ksoup](../shared/src/commonMain/composeResources/files/licenses/ksoup.txt), which reads web pages, and [foliate-js](../shared/src/commonMain/composeResources/files/licenses/foliate-js.txt). Its code for MOBI, AZW3 and FB2 was the model for the code here. Grimmory's web reader uses it too, so a place in such a book is the same in both.
 
 ## Hyphenation
 

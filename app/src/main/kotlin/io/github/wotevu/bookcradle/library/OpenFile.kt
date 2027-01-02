@@ -65,7 +65,7 @@ class OpenFile : ComponentActivity() {
         val from = intent.data ?: return finish()
         Work.run(
             {
-                val f = PhoneFiles.bring(this, from)
+                val f = PhoneFiles.bring(this, from, intent.type)
                 try {
                     Files.book(f)
                 } catch (e: BadBook) {

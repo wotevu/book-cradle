@@ -1,12 +1,13 @@
 package io.github.wotevu.bookcradle.core
 
+import io.github.wotevu.bookcradle.formats.Converted
 import io.github.wotevu.bookcradle.json.JSONObject
 import okio.FileNotFoundException
 import okio.IOException
 import okio.Path.Companion.toPath
 
 /**
- * A local EPUB read chapter by chapter, like a server book. Only position and reading time are
+ * A local book read chapter by chapter, like a server book. Only position and reading time are
  * passed to [reports]: the server for a server book ([Unsent] when signed out), [Files.places] for
  * a local file, or nothing. If that fails, the caller is told; reading is unaffected.
  */
@@ -68,6 +69,12 @@ object Opening {
         val a = api ?: throw SignedOut()
         return try {
             val b = fresh ?: a.book(id)
+            if (b.readable && !b.inParts) {
+                Copies.fetch(a, b, kept = false)
+                stored(id, b, a, trial)?.let {
+                    return it
+                }
+            }
             val source = ServerSource(a, b.beside)
             Session(b, some(source.contents(id)), source, Marks(id, if (trial) null else a), trial)
         } catch (e: IOException) {
@@ -87,7 +94,7 @@ object Opening {
         if (!file.isFile) throw ServerError(0, "The file is no longer where it was:\n${row.path}")
         return session(
             row.toBook(),
-            Epub(file),
+            Epub(Converted.epub(file)),
             Files.places,
             Marks(id, null, here = !trial),
             trial,

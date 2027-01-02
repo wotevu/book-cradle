@@ -79,7 +79,7 @@
     <string name="away_list">Showing your books from last time.</string>
     <string name="try_again">Try again</string>
     <string name="no_books_title">No books yet</string>
-    <string name="no_books_text">There are no EPUB books on your server yet. Add some, then refresh.</string>
+    <string name="no_books_text">There are no books on your server yet that Book Cradle can open. Add some, then refresh.</string>
     <string name="look_again">Refresh</string>
 
     <!-- The menu of a book -->

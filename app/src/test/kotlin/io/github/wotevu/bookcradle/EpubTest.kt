@@ -318,7 +318,7 @@ class EpubTest {
                 writeText("just some words, long enough to be looked at")
             }
         assertEquals(
-            "This file is not an EPUB, or it is damaged",
+            "This is not a book the app can open, or it is damaged",
             assertThrows(BadBook::class.java) { Epub(f) }.message,
         )
         val whole = MadeEpub.zip(MadeEpub.two)
