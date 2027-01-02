@@ -40,19 +40,22 @@ private data class Entry(
     val color: Int,
 )
 
+/** The chapter of a bookmark or highlight. */
+private fun Session.at(cfi: String) = contents.chapter(cfi) ?: 0
+
 private fun entries(s: Session, find: String, byTime: Boolean, reversed: Boolean): List<Entry> {
     fun at(time: String) = time.take(16).replace('T', ' ')
     val bookmarks =
         s.marks.bookmarks.map {
             Triple(
-                it.spine,
+                s.at(it.cfi),
                 it.time,
                 Entry(
                     it,
                     "b${it.id}",
                     it.title,
                     "",
-                    s.chapterName(it.spine) + "  " + at(it.time),
+                    s.chapterName(s.at(it.cfi)) + "  " + at(it.time),
                     0,
                 ),
             )
@@ -60,14 +63,14 @@ private fun entries(s: Session, find: String, byTime: Boolean, reversed: Boolean
     val marks =
         s.marks.marks.map {
             Triple(
-                it.spine,
+                s.at(it.cfi),
                 it.time,
                 Entry(
                     it,
                     "m${it.id}",
                     it.text,
                     it.note,
-                    it.chapter.ifEmpty { s.chapterName(it.spine) } + "  " + at(it.time),
+                    it.chapter.ifEmpty { s.chapterName(s.at(it.cfi)) } + "  " + at(it.time),
                     it.color,
                 ),
             )
@@ -88,11 +91,11 @@ private fun entries(s: Session, find: String, byTime: Boolean, reversed: Boolean
 /** The bookmarks and highlights as text, to send or keep. */
 private fun asText(s: Session) = buildString {
     append(s.book.title).append("\n\n")
-    for (x in s.marks.bookmarks.sortedBy { it.spine }) {
-        if (S.bookmarkChapter()) append(s.chapterName(x.spine)).append('\n')
+    for (x in s.marks.bookmarks.sortedBy { s.at(it.cfi) }) {
+        if (S.bookmarkChapter()) append(s.chapterName(s.at(x.cfi))).append('\n')
         append("▪ ").append(x.title).append("\n\n")
     }
-    for (x in s.marks.marks.sortedBy { it.spine }) {
+    for (x in s.marks.marks.sortedBy { s.at(it.cfi) }) {
         if (S.bookmarkChapter()) append(x.chapter).append('\n')
         append("“").append(x.text).append("”\n")
         if (x.note.isNotEmpty()) append(say(Res.string.side_note_line, x.note)).append('\n')

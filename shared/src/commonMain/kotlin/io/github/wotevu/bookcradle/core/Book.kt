@@ -76,7 +76,11 @@ class Book(val json: JSONObject) {
     }
 }
 
-class SpineItem(val href: String, val size: Long)
+/**
+ * A chapter file. [number]: its place among all pages of the book. Pages outside the run of the
+ * book, such as a cover, are left out here, but CFI positions count them.
+ */
+class SpineItem(val href: String, val size: Long, val number: Int)
 
 class TocItem(val title: String, val href: String, val level: Int, val spine: Int)
 
@@ -175,8 +179,11 @@ class Contents(json: JSONObject, own: String? = null, ownFile: String = "") {
                 .map { it.text("href") }
         spine =
             (json.optJSONArray("spine")?.objects() ?: emptyList())
-                .filter { it.optBoolean("linear", true) }
-                .map { SpineItem(it.text("href"), maxOf(1L, sizes[it.text("href")] ?: 1L)) }
+                .withIndex()
+                .filter { (_, o) -> o.optBoolean("linear", true) }
+                .map { (i, o) ->
+                    SpineItem(o.text("href"), maxOf(1L, sizes[o.text("href")] ?: 1L), i)
+                }
         val place = spine.withIndex().associate { it.value.href to it.index }
         val out = ArrayList<TocItem>()
         fun walk(o: JSONObject, level: Int) {
@@ -199,4 +206,9 @@ class Contents(json: JSONObject, own: String? = null, ownFile: String = "") {
         else json.optJSONObject("toc")?.optJSONArray("children")?.objects()?.forEach { walk(it, 0) }
         toc = out.ifEmpty { spine.mapIndexed { i, s -> TocItem("Part ${i + 1}", s.href, 0, i) } }
     }
+
+    private val chapters = spine.withIndex().associate { it.value.number to it.index }
+
+    /** The chapter a CFI position is in, if it is one that is read. */
+    fun chapter(cfi: String): Int? = Cfi.spine(cfi)?.let(chapters::get)
 }

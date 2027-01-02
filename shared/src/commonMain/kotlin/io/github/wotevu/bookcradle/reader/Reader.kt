@@ -195,7 +195,7 @@ class Reader(
         val (i, f) = at ?: s.start()
         // The voice starts at the first letter of the page, so the page has to be there.
         val there = { if (aloud && speech?.on != true) speak() }
-        val further = Cfi.spine(cfi) != null
+        val further = s.contents.chapter(cfi) != null
         page.show(i, there = if (further) ({}) else there) { l -> l.top(f(l.chapter)) }
         // The tip comes alone: the list of chapters would lie over the menu that it opens.
         if (tips && S.tipReader() && !aloud) stage.readerTip(::showMenu)
@@ -417,8 +417,7 @@ class Reader(
                 )
         val s = session ?: return
         Work.run({ a.book(s.book.id) }, ::problem) { b ->
-            val i = Cfi.spine(b.cfi)
-            if (i == null || i >= s.count) stage.toast(say(Res.string.no_place_yet))
+            if (s.contents.chapter(b.cfi) == null) stage.toast(say(Res.string.no_place_yet))
             else goCfi(b.cfi, false)
         }
     }
@@ -779,7 +778,7 @@ class Reader(
     }
 
     fun goCfi(cfi: String, keep: Boolean = true, there: () -> Unit = {}) {
-        val i = Cfi.spine(cfi) ?: return
+        val i = session?.contents?.chapter(cfi) ?: return
         if (keep && page.page != null) keepPlace()
         page.show(i, there = there) { l ->
             Cfi.find(cfi, l.chapter.paragraphs)?.let {
@@ -1078,7 +1077,14 @@ class Reader(
         val a = c.toBook(r.first)
         val b = c.toBook(r.last + 1)
         s.marks.add(
-            Cfi.range(c.index, c.paragraphs, a.first, a.second, b.first, b.second),
+            Cfi.range(
+                s.contents.spine[c.index].number,
+                c.paragraphs,
+                a.first,
+                a.second,
+                b.first,
+                b.second,
+            ),
             c.text.substring(r.first, r.last + 1),
             Mark.colors[S.markColor()],
             Mark.styles[S.markStyle()],
@@ -1129,7 +1135,7 @@ class Reader(
         val at = page.first
         val name = "(${page.percent().fixed(1)}%) ${words(c, at, 90)}"
         val (p, l) = c.toBook(at)
-        val cfi = Cfi.write(c.index, c.paragraphs, p, l)
+        val cfi = s.cfi(c, p, l)
         fun add(n: String) {
             s.marks.addBookmark(cfi, n, ::problem)
             if (!s.marks.away) stage.toast(say(Res.string.bookmark_added))

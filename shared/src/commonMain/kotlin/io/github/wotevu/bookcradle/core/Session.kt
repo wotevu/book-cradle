@@ -259,6 +259,10 @@ class Session(
         }
     }
 
+    /** The CFI of a place in a chapter, as paragraph and letter of the book. */
+    fun cfi(c: Chapter, paragraph: Int, letter: Int) =
+        Cfi.write(contents.spine[c.index].number, c.paragraphs, paragraph, letter)
+
     fun spineOf(href: String): Int =
         contents.spine.indexOfFirst { it.href == href.substringBefore('#') }
 
@@ -274,7 +278,7 @@ class Session(
                     chapter.index,
                     letter,
                     percent,
-                    Cfi.write(chapter.index, chapter.paragraphs, p, at),
+                    cfi(chapter, p, at),
                     contents.spine[chapter.index].href,
                     millis(),
                     true,
@@ -286,7 +290,7 @@ class Session(
                 chapter.index,
                 letter,
                 percent,
-                Cfi.write(chapter.index, chapter.paragraphs, p, at),
+                cfi(chapter, p, at),
                 contents.spine[chapter.index].href,
                 millis(),
                 false,
@@ -342,9 +346,7 @@ class Session(
             if (p.spine in contents.spine.indices)
                 return p.spine to { c -> minOf(p.letter, c.text.length) }
         }
-        val s =
-            Cfi.spine(book.cfi)?.takeIf { it in contents.spine.indices }
-                ?: spineOf(book.href).takeIf { it >= 0 }
+        val s = contents.chapter(book.cfi) ?: spineOf(book.href).takeIf { it >= 0 }
         if (s != null)
             return s to
                 { c ->

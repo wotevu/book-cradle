@@ -16,8 +16,6 @@ class Mark(
     val chapter: String,
     val time: String,
 ) {
-    val spine = Cfi.spine(cfi) ?: 0
-
     companion object {
         const val FILLED = "highlight"
         const val UNDER = "underline"
@@ -39,9 +37,7 @@ class Mark(
     }
 }
 
-class Bookmark(val id: Long, val cfi: String, val title: String, val time: String) {
-    val spine = Cfi.spine(cfi) ?: 0
-}
+class Bookmark(val id: Long, val cfi: String, val title: String, val time: String)
 
 /**
  * Highlights, notes and bookmarks of one book. They are stored on the server, so other devices see

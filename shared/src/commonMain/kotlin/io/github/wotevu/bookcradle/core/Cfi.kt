@@ -6,6 +6,7 @@ package io.github.wotevu.bookcradle.core
  * format, so both open the book at the same position.
  */
 object Cfi {
+    /** [spine]: the [SpineItem.number] of the chapter. */
     fun write(spine: Int, paragraphs: List<Paragraph>, paragraph: Int, letter: Int): String {
         // An empty paragraph has no position of its own; use the nearest text above it.
         var k = minOf(paragraph, paragraphs.size - 1)
@@ -52,6 +53,7 @@ object Cfi {
         return if (parts.size >= 2) parts[0] + parts[1] else s
     }
 
+    /** The [SpineItem.number] of the chapter; [Contents.chapter] says which that is. */
     fun spine(cfi: String): Int? =
         steps(point(cfi).substringBefore('!')).getOrNull(1)?.let { it / 2 - 1 }?.takeIf { it >= 0 }
 

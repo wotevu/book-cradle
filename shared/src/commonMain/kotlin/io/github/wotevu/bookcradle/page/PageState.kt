@@ -1040,7 +1040,7 @@ class PageState(
                 ?.marks
                 ?.marks
                 .orEmpty()
-                .filter { it.spine == c.index }
+                .filter { session?.contents?.chapter(it.cfi) == c.index }
                 .mapNotNull { m ->
                     val (a, b) = Cfi.ends(m.cfi, c.paragraphs) ?: return@mapNotNull null
                     val from = c.toPage(a.first, a.second)

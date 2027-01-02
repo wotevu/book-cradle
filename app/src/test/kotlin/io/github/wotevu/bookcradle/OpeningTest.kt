@@ -356,6 +356,32 @@ class OpeningTest {
             assertEquals(1, Opening.open(100, api).start().first)
         }
 
+    /** The web reader counts a cover outside the run of the book too. */
+    @Test
+    fun aPageOutsideTheBookCountsInPlaces() =
+        runBlocking<Unit> {
+            files = files.mapValues { (name, x) ->
+                if (name != "content.opf") x
+                else "$x".replace("idref=\"c0\"", "idref=\"c0\" linear=\"no\"")
+            }
+            Copies.fetch(api, Library.find(100)!!, kept = true)
+            val s = Opening.open(100, api)
+            assertEquals("t/c1.xhtml", s.contents.spine[0].href)
+            // Its second page, and the one after that.
+            val c = s.load(0)
+            assertTrue(s.cfi(c, 0, 0).startsWith("epubcfi(/6/4!"))
+            assertEquals(1, s.contents.chapter("epubcfi(/6/6!/4/2/1:0)"))
+            assertNull(s.contents.chapter("epubcfi(/6/2!/4/2/1:0)"))
+            said =
+                Made.book(0)
+                    .put("lastReadTime", "2026-12-30T20:00:00Z")
+                    .put(
+                        "epubProgress",
+                        JSONObject().put("percentage", 30).put("cfi", "epubcfi(/6/8!/4/2/1:0)"),
+                    )
+            assertEquals(2, Opening.open(100, api).start().first)
+        }
+
     @Test
     fun aReplacedFileIsStreamed() =
         runBlocking<Unit> {
