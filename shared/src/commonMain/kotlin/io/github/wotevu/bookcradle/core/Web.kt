@@ -31,6 +31,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import okio.BufferedSink
@@ -138,14 +140,24 @@ object Web {
      * example.
      */
     suspend fun <T> ask(request: HttpRequestBuilder, read: suspend (HttpResponse) -> T): T {
-        var answered = false
+        // What goes wrong in [read] stays what it is; all else is the connection, also when it ends
+        // after the answer has begun.
+        var own: Throwable? = null
         try {
             return client.prepareRequest(request).execute {
-                answered = true
-                read(it)
+                try {
+                    read(it)
+                } catch (e: Throwable) {
+                    own = e
+                    throw e
+                }
             }
         } catch (e: Throwable) {
-            throw if (answered) e else unreached(e)
+            val it = own ?: e
+            // Ktor also ends its own work this way when the connection breaks; nobody stopped us.
+            if (it is CancellationException && currentCoroutineContext().isActive)
+                throw Unreached(it)
+            throw own ?: unreached(e)
         }
     }
 
@@ -173,7 +185,7 @@ object Web {
      */
     suspend fun pour(r: HttpResponse, to: BufferedSink, progress: (Long, Long) -> Unit) {
         val all = r.contentLength() ?: -1
-        val from = r.bodyAsChannel()
+        val from = net { r.bodyAsChannel() }
         val piece = ByteArray(64 * 1024)
         var have = 0L
         while (true) {
@@ -183,6 +195,10 @@ object Web {
             have += n
             progress(have, all)
         }
+        // Not every system says that a connection broke off. Of a packed answer the length is that
+        // of the packed bytes.
+        if (have < all && r.headers[HttpHeaders.ContentEncoding] == null)
+            throw Unreached(IOException("It ended too early"))
         to.flush()
     }
 

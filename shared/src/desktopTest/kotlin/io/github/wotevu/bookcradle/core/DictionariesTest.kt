@@ -110,6 +110,25 @@ class DictionariesTest {
 
     private fun assertEquals(what: String, a: Any, b: Any) = kotlin.test.assertEquals(a, b, what)
 
+    /** However it breaks off, it is no other trouble than that. */
+    @Test
+    fun aConnectionThatBreaksAtAnyMoment() {
+        var n = 0
+        answer = { e ->
+            e.sendResponseHeaders(200, data.size.toLong())
+            e.responseBody.write(data, 0, n++ * data.size / 40)
+            e.responseBody.flush()
+        }
+        Dictionaries.get("one")
+        repeat(40) {
+            assertFalse(run(), "$it")
+            assertEquals(Trouble.OFFLINE, state.coming["one"]!!.trouble)
+        }
+        answer = ::send
+        assertTrue(run())
+        assertEquals(listOf("one"), kept())
+    }
+
     @Test
     fun anInterruptedOneGoesOnWhereItEnded() {
         val half = data.size / 2
@@ -117,6 +136,8 @@ class DictionariesTest {
             e.sendResponseHeaders(200, data.size.toLong())
             e.responseBody.write(data, 0, half)
             e.responseBody.flush()
+            // What was not read yet when a connection breaks is lost.
+            for (i in 1..1000) if (state.coming["one"]!!.part == 0f) Thread.sleep(5)
         }
         Dictionaries.get("one")
         assertFalse(run(), "again later")
